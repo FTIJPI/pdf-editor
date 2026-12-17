@@ -28,7 +28,7 @@ const local = (id, dir) => ({
     const f = await it.h.getFile(); if (f.lastModified !== it.m && await sum(await f.arrayBuffer()) !== it.sum) { const e = new Error(T('Another app changed this file.')); e.conflict = true; throw e; }
     if (!await kept('orig', o => o.getKey(it.key))) { const was = await f.arrayBuffer(); await kept('orig', o => o.put({ id: it.key, at: Date.now(), b: was }), true); }
     if (await dir.requestPermission?.({ mode: 'readwrite' }) === 'denied') throw new Error(T('The browser isn’t allowed to save into this folder.'));
-    const w = await it.h.createWritable(); await w.write(b); await w.close(); it.m = (await it.h.getFile()).lastModified; it.when = new Date(it.m).toISOString(); it.sum = await sum(b); it.edited = true; it.note = 'Saved';
+    const w = await it.h.createWritable(); await w.write(b); await w.close(); it.m = (await it.h.getFile()).lastModified; it.when = new Date(it.m).toISOString(); it.sum = await sum(b); it.edited = true; it.note = 'Saved'; it.place = this.dirs.get(this.home(it))?.name || dir.name;
   },
   home: it => it.ref.slice(0, it.ref.lastIndexOf('/')),
   async shift(it, ref, name) { // rename or move; browsers that can't do it directly get a checked copy, then the old file is removed
@@ -105,20 +105,27 @@ function pageKey(d) { // through the pages first, then on to the next file
 }
 
 // ---- saving ----
-function mark() { if (!item) return; item.dirty = true; item.ver++; setState(item, item.src ? 'changed' : 'local'); if (item.src) later(item); draw(); }
+function mark() {
+  if (!item) return; item.dirty = true; item.ver++; setState(item, item.src ? 'changed' : 'local'); if (item.src) later(item); else if (!mark.told) { mark.told = 1; tell(T('These changes aren’t saved yet. Choose Download to keep them.'), 5000); } draw();
+}
+function tell(s, ms) { const t = $('#toast'); if (t.hidden || !(t.className === 'warn' || t.querySelector('button'))) toast(s, 0, ms); } // never covers a warning or an Undo button
+function saidSaved(it) { if (item === it) tell(T(it.hand ? 'Saved to {0}' : 'Auto-saved to {0}', it.place), 2200); it.hand = false; }
+async function saveNow() { // Ctrl+S: no waiting, and always an answer
+  const it = item; if (!it) return; if (!it.src) return act.save(); it.hand = true; if (ed) await finish(); if (it.dirty) return saveItem(it); it.hand = false; tell(T('Everything is saved.'), 2200);
+}
 function later(it) { clearTimeout(it.t); it.t = setTimeout(() => saveItem(it), 1200); }
 function saveItem(it) {
   if (!it.src || !it.open || !it.dirty) return it.saving || Promise.resolve(); clearTimeout(it.t); if (it.saving) return it.saving.then(() => saveItem(it));
   if (it === item && ed) return later(it); // wait until the typing is done
   return it.saving = (async () => {
     const v = it.ver; setState(it, 'saving');
-    try { await it.src.write(it, await callDoc(it.id, 'save')); if (it.ver === v) { it.dirty = false; setState(it, 'saved'); } }
-    catch (e) { it.conflict = e.conflict; it.why = e.message; setState(it, 'failed'); if (!e.quiet) toast(T('“{0}” wasn’t saved.', it.name) + ' ' + T(e.message), 1); }
+    try { await it.src.write(it, await callDoc(it.id, 'save')); if (it.ver === v) { it.dirty = false; setState(it, 'saved'); saidSaved(it); } }
+    catch (e) { it.conflict = e.conflict; it.why = e.message; it.hand = false; setState(it, 'failed'); if (!e.quiet) toast(T('“{0}” wasn’t saved.', it.name) + ' ' + T(e.message), 1); }
     finally { it.saving = null; if (it.dirty && it.ver !== v && it.state !== 'failed') later(it); draw(); }
   })();
 }
 const WORDS = { opening: 'Opening', renaming: 'Renaming', changed: 'Saving', saving: 'Saving', failed: 'Not saved. Try again', local: 'Not downloaded yet' };
-function setState(it, s) { it.state = s; if (Q[at] !== it && item !== it) return; const b = $('#status'); b.className = s === 'saved' && it.late ? 'late' : s; b.textContent = T(s === 'saved' ? it.note || 'Saved' : WORDS[s] || (it.src ? 'Saves by itself' : '')); b.hidden = !b.textContent; b.disabled = s !== 'failed'; }
+function setState(it, s) { it.state = s; if (Q[at] !== it && item !== it) return; const b = $('#status'); b.className = s === 'saved' && it.late ? 'late' : s; b.textContent = T(s === 'saved' ? it.note || 'Saved' : WORDS[s] || (it.src ? 'Auto-save is on' : '')); b.hidden = !b.textContent; b.disabled = s !== 'failed'; }
 $('#status').onclick = async () => {
   const it = item; if (!it || it.state !== 'failed') return; if (!it.conflict) return saveItem(it);
   if (await ask(T('This file changed'), T(it.why) + ' ' + T('Loading the newest version drops the edits you made here.'), T('Load newest'))) reload(it);
@@ -165,7 +172,7 @@ let drawing = 0, more = false, renaming = null;
 async function draw() {
   const me = ++drawing, pinned = here && !here.busy && await kept('pins', s => s.getKey(pinId())); if (me !== drawing) return;
   $('#count').textContent = at >= 0 && Q.length ? T('{0} of {1}', at + 1, Q.length) : ''; $('#nav').hidden = Q.length < 2; document.body.classList.toggle('many', Q.length > 1);
-  $('#move').hidden = $('#shift').hidden = !item?.src?.move; $('#restore').hidden = !(item?.src && item.edited); $('#all').hidden = here || up.filter(x => x.dirty).length < 2; plus?.drawn();
+  $('#move').hidden = $('#shift').hidden = !item?.src?.move; $('#restore').hidden = !(item?.src && item.edited); $('#all').hidden = here || up.filter(x => x.dirty).length < 2; plus?.drawn(); $('[data-do=save]').title = T('Download') + (item?.src ? '' : ' (Ctrl+S)');
   const list = $('#list'), top = list.scrollTop; list.textContent = ''; $('#crumb').hidden = !here; $('#find').hidden = !here && up.length < 8; const q = (here ? here.q : $('#find').value).toLowerCase().split(/\s+/).filter(Boolean), hit = n => q.every(t => n.toLowerCase().includes(t));
   if (here) {
     const c = $('#path'); c.textContent = ''; here.path.forEach((p, i) => { if (i) c.append(' / '); const b = el('button', '', c); b.textContent = p.name; b.onclick = () => visit(here.src, p.ref); }); if (here.busy) c.textContent = T('Opening');

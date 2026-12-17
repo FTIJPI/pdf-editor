@@ -4,6 +4,8 @@ Open a PDF, click any text and change it. Press Enter to break a line. It runs i
 
 Live at https://pdfeditor.nvliquidation.com
 
+Windows and Mac app that works offline: https://github.com/FTIJPI/pdf-editor/releases
+
 ## What it does
 
 - Changes the real text in a PDF, in the file's own font when it has the letters, and in a close match when it doesn't
@@ -41,6 +43,20 @@ Add these to `"vars"` in `wrangler.jsonc`, then deploy. Leave them out and the b
 
 If you run your own copy, read `site/privacy.html` and make it true for yours.
 
+## Desktop app
+
+`desktop/` wraps the same editor in Electron. It serves the page from inside the app, blocks the page from the internet, and saves edits into the files themselves.
+
+```sh
+cd desktop
+npm install
+npm start            # runs it
+npm test             # drives the real app against real files
+npm run installer    # makes the installer for the computer you are on
+```
+
+A tag like `v1.0.1` makes GitHub build, test and publish the Windows and Mac installers. Change the version in `desktop/package.json` first.
+
 ## How it is put together
 
 | File | Job |
@@ -49,6 +65,7 @@ If you run your own copy, read `site/privacy.html` and make it true for yours.
 | `site/app.js` | The page: selecting, typing, zoom, download, languages |
 | `site/files.js` | Opening, folders, saving, renaming, printing |
 | `site/drive.js` | Optional Google Drive, loaded only when it is set up |
+| `site/desktop.js` | The desktop app's way to the files on the disk |
 | `worker.js` | The small server: the page, its languages and the engine files |
 | `words.txt` | Every language |
 

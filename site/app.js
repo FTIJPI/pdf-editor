@@ -274,7 +274,7 @@ addEventListener('keydown', e => {
   if (m && k === 'o') { e.preventDefault(); act.open(); } if (!app) return;
   if (!m && !e.altKey && (k === 'pagedown' || k === 'pageup')) { e.preventDefault(); return pageKey(k === 'pagedown' ? 1 : -1); }
   if ((e.altKey && !m && (k === 'arrowright' || k === 'arrowleft')) || (e.ctrlKey && k === 'tab')) { e.preventDefault(); return turn(k === 'arrowleft' || (k === 'tab' && e.shiftKey) ? -1 : 1); } // Ctrl+Tab reaches us only in the installed app
-  if (m && k === 's') { e.preventDefault(); if (item?.src) { if (ed) finish().then(() => saveItem(item)); else saveItem(item); } else act.save(); } else if (m && k === 'p') { e.preventDefault(); act.print(); }
+  if (m && k === 's') { e.preventDefault(); saveNow(); } else if (m && k === 'p') { e.preventDefault(); act.print(); }
   else if (ed) { if (e.key === 'Escape') cancel(); else if (m && e.key === 'Enter') { e.preventDefault(); finish(); } }
   else if (m && (k === 'z' || k === 'y') && e.target.tagName !== 'INPUT') { e.preventDefault(); step(k === 'y' || e.shiftKey ? 'redo' : 'undo'); }
   else if (m && (k === '=' || k === '+')) { e.preventDefault(); act.in(); } else if (m && k === '-') { e.preventDefault(); act.out(); } else if (m && k === '0') { e.preventDefault(); act.fit(); }

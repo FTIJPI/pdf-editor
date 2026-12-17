@@ -175,6 +175,11 @@ export function render(i, scale) {
   const data = new Uint8ClampedArray(px.getPixels()); px.destroy(); return { w, h, data };
 }
 
+export function sheet(i, dpi = 300) { // one page as a picture at its own size, for printing from the desktop app
+  const p = load(i), r = p.getBounds(), w = r[2] - r[0], h = r[3] - r[1], k = Math.min(dpi / 72, 6000 / Math.max(w, h)), px = new mu.Pixmap(mu.ColorSpace.DeviceRGB, [0, 0, Math.round(w * k), Math.round(h * k)], false); px.clear(255);
+  const dv = new mu.DrawDevice(mu.Matrix.identity, px); p.run(dv, mul([1, 0, 0, 1, -r[0], -r[1]], mu.Matrix.scale(k, k))); dv.close(); const png = px.asPNG().slice(); px.destroy(); return { png, w, h };
+}
+
 export function label(i) { // one page as a 4x6 inch, 300 dpi label, in pure black and white when the page is black and white
   const p = load(i), r = p.getBounds(), w = r[2] - r[0], h = r[3] - r[1], W = 1200, H = 1800, side = w > h * 1.02, a = side ? h : w, b = side ? w : h;
   let x = W / a, y = H / b; if (Math.abs(x / y - 1) > .04) x = y = Math.min(x, y); // fill the label when the page is label-shaped, otherwise fit it inside
@@ -366,7 +371,7 @@ export function save(asPdf) { // pictures go back to the same kind of picture, a
 }
 
 if (typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScope) {
-  const api = { open, openImage, info, state, shut, sample, label, blocks, render, lift, settle, commit, erase, flatten, undo, redo, save };
+  const api = { open, openImage, info, state, shut, sample, label, sheet, blocks, render, lift, settle, commit, erase, flatten, undo, redo, save };
   const ready = import('/lib/mupdf.js').then(init); ready.then(() => postMessage({ ready: 1 }), e => postMessage({ fatal: String(e) }));
   let q = ready;
   onmessage = ({ data: { id, doc: d, fn, args } }) => { q = q.catch(() => {}).then(() => {

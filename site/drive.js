@@ -21,7 +21,7 @@ const gdrive = {
   async write(it, b) {
     const now = await (await ask4('drive/v3/files/' + it.ref + '?fields=' + META)).json(); if (now.headRevisionId !== it.rev) { const e = new Error('Another app changed this file.'); e.conflict = true; throw e; }
     if (it.first) { await kept('orig', o => o.put({ id: it.key, at: Date.now(), b: it.first.buffer }), true); it.first = null; }
-    const m = await (await ask4('upload/drive/v3/files/' + it.ref + '?uploadType=media&fields=' + META, { method: 'PATCH', headers: { 'content-type': MIME[it.kind] }, body: b })).json(); it.rev = m.headRevisionId; it.when = m.modifiedTime; it.edited = true; it.note = 'Saved';
+    const m = await (await ask4('upload/drive/v3/files/' + it.ref + '?uploadType=media&fields=' + META, { method: 'PATCH', headers: { 'content-type': MIME[it.kind] }, body: b })).json(); it.rev = m.headRevisionId; it.when = m.modifiedTime; it.edited = true; it.note = 'Saved'; it.place = 'Google Drive';
   },
   async rename(it, name) { const m = await (await ask4('drive/v3/files/' + it.ref + '?fields=' + META, { method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name }) })).json(); it.name = m.name; },
   async original(it) { const o = await kept('orig', s => s.get(it.key)); if (!o) throw new Error('The original is no longer stored on this device.'); return new Uint8Array(o.b); }

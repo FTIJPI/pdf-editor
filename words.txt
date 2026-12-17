@@ -27,7 +27,7 @@ Done
 Folder
 Restore original
 Download all edited
-Page Down, Page Up: switch files. F2: rename. Ctrl+Alt+M: move.
+Page Down, Page Up: switch files. F2: rename. Ctrl+S: save. Ctrl+Alt+M: move.
 Enter password
 Drop to open
 Move to
@@ -101,7 +101,7 @@ That’s the last file.
 That’s the first file.
 “{0}” wasn’t saved.
 Saved
-Saves by itself
+Auto-save is on
 This file changed
 Loading the newest version drops the edits you made here.
 Load newest
@@ -168,6 +168,10 @@ Google Drive is optional. The editor can open only the files you pick, and they 
 Privacy
 More ways to pay
 Donations go to {0}, which keeps this editor free for everyone. They aren’t tax-deductible.
+Auto-saved to {0}
+Saved to {0}
+Everything is saved.
+These changes aren’t saved yet. Choose Download to keep them.
 @es Español
 Editor de PDF
 Abre un PDF, haz clic en cualquier texto y cámbialo. Gratis, y tus archivos no salen de tu dispositivo.
@@ -195,7 +199,7 @@ Listo
 Carpeta
 Restaurar original
 Descargar todo lo editado
-Re Pág, Av Pág: cambiar de archivo. F2: renombrar. Ctrl+Alt+M: mover.
+Re Pág, Av Pág: cambiar de archivo. F2: renombrar. Ctrl+S: guardar. Ctrl+Alt+M: mover.
 Introducir contraseña
 Suelta para abrir
 Mover a
@@ -336,6 +340,10 @@ Google Drive es opcional. El editor solo puede abrir los archivos que elijas, qu
 Privacidad
 Más formas de pago
 Las donaciones van a {0}, que mantiene este editor gratis para todos. No son deducibles de impuestos.
+Guardado automático en {0}
+Guardado en {0}
+Todo está guardado.
+Estos cambios aún no están guardados. Elige Descargar para conservarlos.
 @pt Português
 Editor de PDF
 Abra um PDF, clique em qualquer texto e altere. Grátis, e seus arquivos não saem do seu dispositivo.
@@ -363,7 +371,7 @@ Pronto
 Pasta
 Restaurar original
 Baixar todos os editados
-Page Down, Page Up: trocar de arquivo. F2: renomear. Ctrl+Alt+M: mover.
+Page Down, Page Up: trocar de arquivo. F2: renomear. Ctrl+S: salvar. Ctrl+Alt+M: mover.
 Digitar senha
 Solte para abrir
 Mover para
@@ -504,6 +512,10 @@ O Google Drive é opcional. O editor só pode abrir os arquivos que você escolh
 Privacidade
 Mais formas de pagamento
 As doações vão para {0}, que mantém este editor grátis para todos. Elas não são dedutíveis de impostos.
+Salvo automaticamente em {0}
+Salvo em {0}
+Tudo está salvo.
+Estas mudanças ainda não foram salvas. Escolha Baixar para mantê-las.
 @fr Français
 Éditeur PDF
 Ouvrez un PDF, cliquez sur un texte et modifiez-le. Gratuit, et vos fichiers restent sur votre appareil.
@@ -531,7 +543,7 @@ Terminé
 Dossier
 Restaurer l’original
 Télécharger les fichiers modifiés
-Page suiv., Page préc. : changer de fichier. F2 : renommer. Ctrl+Alt+M : déplacer.
+Page suiv., Page préc. : changer de fichier. F2 : renommer. Ctrl+S : enregistrer. Ctrl+Alt+M : déplacer.
 Saisir le mot de passe
 Déposez pour ouvrir
 Déplacer vers
@@ -672,6 +684,10 @@ Google Drive est facultatif. L’éditeur ne peut ouvrir que les fichiers que vo
 Confidentialité
 Autres moyens de paiement
 Les dons vont à {0}, qui garde cet éditeur gratuit pour tous. Ils ne sont pas déductibles des impôts.
+Enregistré automatiquement dans {0}
+Enregistré dans {0}
+Tout est enregistré.
+Ces modifications ne sont pas encore enregistrées. Choisissez Télécharger pour les garder.
 @de Deutsch
 PDF-Editor
 Öffne ein PDF, klicke auf einen Text und ändere ihn. Kostenlos, und deine Dateien bleiben auf deinem Gerät.
@@ -699,7 +715,7 @@ Fertig
 Ordner
 Original wiederherstellen
 Alle bearbeiteten herunterladen
-Bild ab, Bild auf: Datei wechseln. F2: umbenennen. Strg+Alt+M: verschieben.
+Bild ab, Bild auf: Datei wechseln. F2: umbenennen. Strg+S: speichern. Strg+Alt+M: verschieben.
 Passwort eingeben
 Zum Öffnen ablegen
 Verschieben nach
@@ -840,6 +856,10 @@ Google Drive ist freiwillig. Der Editor kann nur die Dateien öffnen, die du aus
 Datenschutz
 Weitere Zahlungsarten
 Spenden gehen an {0}. So bleibt dieser Editor für alle kostenlos. Sie sind nicht steuerlich absetzbar.
+Automatisch gespeichert in {0}
+Gespeichert in {0}
+Alles ist gespeichert.
+Diese Änderungen sind noch nicht gespeichert. Wähle Herunterladen, um sie zu behalten.
 @id Bahasa Indonesia
 Editor PDF
 Buka PDF, klik teks mana pun, lalu ubah. Gratis, dan file Anda tetap di perangkat Anda.
@@ -867,7 +887,7 @@ Selesai
 Folder
 Pulihkan asli
 Unduh semua yang diedit
-Page Down, Page Up: ganti file. F2: ganti nama. Ctrl+Alt+M: pindahkan.
+Page Down, Page Up: ganti file. F2: ganti nama. Ctrl+S: simpan. Ctrl+Alt+M: pindahkan.
 Masukkan kata sandi
 Lepaskan untuk membuka
 Pindahkan ke
@@ -1008,6 +1028,10 @@ Google Drive bersifat opsional. Editor hanya bisa membuka file yang Anda pilih, 
 Privasi
 Cara bayar lainnya
 Donasi masuk ke {0}, yang menjaga editor ini tetap gratis untuk semua. Donasi tidak mengurangi pajak.
+Tersimpan otomatis ke {0}
+Tersimpan ke {0}
+Semuanya sudah tersimpan.
+Perubahan ini belum tersimpan. Pilih Unduh untuk menyimpannya.
 @ru Русский
 Редактор PDF
 Откройте PDF, нажмите на любой текст и измените его. Бесплатно, файлы остаются на вашем устройстве.
@@ -1035,7 +1059,7 @@ Donasi masuk ke {0}, yang menjaga editor ini tetap gratis untuk semua. Donasi ti
 Папка
 Вернуть оригинал
 Скачать все изменённые
-Page Down, Page Up: смена файла. F2: переименовать. Ctrl+Alt+M: переместить.
+Page Down, Page Up: смена файла. F2: переименовать. Ctrl+S: сохранить. Ctrl+Alt+M: переместить.
 Ввести пароль
 Отпустите, чтобы открыть
 Переместить в
@@ -1176,6 +1200,10 @@ Google Диск подключать необязательно. Редакто�
 Конфиденциальность
 Другие способы оплаты
 Деньги получает {0}: благодаря им редактор остаётся бесплатным для всех. Налоговый вычет не предоставляется.
+Автоматически сохранено: {0}
+Сохранено: {0}
+Всё сохранено.
+Эти правки ещё не сохранены. Нажмите «Скачать», чтобы их не потерять.
 @ar العربية
 محرر PDF
 افتح ملف PDF وانقر على أي نص لتغييره. مجاني، وملفاتك تبقى على جهازك.
@@ -1203,7 +1231,7 @@ Google Диск подключать необязательно. Редакто�
 مجلد
 استعادة الأصل
 تنزيل كل الملفات المعدّلة
-Page Down وPage Up: للتبديل بين الملفات. F2: إعادة التسمية. Ctrl+Alt+M: نقل.
+Page Down وPage Up: للتبديل بين الملفات. F2: إعادة التسمية. Ctrl+S: حفظ. Ctrl+Alt+M: نقل.
 أدخل كلمة المرور
 أفلت للفتح
 نقل إلى
@@ -1344,6 +1372,10 @@ Page Down وPage Up: للتبديل بين الملفات. F2: إعادة الت
 الخصوصية
 طرق دفع أخرى
 تذهب التبرعات إلى {0} لإبقاء هذا المحرر مجانيًا للجميع. وهي غير قابلة للخصم الضريبي.
+حُفظ تلقائيًا في {0}
+حُفظ في {0}
+كل شيء محفوظ.
+لم تُحفظ هذه التغييرات بعد. اختر «تنزيل» للاحتفاظ بها.
 @hi हिन्दी
 PDF एडिटर
 PDF खोलें, किसी भी टेक्स्ट पर क्लिक करें और बदलें। मुफ़्त, और आपकी फ़ाइलें आपके डिवाइस पर ही रहती हैं।
@@ -1371,7 +1403,7 @@ PDF खोलें
 फ़ोल्डर
 मूल फ़ाइल वापस लाएँ
 बदली हुई सभी डाउनलोड करें
-Page Down, Page Up: फ़ाइल बदलें। F2: नाम बदलें। Ctrl+Alt+M: ले जाएँ।
+Page Down, Page Up: फ़ाइल बदलें। F2: नाम बदलें। Ctrl+S: सेव करें। Ctrl+Alt+M: ले जाएँ।
 पासवर्ड डालें
 खोलने के लिए छोड़ें
 यहाँ ले जाएँ
@@ -1512,6 +1544,10 @@ Google Drive वैकल्पिक है। एडिटर सिर्फ�
 निजता
 भुगतान के और तरीके
 दान {0} को जाता है, जो इस एडिटर को सबके लिए मुफ़्त रखता है। इस पर टैक्स में छूट नहीं मिलती।
+{0} में अपने आप सेव हो गया
+{0} में सेव हो गया
+सब कुछ सेव है।
+ये बदलाव अभी सेव नहीं हुए हैं। इन्हें रखने के लिए “डाउनलोड करें” चुनें।
 @zh 中文
 PDF 编辑器
 打开 PDF,点击任意文字即可修改。免费,文件不会离开您的设备。
@@ -1539,7 +1575,7 @@ PDF 编辑器
 文件夹
 恢复原件
 下载所有已编辑文件
-Page Down、Page Up:切换文件。F2:重命名。Ctrl+Alt+M:移动。
+Page Down、Page Up:切换文件。F2:重命名。Ctrl+S:保存。Ctrl+Alt+M:移动。
 输入密码
 松开即可打开
 移动到
@@ -1680,6 +1716,10 @@ Google 云端硬盘为可选功能。编辑器只能打开您选择的文件,文
 隐私
 更多支付方式
 捐款由 {0} 收取,用于让所有人继续免费使用此编辑器。捐款不可抵税。
+已自动保存到 {0}
+已保存到 {0}
+全部已保存。
+这些修改尚未保存。请选择“下载”以保留。
 @ja 日本語
 PDFエディター
 PDFを開き、文字をクリックして書き換えるだけ。無料で、ファイルは端末の外に出ません。
@@ -1707,7 +1747,7 @@ PDFを開く
 フォルダー
 元に戻す(原本)
 編集済みをすべてダウンロード
-Page Down、Page Up:ファイル切り替え。F2:名前変更。Ctrl+Alt+M:移動。
+Page Down、Page Up:ファイル切り替え。F2:名前変更。Ctrl+S:保存。Ctrl+Alt+M:移動。
 パスワードを入力
 ドロップして開く
 移動先
@@ -1848,3 +1888,7 @@ Googleドライブの利用は任意です。エディターが開けるのは�
 プライバシー
 その他の支払い方法
 寄付は {0} が受け取り、このエディターを誰でも無料で使えるようにするために使われます。税控除の対象にはなりません。
+{0} に自動保存しました
+{0} に保存しました
+すべて保存済みです。
+この変更はまだ保存されていません。残すには「ダウンロード」を選んでください。
