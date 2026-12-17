@@ -55,7 +55,7 @@ npm test             # drives the real app against real files
 npm run installer    # makes the installer for the computer you are on
 ```
 
-A tag like `v1.0.1` makes GitHub build, test and publish the Windows and Mac installers. Change the version in `desktop/package.json` first.
+Publishing a release with a tag like `v1.0.1` makes GitHub build and test the Windows and Mac installers, then attach them. Change the version in `desktop/package.json` first.
 
 ## How it is put together
 
