@@ -11,6 +11,9 @@ const saved = E.save(); E.undo(); ok('undo brings everything back', all() === be
 E.open(saved); ok('the saved file holds the change', !!find('UNIT A\nSAMP')); ok('the old text is really gone', !all().includes('AVE UNIT A'));
 ok('a 4x6 label prints at 300 dpi', (() => { const b = Buffer.from(E.label(0)); return b.readUInt32BE(16) === 1200 && b.readUInt32BE(20) === 1800; })());
 
+// the page scripts share one scope, so a name declared twice would stop a script from loading
+const { Script } = await import('node:vm'); for (const set of [['app', 'files'], ['app', 'drive', 'files']]) { let e = ''; try { new Script(set.map(f => fs.readFileSync(here('../site/' + f + '.js'), 'utf8').replace("'use strict';", '')).join('\n')); } catch (x) { e = x.message; } ok('no name clash: ' + set.join(' + '), !e, e); }
+
 // the languages
 const book = new Map(); let at; fs.readFileSync(here('../words.txt'), 'utf8').split(/\r?\n/).forEach((l, i) => { if (l[0] === '@') book.set(l.slice(1).split(' ')[0], at = []); else if (l && l[0] !== '#') at.push([l, i + 1]); });
 const en = book.get('en'), marks = s => (s.match(/\{\d\}|\\n/g) || []).sort().join();
@@ -21,7 +24,7 @@ const w = (await load(new URL('../worker.js', import.meta.url).pathname)).defaul
 for (const c of book.keys()) { const [s, h] = await get(c === 'en' ? '/' : '/' + c + '/'); ok('page: ' + c, s === 200 && h.includes('<html lang="' + c + '"') && !h.includes('<!--')); }
 ok('the browser’s language is used', (await get('/', { 'accept-language': 'pt-BR,pt;q=0.9' }))[1].includes('<html lang="pt"')); ok('a saved choice wins', (await get('/', { 'accept-language': 'pt', cookie: 'lang=ja' }))[1].includes('<html lang="ja"'));
 ok('unknown pages are 404', (await get('/api/x'))[0] === 404 && (await get('/xx/'))[0] === 404); ok('security headers', (await get('/'))[2].get('content-security-policy').includes("default-src 'none'"));
-const plain = await get('/'), full = await get('/', {}, { DONATE_URL: 'https://example.org/give', GOOGLE_CLIENT_ID: '123-a.apps.googleusercontent.com', GOOGLE_API_KEY: 'k' });
-ok('extras stay off until they are set', !/drive\.js|class="give"|data-gid/.test(plain[1]) && !plain[2].get('content-security-policy').includes('google')); ok('extras show when they are set', /drive\.js/.test(full[1]) && full[1].includes('href="https://example.org/give"') && full[2].get('content-security-policy').includes('https://apis.google.com'));
-ok('only https donation links', !(await get('/', {}, { DONATE_URL: 'javascript:alert(1)' }))[1].includes('class="give"'));
+const plain = await get('/'), full = await get('/', {}, { DONATE_LINKS: 'PayPal=https://example.org/give?a=1; More ways to pay=https://example.org/', DONATE_TO: 'Example', GOOGLE_CLIENT_ID: '123-a.apps.googleusercontent.com', GOOGLE_API_KEY: 'k' });
+ok('extras stay off until they are set', !/drive\.js|class="give"|data-gid/.test(plain[1]) && !plain[2].get('content-security-policy').includes('google')); ok('extras show when they are set', /drive\.js/.test(full[1]) && full[1].includes('https://example.org/give?a=1') && full[2].get('content-security-policy').includes('https://apis.google.com'));
+ok('only https donation links', !(await get('/', {}, { DONATE_LINKS: 'X=javascript:alert(1);=https://a.b;Y=http://a.b' }))[1].includes('class="give"'));
 console.log(bad ? bad + ' failed' : 'all passed'); process.exit(bad ? 1 : 0);

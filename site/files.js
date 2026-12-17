@@ -130,13 +130,13 @@ async function restore() {
 }
 
 // ---- the file list ----
-const tongue = $('.lang'); // the language switch goes where the person is
-function enter() { $('#home').hidden = true; $('#app').hidden = false; $('.end p').before(tongue); }
+const tongue = $('.lang'), heart = $('.give') || ''; // the language switch and donate button go where the person is
+function enter() { $('#home').hidden = true; $('#app').hidden = false; $('.end p').before(heart, tongue); }
 function title(it) { const i = $('#name'); renaming = null; i.value = it.name.replace(EXT, ''); i.readOnly = !!it.src; i.title = it.name; document.title = i.value; }
 async function visit(src, ref, quietly) {
   enter(); side.hidden = false; $('#find').value = ''; more = false; here = { src, ref, path: [], folders: [], files: [], q: '', busy: true }; const me = here; draw();
   try { const r = await src.list(ref); if (here !== me) return; Object.assign(here, r, { path: src.path(ref), busy: false }); if (!item && !quietly) { $('#empty').hidden = false; $('#empty p').textContent = T('Pick a file from the list.'); $('#unlock').hidden = true; } draw(); return here; }
-  catch (e) { if (here === me) { here = null; if (!item) { $('#app').hidden = true; $('#home').hidden = false; $('#home').prepend(tongue); } draw(); if (!e.quiet) toast(T(e.message), 1); } }
+  catch (e) { if (here === me) { here = null; if (!item) { $('#app').hidden = true; $('#home').hidden = false; $('#home').prepend(tongue); $('#home footer').append(heart); } draw(); if (!e.quiet) toast(T(e.message), 1); } }
 }
 async function pickFolder() {
   if (!canPin) return toast(T('Folders need Chrome or Edge on a computer. You can still open several files at once.'), 1);

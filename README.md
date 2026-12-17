@@ -35,7 +35,8 @@ If you publish a changed version, point the "Source code" link in `site/index.ht
 
 Add these to `"vars"` in `wrangler.jsonc`, then deploy. Leave them out and the buttons don't show.
 
-- `DONATE_URL`: the https address of your donation page. Shows a Donate button.
+- `DONATE_LINKS`: where people can donate, as `Name=https://address` pairs with `;` between them. Shows a Donate button.
+- `DONATE_TO`: who the donations go to, shown before anyone pays.
 - `GOOGLE_CLIENT_ID` and `GOOGLE_API_KEY`: let people open and save files in their own Google Drive. Both values are public. In [Google Cloud](https://console.cloud.google.com), make a project, turn on the Google Drive API and the Google Picker API, set up the consent screen with your site's address and its `/privacy` page, and add only the `drive.file` permission. Make an OAuth client of type "Web application" with your site as its JavaScript origin, and an API key limited to your site and those two APIs. The editor can then reach only the files a person picks, and those files never pass through your server.
 
 If you run your own copy, read `site/privacy.html` and make it true for yours.

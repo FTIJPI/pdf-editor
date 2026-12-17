@@ -41,7 +41,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .cta .alt{background:var(--paper);box-shadow:inset 0 0 0 2px var(--ink)}.cta .alt:hover{background:var(--board2)}
 .say{margin:0;font-size:18px;max-width:52ch}
 #home footer{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 24px;padding:16px max(24px,8vw) max(16px,env(safe-area-inset-bottom));color:var(--soft)}
-#home footer button{border:0;background:none;padding:8px 0;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#home footer button:not(.give){border:0;background:none;padding:8px 0;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
 /* editor */
 #app{position:fixed;inset:0;display:grid;grid-template-rows:auto auto minmax(0,1fr);grid-template-columns:auto minmax(0,1fr)}
@@ -141,7 +141,9 @@ dialog .b{height:44px;padding:0 16px}
 @media (max-height:600px){#side{overflow:auto}#list{flex:none;overflow:visible}.end p{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* language and donations */
-.give{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:8px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none}.give:hover{background:var(--act2)}.give svg{width:18px;height:18px;fill:var(--guide);stroke:none}
+.ways{display:grid;gap:8px;margin-bottom:16px}.ways a{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 16px;border-radius:10px;background:var(--act);color:#fff;font-weight:700;font-size:17px;text-decoration:none}.ways a:hover{background:var(--act2)}.ways a:last-child:not(:first-child){background:var(--board);color:var(--ink)}.ways a:last-child:not(:first-child):hover{background:var(--board2)}
+.end .give{flex:1 1 auto;justify-content:center;height:40px;padding:0 12px;font-size:14px}
+.give{border:0;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:8px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none}.give:hover{background:var(--act2)}.give svg{width:18px;height:18px;fill:var(--guide);stroke:none}
 .lang{position:relative;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 10px;border-radius:8px;font-weight:600}.lang:hover{background:var(--board2)}.lang:focus-within{outline:3px solid var(--guide);outline-offset:2px}.lang select{border:0;background:none;padding:0;height:40px;font-weight:600;max-width:140px;outline:0;cursor:pointer}
 #home .lang{flex:none;align-self:flex-end;margin:max(12px,env(safe-area-inset-top)) max(20px,8vw) 0;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
 .end .lang{flex:1 1 auto;justify-content:center;background:var(--board);color:var(--ink);font-size:14px}
@@ -211,6 +213,7 @@ Change what it says.</h1></div>
 <div id="toast" role="status" hidden></div>
 <dialog id="dlg"><form method="dialog"><h2></h2><p></p><input type="password" autocomplete="off" aria-label="PDF password"><div class="set"><button class="b" value="no" type="submit">Cancel</button><button class="b go" value="yes" type="submit"></button></div></form></dialog>
 <dialog id="mover"><h2>Move to</h2><input id="to" type="search" placeholder="Find a folder" aria-label="Find a folder" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="tos"><div id="tos" role="listbox" aria-label="Folders"></div><form method="dialog" class="set"><button class="b">Cancel</button></form></dialog>
+<dialog id="give"><h2>Donate</h2><p></p><div class="ways"></div><form method="dialog" class="set"><button class="b">Close</button></form></dialog>
 <dialog id="about"><h2>Free and open source</h2><p>PDF Editor runs in your browser. It uses the MuPDF engine by Artifex. Both are licensed under AGPL-3.0, so you can read, copy and change the code.</p><!--drive--><p><a href="https://github.com/FTIJPI/pdf-editor" target="_blank" rel="noopener">Source code</a> <a href="https://github.com/ArtifexSoftware/mupdf.js" target="_blank" rel="noopener" translate="no">MuPDF.js</a> <a href="/privacy">Privacy</a></p><form method="dialog" class="set"><button class="b go">Close</button></form></dialog>
 <input type="file" id="file" accept="application/pdf,.pdf,image/png,image/jpeg" multiple hidden>
 <!--words-->

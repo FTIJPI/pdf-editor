@@ -218,6 +218,10 @@ function give(b, name) { const a = el('a'); a.href = URL.createObjectURL(b); a.d
 async function download(x) { give(new Blob([await callDoc(x.id, 'save')], { type: MIME[x.kind] }), x.name); x.dirty = false; setState(x, ''); }
 const act = {
   open: () => $('#file').click(), about: () => $('#about').showModal(),
+  give: () => {
+    const { to, ways } = JSON.parse($('.give').dataset.give), d = $('#give'), box = d.querySelector('.ways'); box.textContent = ''; d.querySelector('p').textContent = T('Donations go to {0}, which keeps this editor free for everyone. They aren’t tax-deductible.', to);
+    for (const [name, url] of ways) { const a = el('a', '', box); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = T(name); } d.showModal();
+  },
   sample: async () => { toast(T('Getting the editor ready'), 0, 6e4); try { await addFiles([new File([await callDoc(null, 'sample')], T('Sample label') + '.pdf', { type: 'application/pdf' })]); $('#toast').hidden = true; } catch (e) { toast(T(e.message), 1); } },
   undo: () => step('undo'), redo: () => step('redo'),
   in: () => { fit = false; setZ(z * 1.25); }, out: () => { fit = false; setZ(z / 1.25); }, fit: () => { fit = true; doFit(); },

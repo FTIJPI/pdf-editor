@@ -166,6 +166,8 @@ Sign in to Google to continue.
 Google Drive didn’t answer. Try again.
 Google Drive is optional. The editor can open only the files you pick, and they go straight between Google and your browser.
 Privacy
+More ways to pay
+Donations go to {0}, which keeps this editor free for everyone. They aren’t tax-deductible.
 @es Español
 Editor de PDF
 Abre un PDF, haz clic en cualquier texto y cámbialo. Gratis, y tus archivos no salen de tu dispositivo.
@@ -332,6 +334,8 @@ Inicia sesión en Google para continuar.
 Google Drive no respondió. Inténtalo de nuevo.
 Google Drive es opcional. El editor solo puede abrir los archivos que elijas, que viajan directamente entre Google y tu navegador.
 Privacidad
+Más formas de pago
+Las donaciones van a {0}, que mantiene este editor gratis para todos. No son deducibles de impuestos.
 @pt Português
 Editor de PDF
 Abra um PDF, clique em qualquer texto e altere. Grátis, e seus arquivos não saem do seu dispositivo.
@@ -498,6 +502,8 @@ Entre no Google para continuar.
 O Google Drive não respondeu. Tente de novo.
 O Google Drive é opcional. O editor só pode abrir os arquivos que você escolher, que vão direto entre o Google e o seu navegador.
 Privacidade
+Mais formas de pagamento
+As doações vão para {0}, que mantém este editor grátis para todos. Elas não são dedutíveis de impostos.
 @fr Français
 Éditeur PDF
 Ouvrez un PDF, cliquez sur un texte et modifiez-le. Gratuit, et vos fichiers restent sur votre appareil.
@@ -664,6 +670,8 @@ Connectez-vous à Google pour continuer.
 Google Drive n’a pas répondu. Réessayez.
 Google Drive est facultatif. L’éditeur ne peut ouvrir que les fichiers que vous choisissez ; ils passent directement entre Google et votre navigateur.
 Confidentialité
+Autres moyens de paiement
+Les dons vont à {0}, qui garde cet éditeur gratuit pour tous. Ils ne sont pas déductibles des impôts.
 @de Deutsch
 PDF-Editor
 Öffne ein PDF, klicke auf einen Text und ändere ihn. Kostenlos, und deine Dateien bleiben auf deinem Gerät.
@@ -830,6 +838,8 @@ Melde dich bei Google an, um fortzufahren.
 Google Drive hat nicht geantwortet. Versuche es erneut.
 Google Drive ist freiwillig. Der Editor kann nur die Dateien öffnen, die du auswählst; sie gehen direkt zwischen Google und deinem Browser hin und her.
 Datenschutz
+Weitere Zahlungsarten
+Spenden gehen an {0}. So bleibt dieser Editor für alle kostenlos. Sie sind nicht steuerlich absetzbar.
 @id Bahasa Indonesia
 Editor PDF
 Buka PDF, klik teks mana pun, lalu ubah. Gratis, dan file Anda tetap di perangkat Anda.
@@ -996,6 +1006,8 @@ Masuk ke Google untuk melanjutkan.
 Google Drive tidak menjawab. Coba lagi.
 Google Drive bersifat opsional. Editor hanya bisa membuka file yang Anda pilih, dan file itu berpindah langsung antara Google dan browser Anda.
 Privasi
+Cara bayar lainnya
+Donasi masuk ke {0}, yang menjaga editor ini tetap gratis untuk semua. Donasi tidak mengurangi pajak.
 @ru Русский
 Редактор PDF
 Откройте PDF, нажмите на любой текст и измените его. Бесплатно, файлы остаются на вашем устройстве.
@@ -1162,6 +1174,8 @@ Page Down, Page Up: смена файла. F2: переименовать. Ctrl+
 Google Диск не ответил. Попробуйте ещё раз.
 Google Диск подключать необязательно. Редактор открывает только выбранные вами файлы, и они передаются напрямую между Google и вашим браузером.
 Конфиденциальность
+Другие способы оплаты
+Деньги получает {0}: благодаря им редактор остаётся бесплатным для всех. Налоговый вычет не предоставляется.
 @ar العربية
 محرر PDF
 افتح ملف PDF وانقر على أي نص لتغييره. مجاني، وملفاتك تبقى على جهازك.
@@ -1328,6 +1342,8 @@ Page Down وPage Up: للتبديل بين الملفات. F2: إعادة الت
 لم يستجب Google Drive. حاول مرة أخرى.
 استخدام Google Drive اختياري. لا يستطيع المحرر فتح سوى الملفات التي تختارها، وتنتقل مباشرة بين Google ومتصفحك.
 الخصوصية
+طرق دفع أخرى
+تذهب التبرعات إلى {0} لإبقاء هذا المحرر مجانيًا للجميع. وهي غير قابلة للخصم الضريبي.
 @hi हिन्दी
 PDF एडिटर
 PDF खोलें, किसी भी टेक्स्ट पर क्लिक करें और बदलें। मुफ़्त, और आपकी फ़ाइलें आपके डिवाइस पर ही रहती हैं।
@@ -1494,6 +1510,8 @@ PDF सेव नहीं हुई: {0}
 Google Drive ने जवाब नहीं दिया। फिर कोशिश करें।
 Google Drive वैकल्पिक है। एडिटर सिर्फ़ आपकी चुनी हुई फ़ाइलें खोल सकता है, और वे सीधे Google और आपके ब्राउज़र के बीच जाती हैं।
 निजता
+भुगतान के और तरीके
+दान {0} को जाता है, जो इस एडिटर को सबके लिए मुफ़्त रखता है। इस पर टैक्स में छूट नहीं मिलती।
 @zh 中文
 PDF 编辑器
 打开 PDF,点击任意文字即可修改。免费,文件不会离开您的设备。
@@ -1660,6 +1678,8 @@ PDF 密码
 Google 云端硬盘没有响应,请重试。
 Google 云端硬盘为可选功能。编辑器只能打开您选择的文件,文件直接在 Google 与您的浏览器之间传输。
 隐私
+更多支付方式
+捐款由 {0} 收取,用于让所有人继续免费使用此编辑器。捐款不可抵税。
 @ja 日本語
 PDFエディター
 PDFを開き、文字をクリックして書き換えるだけ。無料で、ファイルは端末の外に出ません。
@@ -1826,3 +1846,5 @@ PDFを保存できませんでした:{0}
 Googleドライブが応答しません。もう一度お試しください。
 Googleドライブの利用は任意です。エディターが開けるのは選んだファイルだけで、Googleとブラウザーの間で直接やり取りされます。
 プライバシー
+その他の支払い方法
+寄付は {0} が受け取り、このエディターを誰でも無料で使えるようにするために使われます。税控除の対象にはなりません。
