@@ -25,10 +25,24 @@ jobs:
       - run: npm ci && node node_modules/electron/install.js
       - run: npm test
       - run: npm run installer
-        env: { CSC_IDENTITY_AUTO_DISCOVERY: 'false' }
+        env: { CSC_IDENTITY_AUTO_DISCOVERY: 'false', CSC_FOR_PULL_REQUEST: 'true' }
       - name: Test the packaged app
         run: node test.mjs
         env: { APP: '${{ matrix.app }}' }
+      - name: Check the Mac app's signature, from inside the disk image
+        if: runner.os == 'macOS'
+        run: |
+          hdiutil attach out/PDF-Editor-Mac.dmg -nobrowse -mountpoint /tmp/pdfed
+          codesign --verify --deep --strict --verbose=2 "/tmp/pdfed/PDF Editor.app"
+          codesign -dv "/tmp/pdfed/PDF Editor.app" 2>&1 | grep -i "signature\|identifier"
+          lipo -archs "/tmp/pdfed/PDF Editor.app/Contents/MacOS/PDF Editor"
+          hdiutil detach /tmp/pdfed
+      - name: Install it the way a person would, then test that copy
+        if: runner.os == 'Windows'
+        run: |
+          ./out/PDF-Editor-Windows.exe //S; for i in $(seq 1 60); do [ -f "$LOCALAPPDATA/Programs/pdf-editor-desktop/PDF Editor.exe" ] && break; sleep 2; done; sleep 5
+          ls "$LOCALAPPDATA/Programs"; APP="$(cygpath -w "$LOCALAPPDATA/Programs/pdf-editor-desktop/PDF Editor.exe")" node test.mjs
+          reg query "HKCU\\Software\\Classes\\.pdf\\OpenWithProgids"
       - uses: actions/upload-artifact@v4
         with: { name: '${{ matrix.file }}', path: 'desktop/out/${{ matrix.file }}', if-no-files-found: error }
   release:
