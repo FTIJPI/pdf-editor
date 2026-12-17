@@ -1,0 +1,64 @@
+# PDF Editor
+
+Open a PDF, click any text and change it. Press Enter to break a line. It runs in the browser: files opened from your computer are never uploaded.
+
+Live at https://pdfeditor.nvliquidation.com
+
+## What it does
+
+- Changes the real text in a PDF, in the file's own font when it has the letters, and in a close match when it doesn't
+- Adds text, and erases words from scans, PNG and JPG files
+- Opens many files at once. Page Up and Page Down switch between them
+- In Chrome and Edge, opens a whole folder, saves edits back by itself, and keeps each original so it can be restored
+- Prints 4×6 in labels at 300 dpi, in pure black and white so barcodes stay sharp
+- Opens password-protected PDFs, and turns form fields into text
+- Works on phones, and in 11 languages
+
+## What it can't do
+
+It doesn't reflow whole paragraphs across pages, recognize text in scans (OCR), or sign documents.
+
+## Run it
+
+```sh
+npm install
+npm test          # checks the editing engine and the pages it serves
+npm run dev       # opens it on your computer
+npm run deploy    # publishes it to your own Cloudflare account
+```
+
+Before you deploy, create a KV namespace with `npx wrangler kv namespace create LIB` and put its id in `wrangler.jsonc`. It keeps a copy of the engine, checked against a fixed SHA-256, so the page doesn't depend on a CDN.
+
+If you publish a changed version, point the "Source code" link in `site/index.html` at your own code. The license asks for that.
+
+## Optional extras
+
+Add these to `"vars"` in `wrangler.jsonc`, then deploy. Leave them out and the buttons don't show.
+
+- `DONATE_URL`: the https address of your donation page. Shows a Donate button.
+- `GOOGLE_CLIENT_ID` and `GOOGLE_API_KEY`: let people open and save files in their own Google Drive. Both values are public. In [Google Cloud](https://console.cloud.google.com), make a project, turn on the Google Drive API and the Google Picker API, set up the consent screen with your site's address and its `/privacy` page, and add only the `drive.file` permission. Make an OAuth client of type "Web application" with your site as its JavaScript origin, and an API key limited to your site and those two APIs. The editor can then reach only the files a person picks, and those files never pass through your server.
+
+If you run your own copy, read `site/privacy.html` and make it true for yours.
+
+## How it is put together
+
+| File | Job |
+| --- | --- |
+| `site/engine.js` | Reads, removes and draws text with MuPDF, in a web worker |
+| `site/app.js` | The page: selecting, typing, zoom, download, languages |
+| `site/files.js` | Opening, folders, saving, renaming, printing |
+| `site/drive.js` | Optional Google Drive, loaded only when it is set up |
+| `worker.js` | The small server: the page, its languages and the engine files |
+| `words.txt` | Every language |
+
+## Add or fix a language
+
+Edit `words.txt`. Each language is a block whose lines match the English block one for one. To add one, copy the English block, change its first line to the language's code and name, and translate. `npm test` says which line is off. The translations have not all been checked by native speakers, so corrections are welcome.
+
+## Add your own file source
+
+`serve(req, env, add)` in `worker.js` can load one more script before `files.js`. If that script sets `window.plus`, the editor uses it as another place to open and save files.
+
+## License
+
+AGPL-3.0-or-later, see `LICENSE`. The engine is [MuPDF.js](https://github.com/ArtifexSoftware/mupdf.js) by Artifex, also AGPL-3.0. You may use, change and sell this, but anyone who uses your version, including over a network, must be able to get its source code. The interface font is Archivo, under the SIL Open Font License.

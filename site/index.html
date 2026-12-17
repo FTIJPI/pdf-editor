@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>PDF Editor</title>
+<meta name="description" content="Open a PDF, click any text and change it. Free, and your files stay on your device.">
+<meta name="theme-color" content="#dce5e8">
+<!--alt-->
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/lib/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* PDF Editor. AGPL-3.0-or-later. Colors come from print paste-up: grey board, black ink, non-photo blue guides. */
+@font-face{font-family:Archivo;src:url(/lib/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--board:#dce5e8;--board2:#cfdade;--ink:#13222a;--soft:#4b5f69;--act:#0a6689;--act2:#084f6b;--guide:#58b9d8;--tint:rgba(88,185,216,.16);--red:#bd2f1d;--warn:#ffd466;--paper:#fff;--bar:#f5f8f9;--line:#b9c8ce;--z:1;--kb:0px}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ol{line-height:1.5}body{font:500 15px/1.4 Archivo,system-ui,sans-serif;color:var(--ink);background:var(--board);overflow:hidden;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--guide);outline-offset:2px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;min-width:40px;padding:0 10px;border:0;border-radius:8px;background:none;font-weight:600;white-space:nowrap;transition:background .12s}
+.b:hover{background:var(--board2)}.b:active{transform:translateY(1px)}
+.b[disabled]{opacity:.35;pointer-events:none}
+.b[aria-pressed=true]{background:var(--ink);color:#fff}
+.go{background:var(--act);color:#fff;padding:0 16px}.go:hover{background:var(--act2)}
+
+/* home */
+#home{position:fixed;inset:0;overflow:auto;display:flex;flex-direction:column;background:linear-gradient(rgba(88,185,216,.3) 1px,transparent 1px) 0 -1px/32px 32px,linear-gradient(90deg,rgba(88,185,216,.3) 1px,transparent 1px) -1px 0/32px 32px,var(--board)}
+#hero{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:36px;padding:48px max(24px,8vw);max-width:1240px}
+#frame{position:relative;border:2px solid var(--act);background:var(--paper);padding:.18em .3em .24em;font-size:clamp(40px,7.6vw,98px);margin-left:-4px;max-width:100%}
+#frame i{position:absolute;width:12px;height:12px;background:var(--act);border:2px solid #fff}
+#frame i:nth-of-type(1){left:-7px;top:-7px}#frame i:nth-of-type(2){right:-7px;top:-7px}#frame i:nth-of-type(3){left:-7px;bottom:-7px}#frame i:nth-of-type(4){right:-7px;bottom:-7px}
+#head{margin:0;font-size:1em;font-weight:800;font-stretch:88%;line-height:.98;letter-spacing:-.025em;outline:0;overflow-wrap:anywhere;caret-color:var(--red);white-space:pre-wrap}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cta .b{height:56px;font-size:18px;padding:0 24px;border-radius:10px}
+.cta .alt{background:var(--paper);box-shadow:inset 0 0 0 2px var(--ink)}.cta .alt:hover{background:var(--board2)}
+.say{margin:0;font-size:18px;max-width:52ch}
+#home footer{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 24px;padding:16px max(24px,8vw) max(16px,env(safe-area-inset-bottom));color:var(--soft)}
+#home footer button{border:0;background:none;padding:8px 0;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+/* editor */
+#app{position:fixed;inset:0;display:grid;grid-template-rows:auto auto minmax(0,1fr);grid-template-columns:auto minmax(0,1fr)}
+#top,#bar{grid-column:1/-1}#stage{grid-column:2}
+#pinned h2{margin:0 0 10px;font-size:18px;font-weight:700}#pins{display:flex;flex-wrap:wrap;gap:10px}
+.pin{display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:center;text-align:left;padding:10px 16px 10px 12px;border:0;border-radius:10px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);font-weight:700;max-width:min(320px,100%);overflow-wrap:anywhere}
+.pin:hover{box-shadow:inset 0 0 0 2px var(--act)}.pin svg{grid-row:1/3;color:var(--act);fill:var(--guide)}.pin small{font-size:13px;font-weight:500;color:var(--soft)}
+#who{flex:1 1 60px;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+#status{border:0;background:none;padding:0 10px;font-size:13px;line-height:16px;height:16px;color:var(--soft);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:default}
+#status.saved{color:#1d7a46}#status.late{color:#8a5a00}#status.failed{color:var(--red);font-weight:700;text-decoration:underline;cursor:pointer}#status.local{color:#8a5a00}
+#count{min-width:62px;text-align:center;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+#side{grid-column:1;width:320px;display:flex;flex-direction:column;min-height:0;background:var(--bar);border-right:1px solid var(--line);z-index:4}
+.src{display:flex;gap:4px;padding:10px 10px 6px}.src .b{flex:1 1 auto;background:var(--board);padding:0 8px;font-size:14px}.src .b:hover{background:var(--board2)}.src .x{display:none;flex:0 0 40px}
+#crumb{display:flex;align-items:flex-start;gap:2px;padding:4px 6px 4px 14px}#path{flex:1;min-width:0;padding:9px 0;font-weight:700;overflow-wrap:anywhere;line-height:1.3}#path button{border:0;background:none;padding:0;text-align:left;font-weight:inherit;overflow-wrap:anywhere}#path button:not(:last-child){color:var(--act);text-decoration:underline;text-underline-offset:3px}
+#star[aria-pressed=true]{background:none;color:var(--act)}#star[aria-pressed=true] svg{fill:var(--guide)}#sort{font-size:13px;padding:0 6px}
+#find{margin:4px 10px 8px;height:40px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:0 10px;min-width:0}
+#list{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 6px 6px}#list p{padding:8px;margin:0;color:var(--soft)}
+#list button{display:flex;align-items:flex-start;gap:8px;width:100%;min-height:44px;padding:11px 8px;border:0;border-radius:8px;background:none;text-align:left;font-size:14px;line-height:1.35}
+#list button:hover{background:var(--board)}#list button span{flex:1;min-width:0;overflow-wrap:anywhere}#list small,#list time{color:var(--soft);font-size:13px;white-space:nowrap}#list time{display:block;margin-top:2px;font-variant-numeric:tabular-nums}#list svg{width:18px;height:18px;color:var(--act)}
+#list [aria-current]{background:var(--ink);color:#fff}#list [aria-current]:hover{background:var(--ink)}#list [aria-current] small,#list [aria-current] time{color:#fff}#list .dir{font-weight:700}#list .more{color:var(--act);font-weight:700}#list .failed small{color:var(--red);font-weight:700}
+.end{padding:6px 10px max(8px,env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--soft);font-size:13px}.end{display:flex;flex-wrap:wrap;gap:6px}.end p{margin:2px 4px;flex:1 1 100%}.end .b{flex:1 1 auto;color:var(--ink);background:var(--board)}
+#empty{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font-size:20px;font-weight:700}#empty p{margin:0 0 16px;max-width:36ch;overflow-wrap:anywhere}
+#name[readonly]{cursor:text}#paper{height:40px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:0 4px;font-weight:600;font-size:14px}
+#toast button{margin-left:14px;border:0;background:none;color:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px;padding:4px}
+#mover{width:min(560px,calc(100vw - 32px))}#mover input{margin-bottom:8px}#tos{height:min(380px,48vh);overflow:auto;margin:0 -8px 16px}#tos button{display:block;width:100%;min-height:44px;padding:8px;border:0;border-radius:8px;background:none;text-align:left;font-weight:700;overflow-wrap:anywhere;line-height:1.3}#tos small{display:block;font-weight:500;color:var(--soft);font-size:13px}#tos [aria-selected=true]{background:var(--ink);color:#fff}#tos [aria-selected=true] small{color:#fff}#tos p{padding:8px;margin:0;color:var(--soft)}
+#top{display:flex;align-items:center;gap:4px;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));background:var(--bar);z-index:5;min-width:0}
+#name{width:100%;min-width:0;height:24px;padding:0 10px;border:0;border-radius:8px;background:none;font-weight:700;text-overflow:ellipsis}
+#name:hover{background:var(--board2)}#name:focus{background:#fff}
+#bar{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 12px;background:var(--bar);border-bottom:1px solid var(--line);z-index:5}
+.set{display:flex;align-items:center;gap:4px}
+#hint{color:var(--soft);min-width:0}
+.sp{flex:1}
+#zv{min-width:58px;font-variant-numeric:tabular-nums}
+#fmt select{height:40px;max-width:190px;min-width:0;border:1px solid var(--line);border-radius:8px;background:#fff;padding:0 8px;font-weight:600;text-overflow:ellipsis}
+#fmt .step{display:flex;border:1px solid var(--line);border-radius:8px;background:#fff}
+#fmt .step .b{height:38px;min-width:38px;padding:0}
+#size{width:48px;height:38px;border:0;background:none;text-align:center;font-weight:600;font-variant-numeric:tabular-nums;padding:0;border-radius:0}
+#col{width:40px;height:40px;padding:8px;border:0;background:none;border-radius:8px;cursor:pointer}
+#col::-webkit-color-swatch-wrapper{padding:0}#col::-webkit-color-swatch{border:1px solid var(--line);border-radius:5px}
+#del{color:var(--red)}
+#stage{overflow:auto;overscroll-behavior:contain;position:relative;outline:0}
+#pages{display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px 16px 120px;min-width:max-content;margin:auto}
+.pg{position:relative;background:var(--paper);box-shadow:0 1px 2px rgba(19,34,42,.25),0 10px 30px rgba(19,34,42,.12);width:calc(var(--z)*var(--w)*1px);height:calc(var(--z)*var(--h)*1px)}
+.pg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hit{position:absolute;padding:0;margin:0;border:1px solid var(--guide);background:none;transform-origin:0 0;cursor:text;border-radius:0;animation:ink .35s}
+@keyframes ink{from{opacity:0}}
+.hit:hover{background:var(--tint);border-color:var(--act)}
+#stage[data-tool=add] .hit,#stage[data-tool=erase] .hit{pointer-events:none;opacity:.35}
+#stage[data-tool=add] .pg{cursor:crosshair}
+#stage[data-tool=erase] .pg{cursor:crosshair;touch-action:none}
+#sel{position:absolute;border:2px solid var(--red);background:rgba(189,47,29,.12)}
+.note{position:absolute;left:8px;right:8px;top:8px;margin:auto;width:fit-content;max-width:calc(100% - 16px);background:var(--warn);padding:8px 12px;border-radius:8px;font-size:14px;z-index:1}
+.note button{display:block;margin-top:6px;border:0;background:var(--ink);color:#fff;border-radius:6px;padding:8px 12px;font-weight:600}
+.box{position:absolute;width:0;height:0;transform-origin:0 0;z-index:3}
+.fr{position:absolute;outline:2px solid var(--act);outline-offset:3px;min-width:8px}
+.ed{outline:0;white-space:pre;caret-color:var(--red);min-width:4px;font-kerning:none;font-variant-ligatures:none;cursor:text;-webkit-user-select:text;user-select:text}
+.ed::selection,.ed ::selection{background:rgba(88,185,216,.45)}
+.grip,.wide{position:absolute;background:var(--act);color:#fff;border:2px solid #fff;touch-action:none;padding:0;display:grid;place-items:center}
+.grip{left:-5px;bottom:calc(100% + 7px);height:32px;min-width:32px;border-radius:8px;cursor:move}
+.grip svg{width:16px;height:16px}
+.wide{right:-13px;top:calc(50% - 12px);width:14px;height:24px;border-radius:5px;cursor:ew-resize}
+.wide:after,.grip:after{content:"";position:absolute;inset:-10px}
+.busy .fr{opacity:.6}
+#toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;max-width:min(92vw,560px);z-index:20;font-weight:600}
+#toast.warn{background:var(--warn);color:var(--ink)}
+#drop{position:fixed;inset:12px;border:4px dashed var(--act);border-radius:16px;background:rgba(220,229,232,.9);display:grid;place-items:center;font-size:clamp(28px,5vw,56px);font-weight:800;font-stretch:88%;z-index:30;pointer-events:none}
+dialog{border:0;border-radius:14px;padding:24px;width:min(440px,calc(100vw - 32px));color:var(--ink);background:#fff}
+dialog::backdrop{background:rgba(19,34,42,.5)}
+dialog h2{margin:0 0 8px;font-size:22px;line-height:1.15;font-weight:800}
+dialog p{margin:0 0 16px}dialog a{color:var(--act)}
+dialog input{width:100%;height:48px;border:2px solid var(--line);border-radius:8px;padding:0 12px;margin:0 0 16px;font-size:16px}
+dialog .set{justify-content:flex-end;flex-wrap:wrap;gap:8px}
+dialog .b{height:44px;padding:0 16px}
+.m{display:none}
+@media (max-width:1080px){#hint{display:none}}
+@media (min-width:761px) and (max-width:1100px){#side{width:264px}#top .b span.d{display:none}}
+@media (max-width:760px){
+ #app{grid-template-rows:auto minmax(0,1fr) auto}
+ #side{position:absolute;inset:0;width:auto;z-index:12;border:0;padding-top:env(safe-area-inset-top)}.src .x{display:inline-flex}.src .b{height:44px}#find{height:44px;font-size:16px}#crumb .b{height:44px;min-width:44px}
+ #stage{grid-column:1/-1}#name{font-size:16px}.many #idle .zoom{display:none}
+ #nav{position:absolute;right:8px;bottom:calc(74px + env(safe-area-inset-bottom));background:var(--bar);border-radius:12px;box-shadow:0 2px 12px rgba(19,34,42,.28);z-index:4}#nav .b{height:48px;min-width:48px}#app:has(#fmt:not([hidden])) #nav{display:none}
+ #bar{grid-row:3;border:0;border-top:1px solid var(--line);padding:6px 8px;padding-bottom:max(6px,env(safe-area-inset-bottom));transform:translateY(calc(-1*var(--kb)))}
+ #stage{grid-row:2}.d{display:none}.m{display:inline-flex}
+ #top{padding-left:6px;padding-right:8px;gap:2px}#top .go{padding:0 12px}
+ #idle{width:100%;gap:2px}#idle .tools{flex:1}#idle .tools .b{flex:1 1 0;flex-direction:column;gap:2px;height:50px;font-size:12px;padding:0 4px}
+ #idle .b{padding:0 6px}#zv{display:none}#idle .zoom .b{height:50px}
+ #fmt{display:grid;grid-template-columns:auto 1fr auto auto;gap:6px;width:100%}
+ #fmt .row{grid-column:1/-1;grid-row:2;justify-content:space-between}
+ #fmt select{width:100%;max-width:none;height:44px;font-size:16px}#fmt .b{height:44px}#fmt .step .b{height:42px;min-width:42px}#size{height:42px;width:40px;font-size:16px}#col{height:44px;width:44px}
+ #pages{padding:16px 10px 180px}
+ #hero{padding:32px 20px;gap:28px}#frame{font-size:clamp(36px,13.2vw,76px)}#home footer{padding-left:20px;padding-right:20px}
+ #toast{bottom:calc(130px + env(safe-area-inset-bottom))}
+ .cta{align-self:stretch}.cta .b{flex:1 1 auto}
+}
+@media (min-width:761px){#fmt{display:flex;align-items:center;gap:8px;width:100%}#fmt .row{gap:6px}#can{order:8;margin-left:auto}#ok{order:9}#del{order:7}}
+@media (min-width:761px) and (max-height:760px){#frame{font-size:clamp(40px,14vh,92px)}#hero{gap:24px;padding-top:24px;padding-bottom:16px}}
+@media (max-height:600px){#side{overflow:auto}#list{flex:none;overflow:visible}.end p{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* language and donations */
+.give{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:8px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none}.give:hover{background:var(--act2)}.give svg{width:18px;height:18px;fill:var(--guide);stroke:none}
+.lang{position:relative;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 10px;border-radius:8px;font-weight:600}.lang:hover{background:var(--board2)}.lang:focus-within{outline:3px solid var(--guide);outline-offset:2px}.lang select{border:0;background:none;padding:0;height:40px;font-weight:600;max-width:140px;outline:0;cursor:pointer}
+#home .lang{flex:none;align-self:flex-end;margin:max(12px,env(safe-area-inset-top)) max(20px,8vw) 0;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+.end .lang{flex:1 1 auto;justify-content:center;background:var(--board);color:var(--ink);font-size:14px}
+:is([lang|=zh],[lang=ja],[lang=ko],[lang=ar],[lang=hi],[lang=vi],[lang=ru]) #head{letter-spacing:0;line-height:1.15}@media (max-width:760px){:is([lang=ja],[lang=ru]) #frame{font-size:clamp(26px,9.2vw,60px)}}
+[dir=rtl] .src,[dir=rtl] #side{text-align:right}[dir=rtl] #list button,[dir=rtl] #path button,[dir=rtl] #tos button,[dir=rtl] .pin{text-align:right}[dir=rtl] #nav svg{transform:scaleX(-1)}[dir=rtl] #side{border-right:0;border-left:1px solid var(--line)}
+</style>
+</head>
+<body>
+<main id="home">
+ <label class="lang"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 4 6 4 9s-1 6-4 9c-3-3-4-6-4-9s1-6 4-9"/></svg><select id="lang" aria-label="Language"><!--langs--></select></label>
+ <div id="hero">
+  <div id="frame"><i></i><i></i><i></i><i></i><h1 id="head" contenteditable="true" spellcheck="false">Open a PDF.
+Change what it says.</h1></div>
+  <div class="cta"><button class="b go" data-do="open">Open PDFs</button><button class="b alt" data-do="folder" data-pc>Open a folder</button></div>
+  <p class="say">Pick any text to edit it, and press Enter to break a line. <span class="d">You can also drop files anywhere on this page.</span></p>
+  <section id="pinned" hidden><h2>Pinned folders</h2><div id="pins"></div></section>
+ </div>
+ <footer><span>Files you open from this device are never uploaded.</span><button data-do="sample">Try a sample label</button><button data-do="about">Open source</button><!--give--></footer>
+</main>
+
+<div id="app" hidden>
+ <header id="top">
+  <button class="b" data-do="files" aria-label="Show or hide files" title="Files"><svg viewBox="0 0 24 24"><path d="M3 19V5h6l2 3h10v3M3 19l3-8h16l-3 8z"/></svg><span class="d">Files</span></button>
+  <div id="who"><input id="name" aria-label="File name" title="Rename (F2)" spellcheck="false" autocomplete="off"><button id="status" hidden></button></div>
+  <div id="nav" class="set" hidden><button class="b" data-do="prev" aria-label="Previous file" title="Previous file (Page Up)"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><span id="count"></span><button class="b" data-do="next" aria-label="Next file" title="Next file (Page Down)"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
+  <button class="b" id="undo" data-do="undo" aria-label="Undo" title="Undo (Ctrl+Z)"><svg viewBox="0 0 24 24"><path d="M8 4 3 9l5 5M3 9h11a6 6 0 0 1 0 12h-3"/></svg></button>
+  <button class="b" id="redo" data-do="redo" aria-label="Redo" title="Redo (Ctrl+Shift+Z)"><svg viewBox="0 0 24 24"><path d="m16 4 5 5-5 5M21 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+  <button class="b d" id="move" data-do="move" aria-label="Move to another folder" title="Move (Ctrl+Alt+M)" hidden><svg viewBox="0 0 24 24"><path d="M3 12V5h6l2 3h10v11H3v-3M3 15h10m-4-4 4 4-4 4"/></svg><span class="d">Move</span></button>
+  <button class="b" id="print" data-do="print" aria-label="Print" title="Print (Ctrl+P)"><svg viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H3V8h18v9h-4M7 14h10v7H7z"/></svg><span class="d">Print</span></button>
+  <select id="paper" class="d" aria-label="Print size" title="Print size"><option value="label">4×6 label</option><option value="orig">Original size</option></select>
+  <button class="b go" data-do="save" title="Download (Ctrl+S)" aria-label="Download"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg><span class="d">Download</span></button>
+ </header>
+ <div id="bar">
+  <div id="idle" class="set" style="flex:1;min-width:0">
+   <div class="set tools" role="group" aria-label="Tools">
+    <button class="b" data-tool="edit"><svg viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>Edit text</button>
+    <button class="b" data-tool="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add text</button>
+    <button class="b" data-tool="erase"><svg viewBox="0 0 24 24"><path d="m8 20-5-5L14 4l6 6-10 10zM8 20h13M8.500 9.500l6 6"/></svg>Erase</button>
+   </div>
+   <span id="hint"></span><span class="sp d"></span>
+   <div class="set zoom"><button class="b" data-do="out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button class="b" id="zv" data-do="fit" title="Fit to window"></button><button class="b" data-do="in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+  </div>
+  <div id="fmt" hidden>
+   <button class="b" id="can" data-do="cancel" title="Cancel (Esc)">Cancel</button>
+   <select id="fam" aria-label="Font"><option value="">Original</option><option value="sans">Helvetica</option><option value="serif">Times</option><option value="mono">Courier</option></select>
+   <button class="b" id="del" data-do="del" aria-label="Delete this text" title="Delete this text"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></svg></button>
+   <button class="b go" id="ok" data-do="done" title="Done (Ctrl+Enter)">Done</button>
+   <div class="set row">
+    <div class="step"><button class="b" data-do="smaller" aria-label="Smaller text">−</button><input id="size" inputmode="decimal" aria-label="Text size"><button class="b" data-do="bigger" aria-label="Bigger text">+</button></div>
+    <button class="b" id="bold" data-do="bold" aria-label="Bold"><svg viewBox="0 0 24 24" stroke-width="3"><path d="M7 4h6a4 4 0 0 1 0 8H7zM7 12h7a4 4 0 0 1 0 8H7z"/></svg></button>
+    <button class="b" id="ital" data-do="ital" aria-label="Italic"><svg viewBox="0 0 24 24"><path d="M10 4h8M6 20h8M14 4l-4 16"/></svg></button>
+    <button class="b" id="align" data-do="align"><svg viewBox="0 0 24 24"><path/></svg></button>
+    <input type="color" id="col" aria-label="Text color" title="Text color">
+   </div>
+  </div>
+ </div>
+ <aside id="side" aria-label="Files" hidden>
+  <div class="src"><button class="b" data-do="open" title="Open PDFs (Ctrl+O)">Open PDFs</button><button class="b" data-do="folder" data-pc>Folder</button><button class="b x" data-do="hide" aria-label="Close file list"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div id="crumb" hidden><div id="path"></div><button class="b" id="star" data-do="star"><svg viewBox="0 0 24 24"><path d="m12 3 2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8z"/></svg></button><button class="b" id="sort" data-do="sort" title="Change the order"></button></div>
+  <input id="find" type="search" placeholder="Find by name" aria-label="Find by name" autocomplete="off">
+  <div id="list"></div>
+  <div class="end"><button class="b m" id="shift" data-do="move" hidden>Move</button><button class="b" id="restore" data-do="restore" hidden>Restore original</button><button class="b" id="all" data-do="all" hidden>Download all edited</button><p class="d">Page Down, Page Up: switch files. F2: rename. Ctrl+Alt+M: move.</p></div>
+ </aside>
+ <div id="stage" dir="ltr" tabindex="-1"><div id="empty" hidden><div><p></p><button class="b go" id="unlock" hidden>Enter password</button></div></div><div id="pages"></div></div>
+</div>
+<div id="drop" hidden>Drop to open</div>
+<div id="toast" role="status" hidden></div>
+<dialog id="dlg"><form method="dialog"><h2></h2><p></p><input type="password" autocomplete="off" aria-label="PDF password"><div class="set"><button class="b" value="no" type="submit">Cancel</button><button class="b go" value="yes" type="submit"></button></div></form></dialog>
+<dialog id="mover"><h2>Move to</h2><input id="to" type="search" placeholder="Find a folder" aria-label="Find a folder" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="tos"><div id="tos" role="listbox" aria-label="Folders"></div><form method="dialog" class="set"><button class="b">Cancel</button></form></dialog>
+<dialog id="about"><h2>Free and open source</h2><p>PDF Editor runs in your browser. It uses the MuPDF engine by Artifex. Both are licensed under AGPL-3.0, so you can read, copy and change the code.</p><!--drive--><p><a href="https://github.com/FTIJPI/pdf-editor" target="_blank" rel="noopener">Source code</a> <a href="https://github.com/ArtifexSoftware/mupdf.js" target="_blank" rel="noopener" translate="no">MuPDF.js</a> <a href="/privacy">Privacy</a></p><form method="dialog" class="set"><button class="b go">Close</button></form></dialog>
+<input type="file" id="file" accept="application/pdf,.pdf,image/png,image/jpeg" multiple hidden>
+<!--words-->
+<script src="/app.js"></script>
+<!--plus--><script src="/files.js"></script>
+</body>
+</html>

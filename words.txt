@@ -1,0 +1,1828 @@
+# Every line matches the English line in the same place. \n is a line break; {0} is filled in by the app.
+# To add a language: copy the English block, change the @ line to its code and name, and translate each line.
+@en English
+PDF Editor
+Open a PDF, click any text and change it. Free, and your files stay on your device.
+Open a PDF.\nChange what it says.
+Open PDFs
+Open a folder
+Pick any text to edit it, and press Enter to break a line.
+You can also drop files anywhere on this page.
+Pinned folders
+Files you open from this device are never uploaded.
+Try a sample label
+Open source
+Files
+Move
+Print
+4×6 label
+Original size
+Download
+Edit text
+Add text
+Erase
+Cancel
+Original
+Done
+Folder
+Restore original
+Download all edited
+Page Down, Page Up: switch files. F2: rename. Ctrl+Alt+M: move.
+Enter password
+Drop to open
+Move to
+Free and open source
+PDF Editor runs in your browser. It uses the MuPDF engine by Artifex. Both are licensed under AGPL-3.0, so you can read, copy and change the code.
+Source code
+Close
+Language
+Show or hide files
+File name
+Rename
+Previous file
+Next file
+Undo
+Redo
+Move to another folder
+Print size
+Tools
+Zoom out
+Fit to window
+Zoom in
+Font
+Delete this text
+Smaller text
+Text size
+Bigger text
+Bold
+Italic
+Text color
+Close file list
+Change the order
+Find by name
+PDF password
+Find a folder
+Folders
+No connection. Try again.
+The editor could not load. Check your connection and refresh the page.
+Page {0}
+Edit: {0}
+This page has form fields.
+Make them editable text
+This is a picture. Drag a box over the words to change, then type the new ones.
+This page is a scan. Choose Erase, drag a box over the words to change, then type the new ones.
+No editable text on this page. If it’s a scan, choose Erase, drag a box over the words, then type the new ones.
+Text
+Move. Drag, or use the arrow keys
+Drag to wrap text at this width
+Some letters aren’t in this file’s font ({0}), so a close match was used.
+{0} (original)
+Getting the editor ready
+Sample label
+Downloaded {0}
+The PDF could not be saved: {0}
+Another app changed this file.
+The browser isn’t allowed to save into this folder.
+“{0}” already exists in that folder.
+This browser can’t change only capital letters in a name.
+The copy didn’t match, so the original was left alone.
+The original is no longer stored on this device.
+{0} of {1} files skipped. Only PDF, PNG and JPG files open here.
+Only PDF, PNG and JPG files open here.
+This file could not be read.
+This PDF is locked
+That password didn’t work. Try again.
+Enter the password for “{0}”.
+Unlock
+“{0}” is locked.
+“{0}” could not be opened. It may be damaged.
+Open more files to switch between them.
+That’s the last file.
+That’s the first file.
+“{0}” wasn’t saved.
+Saved
+Saves by itself
+This file changed
+Loading the newest version drops the edits you made here.
+Load newest
+Restore the original?
+This puts “{0}” back to the copy kept from before it was edited, and saves it.
+Restore
+Original restored
+Pick a file from the list.
+Folders need Chrome or Edge on a computer. You can still open several files at once.
+The browser couldn’t open that folder. Try a folder inside it.
+The browser needs permission to open “{0}”.
+“{0}” was moved or renamed. Open the folder again and pin it.
+This computer
+Unpinned
+Pinned. It’s on the start page.
+{0} of {1}
+Opening
+Unpin this folder
+Pin this folder
+By name
+Newest first
+Show {0} folders
+Last modified {0}
+Not saved
+Edited
+Nothing here matches.
+No PDF, PNG or JPG files in this folder.
+Show more files
+The last edit isn’t saved yet.
+File names can’t contain {0}
+Renamed
+Name changed back
+Not renamed.
+Open this file from a folder to move it.
+Getting folders
+Recent
+No folder matches.
+Moving to {0}
+That was the last file here.
+Moved to {0}
+Moved back
+Not moved back.
+Not moved.
+Getting the pages ready
+This couldn’t be printed: {0}
+Click any outlined text. Enter starts a new line.
+Click where the new text should go.
+Drag a box over what you want gone.
+Renaming
+Saving
+Not saved. Try again
+Not downloaded yet
+Align left
+Center
+Align right
+Share or print
+Share
+This file is not a PDF.
+This text is drawn in a way that can’t be edited. Use Erase, then Add text.
+Donate
+Sign in to Google to continue.
+Google Drive didn’t answer. Try again.
+Google Drive is optional. The editor can open only the files you pick, and they go straight between Google and your browser.
+Privacy
+@es Español
+Editor de PDF
+Abre un PDF, haz clic en cualquier texto y cámbialo. Gratis, y tus archivos no salen de tu dispositivo.
+Abre un PDF.\nCambia lo que dice.
+Abrir PDF
+Abrir una carpeta
+Elige cualquier texto para editarlo y pulsa Intro para cambiar de línea.
+También puedes soltar archivos en cualquier parte de esta página.
+Carpetas fijadas
+Los archivos que abres desde este dispositivo nunca se suben.
+Probar con una etiqueta de ejemplo
+Código abierto
+Archivos
+Mover
+Imprimir
+Etiqueta 4×6
+Tamaño original
+Descargar
+Editar texto
+Añadir texto
+Borrar
+Cancelar
+Original
+Listo
+Carpeta
+Restaurar original
+Descargar todo lo editado
+Re Pág, Av Pág: cambiar de archivo. F2: renombrar. Ctrl+Alt+M: mover.
+Introducir contraseña
+Suelta para abrir
+Mover a
+Gratis y de código abierto
+Editor de PDF funciona en tu navegador. Usa el motor MuPDF de Artifex. Ambos tienen licencia AGPL-3.0, así que puedes leer, copiar y cambiar el código.
+Código fuente
+Cerrar
+Idioma
+Mostrar u ocultar archivos
+Nombre del archivo
+Renombrar
+Archivo anterior
+Archivo siguiente
+Deshacer
+Rehacer
+Mover a otra carpeta
+Tamaño de impresión
+Herramientas
+Alejar
+Ajustar a la ventana
+Acercar
+Fuente
+Eliminar este texto
+Texto más pequeño
+Tamaño del texto
+Texto más grande
+Negrita
+Cursiva
+Color del texto
+Cerrar la lista de archivos
+Cambiar el orden
+Buscar por nombre
+Contraseña del PDF
+Buscar una carpeta
+Carpetas
+Sin conexión. Inténtalo de nuevo.
+No se pudo cargar el editor. Revisa tu conexión y actualiza la página.
+Página {0}
+Editar: {0}
+Esta página tiene campos de formulario.
+Convertirlos en texto editable
+Esto es una imagen. Dibuja un recuadro sobre las palabras que quieras cambiar y escribe las nuevas.
+Esta página está escaneada. Elige Borrar, dibuja un recuadro sobre las palabras que quieras cambiar y escribe las nuevas.
+No hay texto editable en esta página. Si está escaneada, elige Borrar, dibuja un recuadro sobre las palabras y escribe las nuevas.
+Texto
+Mover. Arrastra o usa las flechas
+Arrastra para ajustar el texto a este ancho
+Algunas letras no están en la fuente de este archivo ({0}), así que se usó una parecida.
+{0} (original)
+Preparando el editor
+Etiqueta de ejemplo
+Descargado: {0}
+No se pudo guardar el PDF: {0}
+Otra aplicación cambió este archivo.
+El navegador no tiene permiso para guardar en esta carpeta.
+«{0}» ya existe en esa carpeta.
+Este navegador no puede cambiar solo las mayúsculas de un nombre.
+La copia no coincidía, así que el original no se tocó.
+El original ya no está guardado en este dispositivo.
+{0} de {1} archivos omitidos. Aquí solo se abren archivos PDF, PNG y JPG.
+Aquí solo se abren archivos PDF, PNG y JPG.
+No se pudo leer este archivo.
+Este PDF está bloqueado
+Esa contraseña no funcionó. Inténtalo de nuevo.
+Introduce la contraseña de «{0}».
+Desbloquear
+«{0}» está bloqueado.
+No se pudo abrir «{0}». Puede que esté dañado.
+Abre más archivos para cambiar entre ellos.
+Ese es el último archivo.
+Ese es el primer archivo.
+«{0}» no se guardó.
+Guardado
+Se guarda solo
+Este archivo cambió
+Si cargas la versión más reciente, se pierden los cambios que hiciste aquí.
+Cargar la más reciente
+¿Restaurar el original?
+«{0}» volverá a la copia guardada antes de editarlo, y se guardará.
+Restaurar
+Original restaurado
+Elige un archivo de la lista.
+Las carpetas necesitan Chrome o Edge en un ordenador. Aun así, puedes abrir varios archivos a la vez.
+El navegador no pudo abrir esa carpeta. Prueba con una carpeta dentro de ella.
+El navegador necesita permiso para abrir «{0}».
+«{0}» se movió o cambió de nombre. Abre la carpeta de nuevo y fíjala.
+Este equipo
+Ya no está fijada
+Fijada. Está en la página de inicio.
+{0} de {1}
+Abriendo
+Dejar de fijar esta carpeta
+Fijar esta carpeta
+Por nombre
+Más recientes
+Mostrar {0} carpetas
+Última modificación: {0}
+Sin guardar
+Editado
+Nada coincide.
+No hay archivos PDF, PNG ni JPG en esta carpeta.
+Mostrar más archivos
+El último cambio aún no está guardado.
+Los nombres de archivo no pueden contener {0}
+Renombrado
+Se recuperó el nombre anterior
+No se renombró.
+Abre este archivo desde una carpeta para moverlo.
+Buscando carpetas
+Reciente
+Ninguna carpeta coincide.
+Moviendo a {0}
+Ese era el último archivo.
+Movido a {0}
+Devuelto a su carpeta
+No se devolvió a su carpeta.
+No se movió.
+Preparando las páginas
+No se pudo imprimir: {0}
+Haz clic en un texto con contorno. Intro empieza una línea nueva.
+Haz clic donde quieras el texto nuevo.
+Dibuja un recuadro sobre lo que quieras quitar.
+Renombrando
+Guardando
+No se guardó. Reintentar
+Sin descargar
+Alinear a la izquierda
+Centrar
+Alinear a la derecha
+Compartir o imprimir
+Compartir
+Este archivo no es un PDF.
+Este texto está dibujado de una forma que no se puede editar. Usa Borrar y luego Añadir texto.
+Donar
+Inicia sesión en Google para continuar.
+Google Drive no respondió. Inténtalo de nuevo.
+Google Drive es opcional. El editor solo puede abrir los archivos que elijas, que viajan directamente entre Google y tu navegador.
+Privacidad
+@pt Português
+Editor de PDF
+Abra um PDF, clique em qualquer texto e altere. Grátis, e seus arquivos não saem do seu dispositivo.
+Abra um PDF.\nMude o que ele diz.
+Abrir PDFs
+Abrir uma pasta
+Escolha qualquer texto para editar e pressione Enter para quebrar a linha.
+Você também pode soltar arquivos em qualquer lugar desta página.
+Pastas fixadas
+Os arquivos que você abre neste dispositivo nunca são enviados.
+Testar com uma etiqueta de exemplo
+Código aberto
+Arquivos
+Mover
+Imprimir
+Etiqueta 4×6
+Tamanho original
+Baixar
+Editar texto
+Adicionar texto
+Apagar
+Cancelar
+Original
+Pronto
+Pasta
+Restaurar original
+Baixar todos os editados
+Page Down, Page Up: trocar de arquivo. F2: renomear. Ctrl+Alt+M: mover.
+Digitar senha
+Solte para abrir
+Mover para
+Grátis e de código aberto
+O Editor de PDF roda no seu navegador. Ele usa o motor MuPDF, da Artifex. Ambos têm licença AGPL-3.0, então você pode ler, copiar e alterar o código.
+Código-fonte
+Fechar
+Idioma
+Mostrar ou ocultar arquivos
+Nome do arquivo
+Renomear
+Arquivo anterior
+Próximo arquivo
+Desfazer
+Refazer
+Mover para outra pasta
+Tamanho da impressão
+Ferramentas
+Diminuir zoom
+Ajustar à janela
+Aumentar zoom
+Fonte
+Excluir este texto
+Texto menor
+Tamanho do texto
+Texto maior
+Negrito
+Itálico
+Cor do texto
+Fechar lista de arquivos
+Mudar a ordem
+Buscar por nome
+Senha do PDF
+Buscar uma pasta
+Pastas
+Sem conexão. Tente de novo.
+Não foi possível carregar o editor. Verifique sua conexão e atualize a página.
+Página {0}
+Editar: {0}
+Esta página tem campos de formulário.
+Transformar em texto editável
+Isto é uma imagem. Arraste uma caixa sobre as palavras que quer mudar e digite as novas.
+Esta página é digitalizada. Escolha Apagar, arraste uma caixa sobre as palavras que quer mudar e digite as novas.
+Não há texto editável nesta página. Se for digitalizada, escolha Apagar, arraste uma caixa sobre as palavras e digite as novas.
+Texto
+Mover. Arraste ou use as setas
+Arraste para quebrar o texto nesta largura
+Algumas letras não existem na fonte deste arquivo ({0}), então usamos uma parecida.
+{0} (original)
+Preparando o editor
+Etiqueta de exemplo
+Baixado: {0}
+Não foi possível salvar o PDF: {0}
+Outro aplicativo alterou este arquivo.
+O navegador não tem permissão para salvar nesta pasta.
+“{0}” já existe nessa pasta.
+Este navegador não consegue mudar só as maiúsculas de um nome.
+A cópia não conferiu, então o original não foi alterado.
+O original não está mais guardado neste dispositivo.
+{0} de {1} arquivos ignorados. Só arquivos PDF, PNG e JPG abrem aqui.
+Só arquivos PDF, PNG e JPG abrem aqui.
+Não foi possível ler este arquivo.
+Este PDF está bloqueado
+Essa senha não funcionou. Tente de novo.
+Digite a senha de “{0}”.
+Desbloquear
+“{0}” está bloqueado.
+Não foi possível abrir “{0}”. Ele pode estar danificado.
+Abra mais arquivos para alternar entre eles.
+Esse é o último arquivo.
+Esse é o primeiro arquivo.
+“{0}” não foi salvo.
+Salvo
+Salva sozinho
+Este arquivo mudou
+Carregar a versão mais nova descarta as edições feitas aqui.
+Carregar a mais nova
+Restaurar o original?
+“{0}” voltará à cópia guardada antes da edição e será salvo.
+Restaurar
+Original restaurado
+Escolha um arquivo da lista.
+Pastas precisam do Chrome ou Edge em um computador. Você ainda pode abrir vários arquivos de uma vez.
+O navegador não conseguiu abrir essa pasta. Tente uma pasta dentro dela.
+O navegador precisa de permissão para abrir “{0}”.
+“{0}” foi movida ou renomeada. Abra a pasta de novo e fixe-a.
+Este computador
+Desafixada
+Fixada. Está na página inicial.
+{0} de {1}
+Abrindo
+Desafixar esta pasta
+Fixar esta pasta
+Por nome
+Mais recentes
+Mostrar {0} pastas
+Última modificação: {0}
+Não salvo
+Editado
+Nada encontrado aqui.
+Não há arquivos PDF, PNG ou JPG nesta pasta.
+Mostrar mais arquivos
+A última edição ainda não foi salva.
+Nomes de arquivo não podem conter {0}
+Renomeado
+Nome anterior recuperado
+Não renomeado.
+Abra este arquivo a partir de uma pasta para movê-lo.
+Buscando pastas
+Recente
+Nenhuma pasta encontrada.
+Movendo para {0}
+Esse era o último arquivo aqui.
+Movido para {0}
+Devolvido à pasta
+Não foi devolvido à pasta.
+Não foi movido.
+Preparando as páginas
+Não foi possível imprimir: {0}
+Clique em um texto contornado. Enter começa uma nova linha.
+Clique onde o novo texto deve ficar.
+Arraste uma caixa sobre o que quer remover.
+Renomeando
+Salvando
+Não salvo. Tentar de novo
+Ainda não baixado
+Alinhar à esquerda
+Centralizar
+Alinhar à direita
+Compartilhar ou imprimir
+Compartilhar
+Este arquivo não é um PDF.
+Este texto foi desenhado de um jeito que não pode ser editado. Use Apagar e depois Adicionar texto.
+Doar
+Entre no Google para continuar.
+O Google Drive não respondeu. Tente de novo.
+O Google Drive é opcional. O editor só pode abrir os arquivos que você escolher, que vão direto entre o Google e o seu navegador.
+Privacidade
+@fr Français
+Éditeur PDF
+Ouvrez un PDF, cliquez sur un texte et modifiez-le. Gratuit, et vos fichiers restent sur votre appareil.
+Ouvrez un PDF.\nChangez ce qu’il dit.
+Ouvrir des PDF
+Ouvrir un dossier
+Choisissez un texte pour le modifier, puis appuyez sur Entrée pour aller à la ligne.
+Vous pouvez aussi déposer des fichiers n’importe où sur cette page.
+Dossiers épinglés
+Les fichiers ouverts depuis cet appareil ne sont jamais envoyés.
+Essayer une étiquette d’exemple
+Open source
+Fichiers
+Déplacer
+Imprimer
+Étiquette 4×6
+Taille d’origine
+Télécharger
+Modifier le texte
+Ajouter du texte
+Effacer
+Annuler
+Origine
+Terminé
+Dossier
+Restaurer l’original
+Télécharger les fichiers modifiés
+Page suiv., Page préc. : changer de fichier. F2 : renommer. Ctrl+Alt+M : déplacer.
+Saisir le mot de passe
+Déposez pour ouvrir
+Déplacer vers
+Gratuit et open source
+Éditeur PDF fonctionne dans votre navigateur. Il utilise le moteur MuPDF d’Artifex. Les deux sont sous licence AGPL-3.0 : vous pouvez lire, copier et modifier le code.
+Code source
+Fermer
+Langue
+Afficher ou masquer les fichiers
+Nom du fichier
+Renommer
+Fichier précédent
+Fichier suivant
+Annuler
+Rétablir
+Déplacer vers un autre dossier
+Format d’impression
+Outils
+Zoom arrière
+Ajuster à la fenêtre
+Zoom avant
+Police
+Supprimer ce texte
+Texte plus petit
+Taille du texte
+Texte plus grand
+Gras
+Italique
+Couleur du texte
+Fermer la liste des fichiers
+Changer l’ordre
+Rechercher par nom
+Mot de passe du PDF
+Rechercher un dossier
+Dossiers
+Pas de connexion. Réessayez.
+L’éditeur n’a pas pu se charger. Vérifiez votre connexion et actualisez la page.
+Page {0}
+Modifier : {0}
+Cette page contient des champs de formulaire.
+Les convertir en texte modifiable
+Ceci est une image. Tracez un cadre sur les mots à changer, puis tapez les nouveaux.
+Cette page est numérisée. Choisissez Effacer, tracez un cadre sur les mots à changer, puis tapez les nouveaux.
+Aucun texte modifiable sur cette page. Si elle est numérisée, choisissez Effacer, tracez un cadre sur les mots, puis tapez les nouveaux.
+Texte
+Déplacer. Faites glisser ou utilisez les flèches
+Faites glisser pour ajuster le texte à cette largeur
+Certaines lettres manquent dans la police de ce fichier ({0}) ; une police proche a été utilisée.
+{0} (origine)
+Préparation de l’éditeur
+Étiquette d’exemple
+Téléchargé : {0}
+Le PDF n’a pas pu être enregistré : {0}
+Une autre application a modifié ce fichier.
+Le navigateur n’est pas autorisé à enregistrer dans ce dossier.
+« {0} » existe déjà dans ce dossier.
+Ce navigateur ne peut pas changer uniquement les majuscules d’un nom.
+La copie ne correspondait pas, l’original n’a donc pas été touché.
+L’original n’est plus conservé sur cet appareil.
+{0} fichiers sur {1} ignorés. Seuls les fichiers PDF, PNG et JPG s’ouvrent ici.
+Seuls les fichiers PDF, PNG et JPG s’ouvrent ici.
+Ce fichier n’a pas pu être lu.
+Ce PDF est verrouillé
+Ce mot de passe n’a pas fonctionné. Réessayez.
+Saisissez le mot de passe de « {0} ».
+Déverrouiller
+« {0} » est verrouillé.
+« {0} » n’a pas pu être ouvert. Il est peut-être endommagé.
+Ouvrez d’autres fichiers pour passer de l’un à l’autre.
+C’est le dernier fichier.
+C’est le premier fichier.
+« {0} » n’a pas été enregistré.
+Enregistré
+Enregistrement automatique
+Ce fichier a changé
+Charger la version la plus récente supprime les modifications faites ici.
+Charger la plus récente
+Restaurer l’original ?
+« {0} » reprendra la copie conservée avant modification, puis sera enregistré.
+Restaurer
+Original restauré
+Choisissez un fichier dans la liste.
+Les dossiers nécessitent Chrome ou Edge sur un ordinateur. Vous pouvez quand même ouvrir plusieurs fichiers à la fois.
+Le navigateur n’a pas pu ouvrir ce dossier. Essayez un dossier qu’il contient.
+Le navigateur a besoin d’une autorisation pour ouvrir « {0} ».
+« {0} » a été déplacé ou renommé. Rouvrez le dossier et épinglez-le.
+Cet ordinateur
+Désépinglé
+Épinglé. Il est sur la page d’accueil.
+{0} sur {1}
+Ouverture
+Désépingler ce dossier
+Épingler ce dossier
+Par nom
+Plus récents
+Afficher {0} dossiers
+Dernière modification : {0}
+Non enregistré
+Modifié
+Aucun résultat ici.
+Aucun fichier PDF, PNG ou JPG dans ce dossier.
+Afficher plus de fichiers
+La dernière modification n’est pas encore enregistrée.
+Les noms de fichier ne peuvent pas contenir {0}
+Renommé
+Ancien nom rétabli
+Non renommé.
+Ouvrez ce fichier depuis un dossier pour le déplacer.
+Recherche des dossiers
+Récent
+Aucun dossier trouvé.
+Déplacement vers {0}
+C’était le dernier fichier ici.
+Déplacé vers {0}
+Remis à sa place
+N’a pas été remis à sa place.
+Non déplacé.
+Préparation des pages
+Impression impossible : {0}
+Cliquez sur un texte encadré. Entrée commence une nouvelle ligne.
+Cliquez à l’endroit du nouveau texte.
+Tracez un cadre sur ce que vous voulez enlever.
+Renommage
+Enregistrement
+Non enregistré. Réessayer
+Pas encore téléchargé
+Aligner à gauche
+Centrer
+Aligner à droite
+Partager ou imprimer
+Partager
+Ce fichier n’est pas un PDF.
+Ce texte est dessiné d’une façon qui ne permet pas de le modifier. Utilisez Effacer, puis Ajouter du texte.
+Faire un don
+Connectez-vous à Google pour continuer.
+Google Drive n’a pas répondu. Réessayez.
+Google Drive est facultatif. L’éditeur ne peut ouvrir que les fichiers que vous choisissez ; ils passent directement entre Google et votre navigateur.
+Confidentialité
+@de Deutsch
+PDF-Editor
+Öffne ein PDF, klicke auf einen Text und ändere ihn. Kostenlos, und deine Dateien bleiben auf deinem Gerät.
+PDF öffnen.\nText ändern.
+PDFs öffnen
+Ordner öffnen
+Wähle einen Text zum Bearbeiten und drücke die Eingabetaste für eine neue Zeile.
+Du kannst Dateien auch irgendwo auf diese Seite ziehen.
+Angeheftete Ordner
+Dateien, die du von diesem Gerät öffnest, werden nie hochgeladen.
+Beispieletikett ausprobieren
+Open Source
+Dateien
+Verschieben
+Drucken
+Etikett 4×6
+Originalgröße
+Herunterladen
+Text bearbeiten
+Text hinzufügen
+Radieren
+Abbrechen
+Original
+Fertig
+Ordner
+Original wiederherstellen
+Alle bearbeiteten herunterladen
+Bild ab, Bild auf: Datei wechseln. F2: umbenennen. Strg+Alt+M: verschieben.
+Passwort eingeben
+Zum Öffnen ablegen
+Verschieben nach
+Kostenlos und Open Source
+PDF-Editor läuft in deinem Browser. Er nutzt die MuPDF-Engine von Artifex. Beide stehen unter AGPL-3.0, du darfst den Code also lesen, kopieren und ändern.
+Quellcode
+Schließen
+Sprache
+Dateien ein- oder ausblenden
+Dateiname
+Umbenennen
+Vorherige Datei
+Nächste Datei
+Rückgängig
+Wiederholen
+In anderen Ordner verschieben
+Druckgröße
+Werkzeuge
+Verkleinern
+An Fenster anpassen
+Vergrößern
+Schrift
+Diesen Text löschen
+Kleinerer Text
+Textgröße
+Größerer Text
+Fett
+Kursiv
+Textfarbe
+Dateiliste schließen
+Reihenfolge ändern
+Nach Name suchen
+PDF-Passwort
+Ordner suchen
+Ordner
+Keine Verbindung. Versuche es erneut.
+Der Editor konnte nicht geladen werden. Prüfe deine Verbindung und lade die Seite neu.
+Seite {0}
+Bearbeiten: {0}
+Diese Seite hat Formularfelder.
+In bearbeitbaren Text umwandeln
+Das ist ein Bild. Ziehe einen Rahmen über die Wörter, die du ändern willst, und tippe die neuen.
+Diese Seite ist ein Scan. Wähle Radieren, ziehe einen Rahmen über die Wörter, die du ändern willst, und tippe die neuen.
+Kein bearbeitbarer Text auf dieser Seite. Wenn es ein Scan ist, wähle Radieren, ziehe einen Rahmen über die Wörter und tippe die neuen.
+Text
+Verschieben. Ziehen oder Pfeiltasten benutzen
+Ziehen, um den Text auf diese Breite umzubrechen
+Einige Buchstaben fehlen in der Schrift dieser Datei ({0}), daher wurde eine ähnliche benutzt.
+{0} (Original)
+Editor wird vorbereitet
+Beispieletikett
+Heruntergeladen: {0}
+Das PDF konnte nicht gespeichert werden: {0}
+Eine andere App hat diese Datei geändert.
+Der Browser darf nicht in diesen Ordner speichern.
+„{0}“ gibt es in diesem Ordner schon.
+Dieser Browser kann nicht nur die Großschreibung eines Namens ändern.
+Die Kopie stimmte nicht überein, das Original blieb unverändert.
+Das Original ist auf diesem Gerät nicht mehr gespeichert.
+{0} von {1} Dateien übersprungen. Hier lassen sich nur PDF, PNG und JPG öffnen.
+Hier lassen sich nur PDF, PNG und JPG öffnen.
+Diese Datei konnte nicht gelesen werden.
+Dieses PDF ist gesperrt
+Das Passwort stimmte nicht. Versuche es erneut.
+Gib das Passwort für „{0}“ ein.
+Entsperren
+„{0}“ ist gesperrt.
+„{0}“ konnte nicht geöffnet werden. Die Datei ist vielleicht beschädigt.
+Öffne mehr Dateien, um zwischen ihnen zu wechseln.
+Das ist die letzte Datei.
+Das ist die erste Datei.
+„{0}“ wurde nicht gespeichert.
+Gespeichert
+Speichert automatisch
+Diese Datei wurde geändert
+Wenn du die neueste Version lädst, gehen deine Änderungen hier verloren.
+Neueste laden
+Original wiederherstellen?
+„{0}“ wird auf die Kopie von vor der Bearbeitung zurückgesetzt und gespeichert.
+Wiederherstellen
+Original wiederhergestellt
+Wähle eine Datei aus der Liste.
+Ordner brauchen Chrome oder Edge auf einem Computer. Mehrere Dateien auf einmal kannst du trotzdem öffnen.
+Der Browser konnte diesen Ordner nicht öffnen. Versuche einen Ordner darin.
+Der Browser braucht die Erlaubnis, „{0}“ zu öffnen.
+„{0}“ wurde verschoben oder umbenannt. Öffne den Ordner erneut und hefte ihn an.
+Dieser Computer
+Nicht mehr angeheftet
+Angeheftet. Du findest ihn auf der Startseite.
+{0} von {1}
+Wird geöffnet
+Ordner lösen
+Ordner anheften
+Nach Name
+Neueste zuerst
+{0} Ordner anzeigen
+Zuletzt geändert: {0}
+Nicht gespeichert
+Bearbeitet
+Hier passt nichts.
+Keine PDF-, PNG- oder JPG-Dateien in diesem Ordner.
+Mehr Dateien anzeigen
+Die letzte Änderung ist noch nicht gespeichert.
+Dateinamen dürfen nicht enthalten: {0}
+Umbenannt
+Alter Name wiederhergestellt
+Nicht umbenannt.
+Öffne diese Datei aus einem Ordner, um sie zu verschieben.
+Ordner werden geladen
+Zuletzt benutzt
+Kein passender Ordner.
+Wird nach {0} verschoben
+Das war die letzte Datei hier.
+Nach {0} verschoben
+Zurückverschoben
+Nicht zurückverschoben.
+Nicht verschoben.
+Seiten werden vorbereitet
+Drucken nicht möglich: {0}
+Klicke auf einen umrandeten Text. Die Eingabetaste beginnt eine neue Zeile.
+Klicke dorthin, wo der neue Text stehen soll.
+Ziehe einen Rahmen über das, was weg soll.
+Wird umbenannt
+Wird gespeichert
+Nicht gespeichert. Erneut versuchen
+Noch nicht heruntergeladen
+Linksbündig
+Zentriert
+Rechtsbündig
+Teilen oder drucken
+Teilen
+Diese Datei ist kein PDF.
+Dieser Text ist so gezeichnet, dass er sich nicht bearbeiten lässt. Nutze Radieren und dann Text hinzufügen.
+Spenden
+Melde dich bei Google an, um fortzufahren.
+Google Drive hat nicht geantwortet. Versuche es erneut.
+Google Drive ist freiwillig. Der Editor kann nur die Dateien öffnen, die du auswählst; sie gehen direkt zwischen Google und deinem Browser hin und her.
+Datenschutz
+@id Bahasa Indonesia
+Editor PDF
+Buka PDF, klik teks mana pun, lalu ubah. Gratis, dan file Anda tetap di perangkat Anda.
+Buka PDF.\nUbah isinya.
+Buka PDF
+Buka folder
+Pilih teks mana pun untuk mengedit, lalu tekan Enter untuk baris baru.
+Anda juga bisa menjatuhkan file di mana saja di halaman ini.
+Folder tersemat
+File yang Anda buka dari perangkat ini tidak pernah diunggah.
+Coba label contoh
+Sumber terbuka
+File
+Pindahkan
+Cetak
+Label 4×6
+Ukuran asli
+Unduh
+Edit teks
+Tambah teks
+Hapus
+Batal
+Asli
+Selesai
+Folder
+Pulihkan asli
+Unduh semua yang diedit
+Page Down, Page Up: ganti file. F2: ganti nama. Ctrl+Alt+M: pindahkan.
+Masukkan kata sandi
+Lepaskan untuk membuka
+Pindahkan ke
+Gratis dan sumber terbuka
+Editor PDF berjalan di browser Anda dan memakai mesin MuPDF dari Artifex. Keduanya berlisensi AGPL-3.0, jadi Anda boleh membaca, menyalin, dan mengubah kodenya.
+Kode sumber
+Tutup
+Bahasa
+Tampilkan atau sembunyikan file
+Nama file
+Ganti nama
+File sebelumnya
+File berikutnya
+Urungkan
+Ulangi
+Pindahkan ke folder lain
+Ukuran cetak
+Alat
+Perkecil
+Paskan ke jendela
+Perbesar
+Font
+Hapus teks ini
+Teks lebih kecil
+Ukuran teks
+Teks lebih besar
+Tebal
+Miring
+Warna teks
+Tutup daftar file
+Ubah urutan
+Cari nama
+Kata sandi PDF
+Cari folder
+Folder
+Tidak ada koneksi. Coba lagi.
+Editor tidak bisa dimuat. Periksa koneksi Anda dan segarkan halaman.
+Halaman {0}
+Edit: {0}
+Halaman ini punya kolom formulir.
+Jadikan teks yang bisa diedit
+Ini gambar. Tarik kotak di atas kata yang ingin diubah, lalu ketik yang baru.
+Halaman ini hasil pindaian. Pilih Hapus, tarik kotak di atas kata yang ingin diubah, lalu ketik yang baru.
+Tidak ada teks yang bisa diedit di halaman ini. Jika hasil pindaian, pilih Hapus, tarik kotak di atas kata, lalu ketik yang baru.
+Teks
+Pindahkan. Tarik atau gunakan tombol panah
+Tarik untuk mengatur lebar teks
+Beberapa huruf tidak ada di font file ini ({0}), jadi dipakai font yang mirip.
+{0} (asli)
+Menyiapkan editor
+Label contoh
+Terunduh: {0}
+PDF tidak bisa disimpan: {0}
+Aplikasi lain mengubah file ini.
+Browser tidak diizinkan menyimpan ke folder ini.
+“{0}” sudah ada di folder itu.
+Browser ini tidak bisa mengubah huruf besar-kecil saja pada nama.
+Salinannya tidak cocok, jadi file asli tidak diubah.
+File asli sudah tidak tersimpan di perangkat ini.
+{0} dari {1} file dilewati. Hanya file PDF, PNG, dan JPG yang bisa dibuka di sini.
+Hanya file PDF, PNG, dan JPG yang bisa dibuka di sini.
+File ini tidak bisa dibaca.
+PDF ini terkunci
+Kata sandi salah. Coba lagi.
+Masukkan kata sandi untuk “{0}”.
+Buka kunci
+“{0}” terkunci.
+“{0}” tidak bisa dibuka. Mungkin rusak.
+Buka lebih banyak file untuk berpindah di antaranya.
+Itu file terakhir.
+Itu file pertama.
+“{0}” tidak tersimpan.
+Tersimpan
+Tersimpan otomatis
+File ini berubah
+Memuat versi terbaru akan membuang editan Anda di sini.
+Muat terbaru
+Pulihkan file asli?
+“{0}” akan kembali ke salinan sebelum diedit, lalu disimpan.
+Pulihkan
+File asli dipulihkan
+Pilih file dari daftar.
+Folder memerlukan Chrome atau Edge di komputer. Anda tetap bisa membuka beberapa file sekaligus.
+Browser tidak bisa membuka folder itu. Coba folder di dalamnya.
+Browser perlu izin untuk membuka “{0}”.
+“{0}” dipindahkan atau diganti namanya. Buka lagi foldernya, lalu sematkan.
+Komputer ini
+Sematan dilepas
+Disematkan. Ada di halaman awal.
+{0} dari {1}
+Membuka
+Lepas sematan folder ini
+Sematkan folder ini
+Menurut nama
+Terbaru dulu
+Tampilkan {0} folder
+Terakhir diubah: {0}
+Belum tersimpan
+Diedit
+Tidak ada yang cocok di sini.
+Tidak ada file PDF, PNG, atau JPG di folder ini.
+Tampilkan lebih banyak file
+Editan terakhir belum tersimpan.
+Nama file tidak boleh berisi {0}
+Nama diganti
+Nama lama dikembalikan
+Nama tidak diganti.
+Buka file ini dari folder untuk memindahkannya.
+Mengambil folder
+Terbaru
+Tidak ada folder yang cocok.
+Memindahkan ke {0}
+Itu file terakhir di sini.
+Dipindahkan ke {0}
+Dikembalikan
+Tidak bisa dikembalikan.
+Tidak dipindahkan.
+Menyiapkan halaman
+Tidak bisa dicetak: {0}
+Klik teks yang berbingkai. Enter memulai baris baru.
+Klik tempat teks baru.
+Tarik kotak di atas bagian yang ingin dihapus.
+Mengganti nama
+Menyimpan
+Tidak tersimpan. Coba lagi
+Belum diunduh
+Rata kiri
+Tengah
+Rata kanan
+Bagikan atau cetak
+Bagikan
+File ini bukan PDF.
+Teks ini digambar dengan cara yang tidak bisa diedit. Gunakan Hapus, lalu Tambah teks.
+Donasi
+Masuk ke Google untuk melanjutkan.
+Google Drive tidak menjawab. Coba lagi.
+Google Drive bersifat opsional. Editor hanya bisa membuka file yang Anda pilih, dan file itu berpindah langsung antara Google dan browser Anda.
+Privasi
+@ru Русский
+Редактор PDF
+Откройте PDF, нажмите на любой текст и измените его. Бесплатно, файлы остаются на вашем устройстве.
+Откройте PDF.\nИзмените текст.
+Открыть PDF
+Открыть папку
+Выберите любой текст, чтобы изменить его. Enter переносит строку.
+Файлы можно перетащить в любое место страницы.
+Закреплённые папки
+Файлы, открытые с этого устройства, никогда не загружаются в интернет.
+Попробовать на примере этикетки
+Открытый код
+Файлы
+Переместить
+Печать
+Этикетка 4×6
+Исходный размер
+Скачать
+Изменить текст
+Добавить текст
+Стереть
+Отмена
+Исходный
+Готово
+Папка
+Вернуть оригинал
+Скачать все изменённые
+Page Down, Page Up: смена файла. F2: переименовать. Ctrl+Alt+M: переместить.
+Ввести пароль
+Отпустите, чтобы открыть
+Переместить в
+Бесплатно, с открытым кодом
+Редактор PDF работает в вашем браузере на движке MuPDF от Artifex. Лицензия обоих — AGPL-3.0: код можно читать, копировать и изменять.
+Исходный код
+Закрыть
+Язык
+Показать или скрыть файлы
+Имя файла
+Переименовать
+Предыдущий файл
+Следующий файл
+Отменить
+Повторить
+Переместить в другую папку
+Размер печати
+Инструменты
+Уменьшить
+По размеру окна
+Увеличить
+Шрифт
+Удалить этот текст
+Уменьшить текст
+Размер текста
+Увеличить текст
+Полужирный
+Курсив
+Цвет текста
+Закрыть список файлов
+Изменить порядок
+Поиск по имени
+Пароль PDF
+Найти папку
+Папки
+Нет соединения. Попробуйте ещё раз.
+Не удалось загрузить редактор. Проверьте соединение и обновите страницу.
+Страница {0}
+Изменить: {0}
+На этой странице есть поля формы.
+Превратить в обычный текст
+Это изображение. Обведите рамкой слова, которые хотите изменить, и введите новые.
+Эта страница отсканирована. Выберите «Стереть», обведите рамкой нужные слова и введите новые.
+На этой странице нет редактируемого текста. Если это скан, выберите «Стереть», обведите слова рамкой и введите новые.
+Текст
+Переместить. Перетащите или используйте стрелки
+Потяните, чтобы задать ширину текста
+В шрифте файла ({0}) нет некоторых букв, поэтому использован похожий.
+{0} (исходный)
+Редактор загружается
+Пример этикетки
+Скачано: {0}
+Не удалось сохранить PDF: {0}
+Файл изменён другим приложением.
+Браузеру не разрешено сохранять в эту папку.
+«{0}» уже есть в этой папке.
+Этот браузер не может изменить в имени только регистр букв.
+Копия не совпала, поэтому оригинал не тронут.
+Оригинал больше не хранится на этом устройстве.
+Пропущено файлов: {0} из {1}. Здесь открываются только PDF, PNG и JPG.
+Здесь открываются только PDF, PNG и JPG.
+Не удалось прочитать этот файл.
+Этот PDF защищён паролем
+Пароль не подошёл. Попробуйте ещё раз.
+Введите пароль для «{0}».
+Разблокировать
+«{0}» защищён паролем.
+Не удалось открыть «{0}». Возможно, файл повреждён.
+Откройте больше файлов, чтобы переключаться между ними.
+Это последний файл.
+Это первый файл.
+«{0}» не сохранён.
+Сохранено
+Сохраняется само
+Файл изменился
+Если загрузить новую версию, ваши правки здесь пропадут.
+Загрузить новую
+Вернуть оригинал?
+«{0}» вернётся к копии, сделанной до правок, и сохранится.
+Вернуть
+Оригинал возвращён
+Выберите файл из списка.
+Для папок нужен Chrome или Edge на компьютере. Открыть сразу несколько файлов можно и так.
+Браузер не смог открыть эту папку. Попробуйте папку внутри неё.
+Браузеру нужно разрешение, чтобы открыть «{0}».
+«{0}» перемещена или переименована. Откройте папку снова и закрепите её.
+Этот компьютер
+Откреплено
+Закреплено. Папка на начальной странице.
+{0} из {1}
+Открывается
+Открепить папку
+Закрепить папку
+По имени
+Сначала новые
+Показать папки: {0}
+Изменён: {0}
+Не сохранено
+Изменён
+Ничего не найдено.
+В этой папке нет файлов PDF, PNG или JPG.
+Показать ещё файлы
+Последняя правка ещё не сохранена.
+В имени файла нельзя использовать {0}
+Переименовано
+Прежнее имя возвращено
+Не переименовано.
+Чтобы переместить файл, откройте его из папки.
+Получаем папки
+Недавняя
+Папка не найдена.
+Перемещаем в {0}
+Это был последний файл.
+Перемещено в {0}
+Возвращено на место
+Не удалось вернуть на место.
+Не перемещено.
+Готовим страницы
+Не удалось напечатать: {0}
+Нажмите на текст в рамке. Enter начинает новую строку.
+Нажмите туда, где нужен новый текст.
+Обведите рамкой то, что нужно убрать.
+Переименование
+Сохранение
+Не сохранено. Повторить
+Ещё не скачано
+По левому краю
+По центру
+По правому краю
+Поделиться или напечатать
+Поделиться
+Это не файл PDF.
+Этот текст нарисован так, что его нельзя изменить. Используйте «Стереть», затем «Добавить текст».
+Поддержать
+Войдите в Google, чтобы продолжить.
+Google Диск не ответил. Попробуйте ещё раз.
+Google Диск подключать необязательно. Редактор открывает только выбранные вами файлы, и они передаются напрямую между Google и вашим браузером.
+Конфиденциальность
+@ar العربية
+محرر PDF
+افتح ملف PDF وانقر على أي نص لتغييره. مجاني، وملفاتك تبقى على جهازك.
+افتح ملف PDF.\nوغيّر ما فيه.
+فتح ملفات PDF
+فتح مجلد
+اختر أي نص لتعديله، واضغط Enter لبدء سطر جديد.
+يمكنك أيضًا إفلات الملفات في أي مكان في هذه الصفحة.
+المجلدات المثبّتة
+الملفات التي تفتحها من هذا الجهاز لا تُرفع أبدًا.
+جرّب ملصقًا نموذجيًا
+مفتوح المصدر
+الملفات
+نقل
+طباعة
+ملصق 4×6
+الحجم الأصلي
+تنزيل
+تعديل النص
+إضافة نص
+مسح
+إلغاء
+الأصلي
+تم
+مجلد
+استعادة الأصل
+تنزيل كل الملفات المعدّلة
+Page Down وPage Up: للتبديل بين الملفات. F2: إعادة التسمية. Ctrl+Alt+M: نقل.
+أدخل كلمة المرور
+أفلت للفتح
+نقل إلى
+مجاني ومفتوح المصدر
+يعمل محرر PDF داخل متصفحك، ويستخدم محرك MuPDF من Artifex. كلاهما برخصة AGPL-3.0، لذا يمكنك قراءة الشيفرة ونسخها وتغييرها.
+الشيفرة المصدرية
+إغلاق
+اللغة
+إظهار الملفات أو إخفاؤها
+اسم الملف
+إعادة التسمية
+الملف السابق
+الملف التالي
+تراجع
+إعادة
+نقل إلى مجلد آخر
+حجم الطباعة
+الأدوات
+تصغير العرض
+ملاءمة النافذة
+تكبير العرض
+الخط
+حذف هذا النص
+نص أصغر
+حجم النص
+نص أكبر
+غامق
+مائل
+لون النص
+إغلاق قائمة الملفات
+تغيير الترتيب
+بحث بالاسم
+كلمة مرور PDF
+ابحث عن مجلد
+المجلدات
+لا يوجد اتصال. حاول مرة أخرى.
+تعذّر تحميل المحرر. تحقق من الاتصال وحدّث الصفحة.
+الصفحة {0}
+تعديل: {0}
+تحتوي هذه الصفحة على حقول نموذج.
+تحويلها إلى نص قابل للتعديل
+هذه صورة. ارسم إطارًا حول الكلمات التي تريد تغييرها، ثم اكتب الكلمات الجديدة.
+هذه الصفحة ممسوحة ضوئيًا. اختر «مسح»، وارسم إطارًا حول الكلمات التي تريد تغييرها، ثم اكتب الجديدة.
+لا يوجد نص قابل للتعديل في هذه الصفحة. إن كانت ممسوحة ضوئيًا فاختر «مسح»، وارسم إطارًا حول الكلمات، ثم اكتب الجديدة.
+نص
+نقل. اسحب أو استخدم مفاتيح الأسهم
+اسحب لضبط عرض النص
+بعض الحروف غير موجودة في خط هذا الملف ({0})، لذا استُخدم خط قريب منه.
+{0} (الأصلي)
+جارٍ تجهيز المحرر
+ملصق نموذجي
+تم تنزيل {0}
+تعذّر حفظ ملف PDF: {0}
+غيّر تطبيق آخر هذا الملف.
+لا يملك المتصفح إذن الحفظ في هذا المجلد.
+يوجد «{0}» بالفعل في ذلك المجلد.
+لا يستطيع هذا المتصفح تغيير حالة الأحرف فقط في الاسم.
+لم تتطابق النسخة، لذا لم يُمسّ الأصل.
+لم يعد الأصل محفوظًا على هذا الجهاز.
+تم تخطي {0} من {1} ملفات. تُفتح هنا ملفات PDF وPNG وJPG فقط.
+تُفتح هنا ملفات PDF وPNG وJPG فقط.
+تعذّرت قراءة هذا الملف.
+ملف PDF هذا مقفل
+كلمة المرور غير صحيحة. حاول مرة أخرى.
+أدخل كلمة مرور «{0}».
+فتح القفل
+الملف «{0}» مقفل.
+تعذّر فتح «{0}». قد يكون تالفًا.
+افتح ملفات أخرى للتبديل بينها.
+هذا آخر ملف.
+هذا أول ملف.
+لم يُحفظ «{0}».
+تم الحفظ
+يُحفظ تلقائيًا
+تغيّر هذا الملف
+تحميل أحدث نسخة يلغي التعديلات التي أجريتها هنا.
+تحميل الأحدث
+هل تريد استعادة الأصل؟
+سيعود «{0}» إلى النسخة المحفوظة قبل تعديله، ثم يُحفظ.
+استعادة
+تمت استعادة الأصل
+اختر ملفًا من القائمة.
+تحتاج المجلدات إلى Chrome أو Edge على حاسوب. لا يزال بإمكانك فتح عدة ملفات معًا.
+تعذّر على المتصفح فتح ذلك المجلد. جرّب مجلدًا بداخله.
+يحتاج المتصفح إلى إذن لفتح «{0}».
+نُقل «{0}» أو أُعيدت تسميته. افتح المجلد مجددًا وثبّته.
+هذا الحاسوب
+أُلغي التثبيت
+تم التثبيت. ستجده في صفحة البداية.
+{0} من {1}
+جارٍ الفتح
+إلغاء تثبيت هذا المجلد
+تثبيت هذا المجلد
+حسب الاسم
+الأحدث أولًا
+عرض {0} مجلدات
+آخر تعديل: {0}
+لم يُحفظ
+معدّل
+لا توجد نتائج هنا.
+لا توجد ملفات PDF أو PNG أو JPG في هذا المجلد.
+عرض المزيد من الملفات
+لم يُحفظ آخر تعديل بعد.
+لا يمكن أن يحتوي اسم الملف على {0}
+أُعيدت التسمية
+أُعيد الاسم السابق
+لم تتغير التسمية.
+افتح هذا الملف من مجلد لتتمكن من نقله.
+جارٍ جلب المجلدات
+حديث
+لا يوجد مجلد مطابق.
+جارٍ النقل إلى {0}
+كان هذا آخر ملف هنا.
+نُقل إلى {0}
+أُعيد إلى مكانه
+لم يُعد إلى مكانه.
+لم يُنقل.
+جارٍ تجهيز الصفحات
+تعذّرت الطباعة: {0}
+انقر على أي نص محاط بإطار. يبدأ Enter سطرًا جديدًا.
+انقر حيث تريد النص الجديد.
+ارسم إطارًا حول ما تريد إزالته.
+جارٍ تغيير الاسم
+جارٍ الحفظ
+لم يُحفظ. حاول مجددًا
+لم يُنزّل بعد
+محاذاة لليسار
+توسيط
+محاذاة لليمين
+مشاركة أو طباعة
+مشاركة
+هذا الملف ليس PDF.
+رُسم هذا النص بطريقة لا تسمح بتعديله. استخدم «مسح» ثم «إضافة نص».
+تبرّع
+سجّل الدخول إلى Google للمتابعة.
+لم يستجب Google Drive. حاول مرة أخرى.
+استخدام Google Drive اختياري. لا يستطيع المحرر فتح سوى الملفات التي تختارها، وتنتقل مباشرة بين Google ومتصفحك.
+الخصوصية
+@hi हिन्दी
+PDF एडिटर
+PDF खोलें, किसी भी टेक्स्ट पर क्लिक करें और बदलें। मुफ़्त, और आपकी फ़ाइलें आपके डिवाइस पर ही रहती हैं।
+PDF खोलें।\nलिखा हुआ बदलें।
+PDF खोलें
+फ़ोल्डर खोलें
+बदलने के लिए कोई भी टेक्स्ट चुनें, और नई लाइन के लिए Enter दबाएँ।
+आप फ़ाइलें इस पेज पर कहीं भी छोड़ सकते हैं।
+पिन किए गए फ़ोल्डर
+इस डिवाइस से खोली गई फ़ाइलें कभी अपलोड नहीं होतीं।
+नमूना लेबल आज़माएँ
+ओपन सोर्स
+फ़ाइलें
+ले जाएँ
+प्रिंट करें
+4×6 लेबल
+मूल आकार
+डाउनलोड करें
+टेक्स्ट बदलें
+टेक्स्ट जोड़ें
+मिटाएँ
+रद्द करें
+मूल
+हो गया
+फ़ोल्डर
+मूल फ़ाइल वापस लाएँ
+बदली हुई सभी डाउनलोड करें
+Page Down, Page Up: फ़ाइल बदलें। F2: नाम बदलें। Ctrl+Alt+M: ले जाएँ।
+पासवर्ड डालें
+खोलने के लिए छोड़ें
+यहाँ ले जाएँ
+मुफ़्त और ओपन सोर्स
+PDF एडिटर आपके ब्राउज़र में चलता है और Artifex का MuPDF इंजन इस्तेमाल करता है। दोनों AGPL-3.0 लाइसेंस में हैं, इसलिए आप कोड पढ़, कॉपी और बदल सकते हैं।
+सोर्स कोड
+बंद करें
+भाषा
+फ़ाइलें दिखाएँ या छिपाएँ
+फ़ाइल का नाम
+नाम बदलें
+पिछली फ़ाइल
+अगली फ़ाइल
+पहले जैसा करें
+फिर से करें
+दूसरे फ़ोल्डर में ले जाएँ
+प्रिंट का आकार
+टूल
+छोटा करें
+विंडो में फ़िट करें
+बड़ा करें
+फ़ॉन्ट
+यह टेक्स्ट हटाएँ
+टेक्स्ट छोटा करें
+टेक्स्ट का आकार
+टेक्स्ट बड़ा करें
+बोल्ड
+इटैलिक
+टेक्स्ट का रंग
+फ़ाइल सूची बंद करें
+क्रम बदलें
+नाम से खोजें
+PDF पासवर्ड
+फ़ोल्डर खोजें
+फ़ोल्डर
+कनेक्शन नहीं है। फिर कोशिश करें।
+एडिटर लोड नहीं हुआ। कनेक्शन जाँचें और पेज रीफ़्रेश करें।
+पेज {0}
+बदलें: {0}
+इस पेज में फ़ॉर्म फ़ील्ड हैं।
+इन्हें बदलने लायक टेक्स्ट बनाएँ
+यह एक तस्वीर है। जिन शब्दों को बदलना है उन पर बॉक्स खींचें, फिर नए शब्द लिखें।
+यह पेज स्कैन है। “मिटाएँ” चुनें, बदलने वाले शब्दों पर बॉक्स खींचें, फिर नए शब्द लिखें।
+इस पेज पर बदलने लायक टेक्स्ट नहीं है। अगर यह स्कैन है तो “मिटाएँ” चुनें, शब्दों पर बॉक्स खींचें, फिर नए शब्द लिखें।
+टेक्स्ट
+ले जाएँ। खींचें या तीर वाली कुंजियाँ दबाएँ
+इस चौड़ाई पर लाइन तोड़ने के लिए खींचें
+कुछ अक्षर इस फ़ाइल के फ़ॉन्ट ({0}) में नहीं हैं, इसलिए मिलता-जुलता फ़ॉन्ट लगाया गया।
+{0} (मूल)
+एडिटर तैयार हो रहा है
+नमूना लेबल
+{0} डाउनलोड हो गई
+PDF सेव नहीं हुई: {0}
+किसी दूसरे ऐप ने यह फ़ाइल बदल दी।
+ब्राउज़र को इस फ़ोल्डर में सेव करने की अनुमति नहीं है।
+“{0}” उस फ़ोल्डर में पहले से है।
+यह ब्राउज़र नाम में सिर्फ़ छोटे-बड़े अक्षर नहीं बदल सकता।
+कॉपी मेल नहीं खाई, इसलिए मूल फ़ाइल नहीं छेड़ी गई।
+मूल फ़ाइल अब इस डिवाइस पर नहीं है।
+{1} में से {0} फ़ाइलें छोड़ी गईं। यहाँ सिर्फ़ PDF, PNG और JPG खुलती हैं।
+यहाँ सिर्फ़ PDF, PNG और JPG खुलती हैं।
+यह फ़ाइल पढ़ी नहीं जा सकी।
+यह PDF लॉक है
+पासवर्ड सही नहीं था। फिर कोशिश करें।
+“{0}” का पासवर्ड डालें।
+अनलॉक करें
+“{0}” लॉक है।
+“{0}” नहीं खुली। शायद फ़ाइल ख़राब है।
+बदलने के लिए और फ़ाइलें खोलें।
+यह आख़िरी फ़ाइल है।
+यह पहली फ़ाइल है।
+“{0}” सेव नहीं हुई।
+सेव हो गई
+अपने आप सेव होती है
+यह फ़ाइल बदल गई है
+नया वर्शन लोड करने पर यहाँ किए गए बदलाव हट जाएँगे।
+नया लोड करें
+मूल फ़ाइल वापस लाएँ?
+“{0}” बदलाव से पहले रखी कॉपी पर लौटेगी और सेव हो जाएगी।
+वापस लाएँ
+मूल फ़ाइल वापस आ गई
+सूची से फ़ाइल चुनें।
+फ़ोल्डर के लिए कंप्यूटर पर Chrome या Edge चाहिए। आप फिर भी कई फ़ाइलें एक साथ खोल सकते हैं।
+ब्राउज़र वह फ़ोल्डर नहीं खोल सका। उसके अंदर का फ़ोल्डर आज़माएँ।
+“{0}” खोलने के लिए ब्राउज़र को अनुमति चाहिए।
+“{0}” कहीं और ले जाया गया या उसका नाम बदला गया। फ़ोल्डर फिर खोलें और पिन करें।
+यह कंप्यूटर
+पिन हटाया गया
+पिन हो गया। यह शुरुआती पेज पर है।
+{1} में से {0}
+खुल रही है
+इस फ़ोल्डर का पिन हटाएँ
+इस फ़ोल्डर को पिन करें
+नाम से
+नई पहले
+{0} फ़ोल्डर दिखाएँ
+आख़िरी बदलाव: {0}
+सेव नहीं हुई
+बदली गई
+यहाँ कुछ नहीं मिला।
+इस फ़ोल्डर में PDF, PNG या JPG नहीं है।
+और फ़ाइलें दिखाएँ
+आख़िरी बदलाव अभी सेव नहीं हुआ।
+फ़ाइल के नाम में ये नहीं हो सकते: {0}
+नाम बदल गया
+पुराना नाम वापस आ गया
+नाम नहीं बदला।
+ले जाने के लिए यह फ़ाइल किसी फ़ोल्डर से खोलें।
+फ़ोल्डर लाए जा रहे हैं
+हाल का
+कोई फ़ोल्डर नहीं मिला।
+{0} में ले जाया जा रहा है
+यहाँ यह आख़िरी फ़ाइल थी।
+{0} में ले जाई गई
+वापस लाई गई
+वापस नहीं लाई जा सकी।
+नहीं ले जाई गई।
+पेज तैयार हो रहे हैं
+प्रिंट नहीं हुआ: {0}
+घेरे वाले किसी भी टेक्स्ट पर क्लिक करें। Enter से नई लाइन शुरू होती है।
+जहाँ नया टेक्स्ट चाहिए वहाँ क्लिक करें।
+जो हटाना है उस पर बॉक्स खींचें।
+नाम बदल रहा है
+सेव हो रही है
+सेव नहीं हुई। फिर कोशिश करें
+अभी डाउनलोड नहीं हुई
+बाएँ
+बीच में
+दाएँ
+शेयर या प्रिंट करें
+शेयर करें
+यह फ़ाइल PDF नहीं है।
+यह टेक्स्ट इस तरह बना है कि बदला नहीं जा सकता। “मिटाएँ”, फिर “टेक्स्ट जोड़ें” इस्तेमाल करें।
+दान करें
+आगे बढ़ने के लिए Google में साइन इन करें।
+Google Drive ने जवाब नहीं दिया। फिर कोशिश करें।
+Google Drive वैकल्पिक है। एडिटर सिर्फ़ आपकी चुनी हुई फ़ाइलें खोल सकता है, और वे सीधे Google और आपके ब्राउज़र के बीच जाती हैं।
+निजता
+@zh 中文
+PDF 编辑器
+打开 PDF,点击任意文字即可修改。免费,文件不会离开您的设备。
+打开 PDF,\n直接改文字。
+打开 PDF
+打开文件夹
+点选任意文字即可编辑,按回车键换行。
+也可以把文件拖到本页任意位置。
+已固定的文件夹
+从本设备打开的文件绝不会上传。
+试用示例面单
+开源
+文件
+移动
+打印
+4×6 面单
+原始尺寸
+下载
+编辑文字
+添加文字
+擦除
+取消
+原字体
+完成
+文件夹
+恢复原件
+下载所有已编辑文件
+Page Down、Page Up:切换文件。F2:重命名。Ctrl+Alt+M:移动。
+输入密码
+松开即可打开
+移动到
+免费开源
+PDF 编辑器在您的浏览器中运行,使用 Artifex 的 MuPDF 引擎。两者均采用 AGPL-3.0 许可,您可以阅读、复制和修改代码。
+源代码
+关闭
+语言
+显示或隐藏文件
+文件名
+重命名
+上一个文件
+下一个文件
+撤销
+重做
+移动到其他文件夹
+打印尺寸
+工具
+缩小
+适应窗口
+放大
+字体
+删除这段文字
+缩小文字
+文字大小
+放大文字
+粗体
+斜体
+文字颜色
+关闭文件列表
+更改排序
+按名称查找
+PDF 密码
+查找文件夹
+文件夹
+没有网络连接,请重试。
+编辑器无法加载。请检查网络并刷新页面。
+第 {0} 页
+编辑:{0}
+本页含有表单字段。
+转为可编辑文字
+这是一张图片。请框选要修改的文字,然后输入新内容。
+本页是扫描件。请选择“擦除”,框选要修改的文字,然后输入新内容。
+本页没有可编辑的文字。如果是扫描件,请选择“擦除”,框选文字,然后输入新内容。
+文字
+移动。可拖动或使用方向键
+拖动以按此宽度换行
+此文件的字体({0})缺少部分字符,已使用相近字体。
+{0}(原字体)
+正在准备编辑器
+示例面单
+已下载 {0}
+无法保存 PDF:{0}
+其他应用修改了此文件。
+浏览器没有权限保存到此文件夹。
+该文件夹中已有“{0}”。
+此浏览器不支持只更改名称的大小写。
+副本不一致,原文件未作改动。
+本设备已不再保存原件。
+已跳过 {1} 个文件中的 {0} 个。这里只能打开 PDF、PNG 和 JPG 文件。
+这里只能打开 PDF、PNG 和 JPG 文件。
+无法读取此文件。
+此 PDF 已加密
+密码不正确,请重试。
+请输入“{0}”的密码。
+解锁
+“{0}”已加密。
+无法打开“{0}”,文件可能已损坏。
+打开更多文件后即可切换。
+这是最后一个文件。
+这是第一个文件。
+“{0}”未保存。
+已保存
+自动保存
+此文件已更改
+加载最新版本会丢弃您在此处的修改。
+加载最新版本
+恢复原件?
+“{0}”将恢复为编辑前保留的副本并保存。
+恢复
+已恢复原件
+请从列表中选择文件。
+打开文件夹需要在电脑上使用 Chrome 或 Edge。您仍可一次打开多个文件。
+浏览器无法打开该文件夹,请尝试其中的子文件夹。
+浏览器需要权限才能打开“{0}”。
+“{0}”已移动或重命名。请重新打开该文件夹并固定。
+这台电脑
+已取消固定
+已固定,可在首页找到。
+{0} / {1}
+正在打开
+取消固定此文件夹
+固定此文件夹
+按名称
+最新在前
+显示 {0} 个文件夹
+最后修改:{0}
+未保存
+已编辑
+没有匹配项。
+此文件夹中没有 PDF、PNG 或 JPG 文件。
+显示更多文件
+最近的修改尚未保存。
+文件名不能包含 {0}
+已重命名
+已改回原名
+未能重命名。
+请从文件夹中打开此文件,才能移动它。
+正在获取文件夹
+最近使用
+没有匹配的文件夹。
+正在移动到 {0}
+这里没有其他文件了。
+已移动到 {0}
+已移回
+未能移回。
+未能移动。
+正在准备页面
+无法打印:{0}
+点击任意带框的文字。按回车键换行。
+点击要添加文字的位置。
+框选要去掉的内容。
+正在重命名
+正在保存
+未保存,点此重试
+尚未下载
+左对齐
+居中
+右对齐
+分享或打印
+分享
+此文件不是 PDF。
+这段文字的绘制方式无法编辑。请先用“擦除”,再用“添加文字”。
+捐赠
+请登录 Google 以继续。
+Google 云端硬盘没有响应,请重试。
+Google 云端硬盘为可选功能。编辑器只能打开您选择的文件,文件直接在 Google 与您的浏览器之间传输。
+隐私
+@ja 日本語
+PDFエディター
+PDFを開き、文字をクリックして書き換えるだけ。無料で、ファイルは端末の外に出ません。
+PDFを開いて、\n文字を書き換える。
+PDFを開く
+フォルダーを開く
+文字を選ぶと編集できます。Enterキーで改行します。
+このページのどこにでもファイルをドロップできます。
+ピン留めしたフォルダー
+この端末から開いたファイルがアップロードされることはありません。
+サンプルラベルを試す
+オープンソース
+ファイル
+移動
+印刷
+4×6ラベル
+元のサイズ
+ダウンロード
+文字を編集
+文字を追加
+消去
+キャンセル
+元のフォント
+完了
+フォルダー
+元に戻す(原本)
+編集済みをすべてダウンロード
+Page Down、Page Up:ファイル切り替え。F2:名前変更。Ctrl+Alt+M:移動。
+パスワードを入力
+ドロップして開く
+移動先
+無料のオープンソース
+PDFエディターはブラウザー内で動作し、Artifex社のMuPDFエンジンを使用しています。どちらもAGPL-3.0ライセンスなので、コードを自由に読み、コピーし、変更できます。
+ソースコード
+閉じる
+言語
+ファイル一覧の表示切り替え
+ファイル名
+名前を変更
+前のファイル
+次のファイル
+元に戻す
+やり直す
+別のフォルダーへ移動
+印刷サイズ
+ツール
+縮小
+ウィンドウに合わせる
+拡大
+フォント
+この文字を削除
+文字を小さく
+文字サイズ
+文字を大きく
+太字
+斜体
+文字色
+ファイル一覧を閉じる
+並べ替え
+名前で検索
+PDFのパスワード
+フォルダーを検索
+フォルダー
+接続できません。もう一度お試しください。
+エディターを読み込めませんでした。接続を確認してページを更新してください。
+{0}ページ
+編集:{0}
+このページにはフォーム欄があります。
+編集できる文字に変換
+これは画像です。変更したい文字を囲んで、新しい文字を入力してください。
+このページはスキャン画像です。「消去」を選び、変更したい文字を囲んで、新しい文字を入力してください。
+このページに編集できる文字はありません。スキャンの場合は「消去」を選び、文字を囲んで入力してください。
+文字
+移動。ドラッグまたは矢印キー
+ドラッグしてこの幅で折り返す
+このファイルのフォント({0})にない文字があるため、近いフォントを使いました。
+{0}(元のフォント)
+エディターを準備しています
+サンプルラベル
+{0} をダウンロードしました
+PDFを保存できませんでした:{0}
+別のアプリがこのファイルを変更しました。
+ブラウザーにこのフォルダーへの保存が許可されていません。
+「{0}」はすでにそのフォルダーにあります。
+このブラウザーでは、大文字・小文字だけの変更はできません。
+コピーが一致しなかったため、元のファイルはそのままです。
+原本はこの端末に残っていません。
+{1}件中{0}件をスキップしました。開けるのはPDF、PNG、JPGだけです。
+開けるのはPDF、PNG、JPGだけです。
+このファイルを読み込めませんでした。
+このPDFはロックされています
+パスワードが違います。もう一度お試しください。
+「{0}」のパスワードを入力してください。
+ロック解除
+「{0}」はロックされています。
+「{0}」を開けませんでした。破損している可能性があります。
+切り替えるには、ほかのファイルも開いてください。
+最後のファイルです。
+最初のファイルです。
+「{0}」は保存されませんでした。
+保存しました
+自動で保存されます
+このファイルは変更されています
+最新版を読み込むと、ここでの編集は失われます。
+最新版を読み込む
+原本に戻しますか?
+「{0}」を編集前のコピーに戻して保存します。
+戻す
+原本に戻しました
+一覧からファイルを選んでください。
+フォルダーを開くには、パソコンのChromeまたはEdgeが必要です。複数のファイルをまとめて開くことはできます。
+そのフォルダーを開けませんでした。中のフォルダーをお試しください。
+「{0}」を開くにはブラウザーの許可が必要です。
+「{0}」は移動または名前変更されています。もう一度開いてピン留めしてください。
+このパソコン
+ピン留めを外しました
+ピン留めしました。スタートページにあります。
+{0} / {1}
+開いています
+このフォルダーのピン留めを外す
+このフォルダーをピン留め
+名前順
+新しい順
+{0}個のフォルダーを表示
+最終更新:{0}
+未保存
+編集済み
+一致するものがありません。
+このフォルダーにPDF、PNG、JPGはありません。
+さらに表示
+最後の編集がまだ保存されていません。
+ファイル名に使えない文字:{0}
+名前を変更しました
+元の名前に戻しました
+名前を変更できませんでした。
+移動するには、フォルダーからこのファイルを開いてください。
+フォルダーを取得しています
+最近使用
+一致するフォルダーがありません。
+{0} へ移動しています
+ここにほかのファイルはありません。
+{0} へ移動しました
+元の場所に戻しました
+元の場所に戻せませんでした。
+移動できませんでした。
+ページを準備しています
+印刷できませんでした:{0}
+枠のある文字をクリックします。Enterキーで改行します。
+新しい文字を入れる場所をクリックします。
+消したい部分を囲みます。
+名前を変更中
+保存中
+未保存。もう一度試す
+未ダウンロード
+左揃え
+中央揃え
+右揃え
+共有または印刷
+共有
+このファイルはPDFではありません。
+この文字は編集できない形式で描かれています。「消去」してから「文字を追加」してください。
+寄付する
+続けるにはGoogleにログインしてください。
+Googleドライブが応答しません。もう一度お試しください。
+Googleドライブの利用は任意です。エディターが開けるのは選んだファイルだけで、Googleとブラウザーの間で直接やり取りされます。
+プライバシー

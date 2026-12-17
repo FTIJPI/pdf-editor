@@ -1,0 +1,284 @@
+// PDF Editor interface. AGPL-3.0-or-later. The PDF work happens in engine.js, in a worker.
+'use strict';
+const $ = s => document.querySelector(s), el = (t, c, p) => { const e = document.createElement(t); if (c) e.className = c; p && p.append(e); return e; };
+const stage = $('#stage'), root = $('#pages'), touch = matchMedia('(pointer:coarse)').matches, small = matchMedia('(max-width:760px)');
+const CSSF = { sans: 'Arial,"Liberation Sans",Helvetica,sans-serif', serif: '"Times New Roman","Liberation Serif",Times,serif', mono: '"Courier New","Liberation Mono",Courier,monospace' };
+// ---- words: English is written in the code, other languages come from words.txt ----
+let words = JSON.parse($('#words')?.textContent || '{}');
+const T = (s, ...v) => (words[s] || s).replace(/\{(\d)\}/g, (m, i) => v[i]), page = document.documentElement;
+const still = []; // text and labels that sit in the page, with their English: [node, what, English, text before, text after, shown now]
+function relabel() {
+  for (const k of still) { const [n, a, s, pre, post] = k, get = () => a ? n.getAttribute(a) : n.data; if (get() !== k[5]) continue; const v = k[5] = pre + T(s) + post; if (a) n.setAttribute(a, v); else n.data = v; }
+}
+function learn() { // a shortcut in brackets stays as it is
+  const add = (n, a, v) => { const m = /^(\s*)([^]*?)( \([^()]*\))?(\s*)$/.exec(v); if (/[a-z]{2}/i.test(m[2])) still.push([n, a, m[2], m[1], (m[3] || '') + m[4], v]); };
+  const w = document.createTreeWalker(document.body, 4); while (w.nextNode()) if (!w.currentNode.parentElement.closest('script,#lang,[translate=no]')) add(w.currentNode, '', w.currentNode.data);
+  for (const a of ['title', 'aria-label', 'placeholder']) for (const n of document.querySelectorAll('[' + a + ']')) add(n, a, n.getAttribute(a));
+}
+async function setLang(c) {
+  try { const r = c === 'en' ? null : await fetch('/words/' + c + '.json'); words = r ? await r.json() : {}; } catch { return toast(T('No connection. Try again.'), 1); }
+  page.lang = c; page.dir = /^(ar|fa|he|ur)/.test(c) ? 'rtl' : 'ltr'; document.cookie = 'lang=' + c + '; Path=/; Max-Age=31536000; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : ''); history.replaceState(null, '', c === 'en' ? '/' : '/' + c + '/');
+  relabel(); setTool(tool); if (ed) bar(); if (!item) document.title = T('PDF Editor'); draw(); pins(); if (item) setState(item, item.state);
+}
+const ALIGN = { l: ['Align left', 'M4 6h16M4 12h10M4 18h13'], c: ['Center', 'M4 6h16M7 12h10M5.500 18h13'], r: ['Align right', 'M4 6h16M10 12h10M7 18h13'] };
+const HINT = { edit: 'Click any outlined text. Enter starts a new line.', add: 'Click where the new text should go.', erase: 'Drag a box over what you want gone.' };
+const ZW = String.fromCharCode(8203); // holds an empty line open
+let pgs = [], z = 1, fit = true, tool = 'edit', ed = null, busy = null, seen;
+
+// ---- engine ----
+const W = new Worker('/engine.js', { type: 'module' }), wait = new Map(); let seq = 0;
+const callDoc = (doc, fn, ...args) => new Promise((ok, no) => { wait.set(++seq, { ok, no }); W.postMessage({ id: seq, doc, fn, args }); }), call = (fn, ...args) => callDoc(item?.id, fn, ...args);
+W.onmessage = ({ data: d }) => {
+  if (d.fatal) return toast(T('The editor could not load. Check your connection and refresh the page.'), 1, 1e6);
+  const w = wait.get(d.id); if (!w) return; wait.delete(d.id);
+  if (d.st && d.doc === item?.id) { $('#undo').disabled = !d.st.undo; $('#redo').disabled = !d.st.redo; }
+  d.err ? w.no(new Error(d.err)) : w.ok(d.r);
+};
+W.onerror = () => toast(T('The editor could not load. Check your connection and refresh the page.'), 1, 1e6);
+
+let tt; function toast(s, warn, ms, word, fn) { const t = $('#toast'); if (!warn && !word && !t.hidden && t.querySelector('button')) return; t.textContent = s; if (word) { const b = el('button', '', t); b.textContent = word; b.onclick = () => { t.hidden = true; fn(); }; } t.className = warn ? 'warn' : ''; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, ms || 2400 + s.length * 45); }
+function ask(h, p, yes, pass, no) {
+  const d = $('#dlg'), i = d.querySelector('input'); d.querySelector('h2').textContent = h; d.querySelector('p').textContent = p; d.querySelector('.go').textContent = yes; d.querySelector('[value=no]').textContent = no || T('Cancel');
+  i.hidden = !pass; i.inputMode = pass === 'pin' ? 'numeric' : 'text'; i.setAttribute('aria-label', pass === 'pin' ? 'PIN' : T('PDF password')); i.value = ''; d.returnValue = 'no'; d.showModal(); if (pass) i.focus();
+  return new Promise(r => d.onclose = () => r(d.returnValue === 'yes' ? (pass ? i.value : true) : null));
+}
+$('#dlg input').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('#dlg').close('yes'); } };
+
+// ---- showing pages (files.js opens the files) ----
+function build(list) {
+  seen?.disconnect(); root.textContent = ''; seen = new IntersectionObserver(es => es.forEach(e => { const p = e.target.p; p.on = e.isIntersecting; if (p.on) show(p); else if (pgs.length > 8) { p.cv.width = p.cv.height = 0; p.z = 0; } }), { root: stage, rootMargin: '700px' });
+  pgs = list.map(([w, h], i) => { const d = el('section', 'pg', root), p = d.p = { i, w, h, d, cv: el('canvas', '', d), hits: el('div', '', d), z: 0 }; d.setAttribute('aria-label', T('Page {0}', i + 1)); d.style.setProperty('--w', w); d.style.setProperty('--h', h); return p; });
+  fit = true; doFit(); stage.scrollTop = 0; pgs.forEach(p => seen.observe(p.d));
+}
+async function show(p) { if (!p.d.isConnected) return; if (p.z !== z) await paint(p); if (!p.info && p.d.isConnected) await hits(p); }
+async function paint(p) {
+  const want = z, s = Math.min(want * (devicePixelRatio || 1), Math.sqrt(15e6 / (p.w * p.h))), n = p.n = (p.n || 0) + 1; p.z = want;
+  const r = await call('render', p.i, s); if (n !== p.n) return;
+  p.cv.width = r.w; p.cv.height = r.h; p.cv.getContext('2d').putImageData(new ImageData(r.data, r.w, r.h), 0, 0);
+}
+const px = v => 'calc(var(--z)*' + (+v.toFixed(3)) + 'px)';
+const place = (e, x, y, d) => { e.style.left = px(x * d[0] - y * d[1]); e.style.top = px(x * d[1] + y * d[0]); e.style.transform = 'rotate(' + Math.atan2(d[1], d[0]) + 'rad)'; };
+const textOf = b => b.lines.map(l => l.spans.map(s => s.t).join('')).join('\n');
+async function hits(p) {
+  p.info = {}; const r = p.info = await call('blocks', p.i); p.hits.textContent = '';
+  for (const b of r.blocks) {
+    const h = el('button', 'hit', p.hits), last = b.lines.at(-1); h.b = b; h.setAttribute('aria-label', T('Edit: {0}', textOf(b)));
+    place(h, b.x - 1.5, b.y - b.size * .93, b.dir); h.style.width = px(b.w + 3); h.style.height = px(last.y + b.size * 1.2);
+    h.onclick = e => { e.stopPropagation(); pick(p, h.b, e); };
+  }
+  p.d.querySelector('.note')?.remove();
+  if (r.widgets) { const n = el('div', 'note', p.d); n.textContent = T('This page has form fields.'); const b = el('button', '', n); b.textContent = T('Make them editable text'); b.onclick = e => { e.stopPropagation(); change('flatten').then(() => refresh()); }; }
+  else if (!r.blocks.length && !p.told) { p.told = p.pic = 1; if (item?.kind !== 'pdf') { if (!hits.told) toast(T('This is a picture. Drag a box over the words to change, then type the new ones.'), 0, 7000); hits.told = 1; } else if (pgs.filter(q => q.told).length === 1) toast(T(r.hidden ? 'This page is a scan. Choose Erase, drag a box over the words to change, then type the new ones.' : 'No editable text on this page. If it’s a scan, choose Erase, drag a box over the words, then type the new ones.'), 1, 7000); }
+}
+const change = async (fn, ...a) => { try { const r = await call(fn, ...a); mark(); return r; } catch (e) { toast(T(e.message), 1); } };
+const refresh = only => Promise.all(pgs.map(p => { if (only && p !== only) return; p.info = null; p.z = 0; return p.on || p === only ? show(p) : 0; }));
+
+// ---- zoom ----
+function setZ(v, ax, ay) {
+  v = Math.min(6, Math.max(.2, v)); const r = stage.getBoundingClientRect(), k = v / z; ax ??= r.width / 2; ay ??= r.height / 2;
+  const sx = stage.scrollLeft, sy = stage.scrollTop; z = v; stage.style.setProperty('--z', z); $('#zv').textContent = Math.round(z * 75) + '%';
+  stage.scrollLeft = (sx + ax) * k - ax; stage.scrollTop = (sy + ay) * k - ay;
+  clearTimeout(setZ.t); setZ.t = setTimeout(() => pgs.forEach(p => p.on && show(p)), 120); if (ed) layout();
+}
+function doFit() { if (!pgs.length) return; const w = Math.max(...pgs.map(p => p.w)), c = stage.clientWidth - (small.matches ? 20 : 64); setZ(Math.min(c / w, small.matches ? 9 : 2)); }
+stage.addEventListener('wheel', e => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); fit = false; const r = stage.getBoundingClientRect(); setZ(z * Math.exp(-e.deltaY * .004), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+let pin = null; const gap = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+stage.addEventListener('touchstart', e => { if (e.touches.length === 2) pin = { d: gap(e.touches), z }; }, { passive: true });
+stage.addEventListener('touchmove', e => { if (!pin || e.touches.length !== 2) return; e.preventDefault(); fit = false; const r = stage.getBoundingClientRect(); setZ(pin.z * gap(e.touches) / pin.d, (e.touches[0].clientX + e.touches[1].clientX) / 2 - r.left, (e.touches[0].clientY + e.touches[1].clientY) / 2 - r.top); }, { passive: false });
+stage.addEventListener('touchend', () => pin = null);
+let lw = 0;
+const vv = window.visualViewport; if (vv) { const f = () => document.documentElement.style.setProperty('--kb', Math.max(0, innerHeight - vv.height - vv.offsetTop) + 'px'); vv.addEventListener('resize', () => { f(); ed && reveal(); }); vv.addEventListener('scroll', f); }
+
+// ---- editing ----
+function setTool(t) { tool = t; stage.dataset.tool = t; document.querySelectorAll('[data-tool].b').forEach(b => b.setAttribute('aria-pressed', b.dataset.tool === t)); $('#hint').textContent = T(HINT[t]); }
+async function pick(p, b, ev) {
+  if (busy) await busy;
+  if (ed) { // finish the open edit, then find the same text again
+    const t = textOf(b); await finish(); if (ed) return; b = p.info.blocks?.find(c => Math.abs(c.x - b.x) + Math.abs(c.y - b.y) < 1 && textOf(c) === t); if (!b) return;
+  }
+  start(p, b, ev);
+  const me = ed; try { await call('lift', p.i, b.id); if (ed === me) await paint(p); } catch (e) { if (ed === me) close(); toast(T(e.message), 1); }
+}
+function start(p, b, ev) { // b: a block from the page, or a new one without an id
+  const box = el('div', 'box', p.d), fr = el('div', 'fr', box), t = el('div', 'ed', fr);
+  ed = { p, b, box, fr, t, x: b.x, y: b.y, w: b.w, align: b.align, lead: b.lead, styles: b.styles.map((s, o) => b.id ? { ...s, o } : { ...s }), fixed: false, moved: false, ls: 1, sp: 0 };
+  for (const k of ['contenteditable', 'spellcheck', 'autocapitalize', 'autocorrect', 'role', 'aria-multiline', 'aria-label']) t.setAttribute(k, { contenteditable: 'true', role: 'textbox', 'aria-multiline': 'true', 'aria-label': T('Text') }[k] || (k === 'spellcheck' ? 'false' : 'off'));
+  b.lines.forEach((l, i) => { if (i) t.append('\n'); l.spans.forEach(s => { const e = el('span', '', t); e.dataset.s = s.s; e.textContent = s.t; }); });
+  if (!t.textContent) { const e = el('span', '', t); e.dataset.s = 0; e.textContent = ZW; }
+  const g = el('button', 'grip', fr); g.setAttribute('aria-label', T('Move. Drag, or use the arrow keys')); g.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg>';
+  drag(g, (dx, dy, s) => { const [a, c] = b.dir; ed.x = s.x + (dx * a + dy * c) / z; ed.y = s.y + (-dx * c + dy * a) / z; ed.moved = true; layout(); });
+  g.onkeydown = e => { const m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (m) { e.preventDefault(); const k = e.shiftKey ? 10 : 1; ed.x += m[0] * k; ed.y += m[1] * k; ed.moved = true; layout(); } };
+  if (b.dir[0] > .999) { const w = el('button', 'wide', fr); w.setAttribute('aria-label', T('Drag to wrap text at this width')); w.tabIndex = -1; drag(w, (dx, dy, s) => { ed.fixed = Math.max(12, (s.fw + dx * (ed.align === 'c' ? 2 : 1)) / z); layout(); }); }
+  p.hits.querySelectorAll('.hit').forEach(h => h.hidden = h.b === b);
+  paintStyles(); const W0 = Math.max(...b.lines.map(l => l.w), 0); // match the PDF's own letter spacing
+  layout(); const n = Math.max(1, ...b.lines.map(l => l.spans.reduce((a, s) => a + s.t.length, 0)));
+  if (b.id) { const m = t.offsetWidth / z; ed.sp = Math.max(-.2, Math.min(.2, (W0 - m) / n / b.size)); layout(); }
+  $('#idle').hidden = true; $('#fmt').hidden = false; bar(); t.focus({ preventScroll: true }); caret(t, ev); reveal();
+  t.addEventListener('keydown', e => {
+    if (e.isComposing) return;
+    if (e.key === 'Enter' && !e.ctrlKey && !e.metaKey) { e.preventDefault(); insert('\n'); }
+    else if ((e.ctrlKey || e.metaKey) && /^[bi]$/i.test(e.key)) { e.preventDefault(); act[e.key.toLowerCase() === 'b' ? 'bold' : 'ital'](); }
+  });
+  t.addEventListener('beforeinput', e => { if (e.inputType === 'insertParagraph' || e.inputType === 'insertLineBreak') { e.preventDefault(); insert('\n'); } else if (/^format/.test(e.inputType)) e.preventDefault(); });
+  t.addEventListener('paste', e => { e.preventDefault(); insert(e.clipboardData.getData('text/plain').replace(/\r\n?/g, '\n')); });
+  t.addEventListener('drop', e => e.preventDefault());
+  t.addEventListener('input', () => { tidy(); layout(); });
+}
+function insert(s) { // put plain text at the caret, inside the styled run it belongs to
+  const sel = getSelection(); if (!sel.rangeCount) return; let r = sel.getRangeAt(0); if (!ed.t.contains(r.startContainer)) return; r.deleteContents();
+  let n = r.startContainer, o = r.startOffset;
+  if (n.nodeType !== 3) { const k = n.childNodes[o - 1] || n.childNodes[o]; let q = k; while (q && q.nodeType !== 3 && q.lastChild) q = q.lastChild; if (q && q.nodeType === 3) { o = k === n.childNodes[o - 1] ? q.length : 0; n = q; } else { const host = n === ed.t ? el('span', '', n) : n; if (n === ed.t) host.dataset.s = 0; n = document.createTextNode(''); host.append(n); o = 0; paintStyles(); } }
+  n.insertData(o, s); o += s.length;
+  // a newline at the very end needs something after it, or the browser won't show the new line
+  if (!ed.t.textContent.endsWith(ZW) && ed.t.textContent.endsWith('\n')) { const w = document.createTreeWalker(ed.t, 4); let last; while (w.nextNode()) last = w.currentNode; last.appendData(ZW); }
+  sel.collapse(n, o); layout(); reveal();
+}
+function tidy() { // select-all and type drops the styled run, so put it back
+  const t = ed.t; if (t.querySelector('[data-s]')) return; const sel = getSelection(), n = sel.anchorNode, o = sel.anchorOffset, h = document.createElement('span'); h.dataset.s = 0; h.append(...t.childNodes); t.append(h);
+  if (!h.textContent) { h.textContent = ZW; sel.collapse(h.firstChild, 1); } else if (n && n !== t && h.contains(n)) sel.collapse(n, o); else { sel.selectAllChildren(h); sel.collapseToEnd(); }
+  paintStyles();
+}
+function caret(t, ev) {
+  const s = getSelection(); if (ev && ev.clientX) { const c = document.caretPositionFromPoint?.(ev.clientX, ev.clientY), r = c ? null : document.caretRangeFromPoint?.(ev.clientX, ev.clientY), n = c ? c.offsetNode : r?.startContainer; if (n && t.contains(n)) return s.collapse(n, c ? c.offset : r.startOffset); }
+  s.selectAllChildren(t); s.collapseToEnd();
+}
+function paintStyles() { ed.t.querySelectorAll('span[data-s]').forEach(e => { const s = ed.styles[e.dataset.s]; Object.assign(e.style, { fontFamily: CSSF[s.fam], fontWeight: s.b ? 700 : 400, fontStyle: s.i ? 'italic' : 'normal', fontSize: px(s.size), color: s.color, position: s.rise ? 'relative' : '', top: s.rise ? px(-s.rise) : '' }); }); }
+function layout() {
+  const { b, box, fr, t } = ed, s0 = ed.styles[t.querySelector('span[data-s]')?.dataset.s || 0]; place(box, ed.x, ed.y, b.dir);
+  Object.assign(t.style, { fontFamily: CSSF[s0.fam], fontSize: px(s0.size), color: s0.color, lineHeight: px(ed.lead * ed.ls), letterSpacing: ed.sp + 'em', whiteSpace: ed.fixed ? 'pre-wrap' : 'pre', width: ed.fixed ? px(ed.fixed) : '', textAlign: { l: 'left', c: 'center', r: 'right' }[ed.align], textIndent: b.align === 'l' && ed.align === 'l' && b.lines.length > 1 ? px(b.lines[0].x - b.lines[1].x) : '' });
+  const indent = b.align === 'l' && ed.align === 'l' && b.lines.length > 1 ? b.lines[1].x : 0;
+  fr.style.left = px(ed.align === 'c' ? ed.w / 2 : ed.align === 'r' ? ed.w : indent); fr.style.transform = 'translateX(' + { l: 0, c: -50, r: -100 }[ed.align] + '%)';
+  const i = document.createElement('span'); i.style.cssText = 'display:inline-block;width:0;height:0'; t.prepend(i); const base = i.offsetTop + i.offsetHeight; i.remove(); fr.style.top = -base + 'px';
+}
+function reveal() {
+  const r = ed.fr.getBoundingClientRect(), s = stage.getBoundingClientRect(), kb = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--kb')) || 0, lo = Math.min(s.bottom, innerHeight - kb - (small.matches ? $('#bar').offsetHeight : 0)) - 16;
+  if (r.bottom > lo) stage.scrollTop += Math.min(r.bottom - lo, r.top - s.top - 60); else if (r.top < s.top + 50) stage.scrollTop -= s.top + 50 - r.top;
+  if (r.left < s.left + 12) stage.scrollLeft -= s.left + 12 - r.left;
+}
+function drag(h, fn) {
+  h.onpointerdown = e => { e.preventDefault(); e.stopPropagation(); h.setPointerCapture(e.pointerId); const s = { x: ed.x, y: ed.y, fw: ed.fr.offsetWidth }, X = e.clientX, Y = e.clientY;
+    h.onpointermove = m => fn(m.clientX - X, m.clientY - Y, s); h.onpointerup = h.onpointercancel = () => { h.onpointermove = h.onpointerup = null; }; };
+  h.onclick = e => e.stopPropagation();
+}
+function read() { // what's typed, as lines of styled runs
+  const out = [[]], w = document.createTreeWalker(ed.t, 5), r = document.createRange(); let top = null;
+  const put = (c, s) => { const l = out.at(-1), k = l.at(-1); if (k && k.s === s) k.t += c; else l.push({ t: c, s }); };
+  while (w.nextNode()) {
+    const n = w.currentNode; if (n.nodeName === 'BR') { out.push([]); top = null; continue; } if (n.nodeType !== 3) continue;
+    const s = +(n.parentElement.closest('[data-s]')?.dataset.s || 0); let i = 0;
+    for (const c of n.data) {
+      const a = i; i += c.length; if (c === ZW) continue; if (c === '\n') { out.push([]); top = null; continue; }
+      if (ed.fixed && c !== ' ') { r.setStart(n, a); r.setEnd(n, i); const q = r.getBoundingClientRect(), y = q.top + q.height / 2; if (top !== null && y - top > q.height * .5) { const l = out.at(-1).at(-1); if (l) l.t = l.t.replace(/ +$/, ''); out.push([]); } top = y; }
+      put(c, s);
+    }
+  }
+  return out;
+}
+function close() { if (!ed) return; const p = ed.p; ed.box.remove(); ed = null; p.hits.querySelectorAll('.hit').forEach(h => h.hidden = false); $('#fmt').hidden = true; $('#idle').hidden = false; }
+function finish() {
+  if (!ed || busy) return busy || Promise.resolve(); const e = ed, lines = read(); e.box.classList.add('busy'); e.t.contentEditable = 'false';
+  return busy = (async () => {
+    const restyled = e.align !== e.b.align || e.ls !== 1;
+    try {
+      const r = await call('commit', e.p.i, { id: e.b.id || null, x: e.x, y: e.y, dir: e.b.dir, w: e.w, align: e.align, lead: e.lead, ls: e.ls, moved: e.moved || restyled, styles: e.styles, lines });
+      if (r.changed) { mark(); e.p.info = null; if (r.subs.length) toast(T('Some letters aren’t in this file’s font ({0}), so a close match was used.', r.subs.join(', ')), 1); }
+      await paint(e.p); if (r.changed) await hits(e.p);
+      close(); if (!e.b.id && !e.p.pic) setTool('edit');
+    } catch (x) { toast(T(x.message), 1); await call('settle'); await paint(e.p); close(); }
+    finally { busy = null; }
+  })();
+}
+async function cancel() { if (!ed || busy) return; const p = ed.p; close(); await call('settle'); await paint(p); }
+function restyle(patch) { // to the selected letters, or to the whole box when nothing is selected
+  const sel = getSelection(), r = sel.rangeCount && sel.getRangeAt(0), part = r && !r.collapsed && ed.t.contains(r.commonAncestorContainer) && r.toString().length < ed.t.textContent.replaceAll(ZW, '').length, map = new Map();
+  const to = k => { if (!map.has(k)) { const s = { ...ed.styles[k], ...patch(ed.styles[k]) }; delete s.o; map.set(k, ed.styles.push(s) - 1); } return map.get(k); };
+  if (part) {
+    const w = document.createTreeWalker(ed.t, 4), ns = []; while (w.nextNode()) if (r.intersectsNode(w.currentNode)) ns.push(w.currentNode);
+    const { startContainer: a, startOffset: ao, endContainer: c, endOffset: co } = r; let first, last;
+    for (let n of ns) { const host = n.parentElement.closest('[data-s]'), x = n === a ? ao : 0, y = n === c ? co : n.length; if (x >= y || !host) continue; const k = host.dataset.s;
+      const bits = [n.data.slice(0, x), n.data.slice(x, y), n.data.slice(y)].map((s, i) => { if (!s) return null; const e = el('span'); e.dataset.s = i === 1 ? to(k) : k; e.textContent = s; return e; }); n.replaceWith(...bits.filter(Boolean)); first ||= bits[1]; last = bits[1]; }
+    ed.t.querySelectorAll('span[data-s] span[data-s]').forEach(e => { const o = e.parentElement; if (o && o.dataset.s) o.replaceWith(...o.childNodes); });
+    if (first) sel.setBaseAndExtent(first.firstChild, 0, last.firstChild, last.firstChild.length);
+  } else ed.t.querySelectorAll('span[data-s]').forEach(e => e.dataset.s = to(e.dataset.s));
+  paintStyles(); layout(); bar(); return part;
+}
+const cur = () => { const n = getSelection().anchorNode, e = n && ed.t.contains(n) ? (n.nodeType === 3 ? n.parentElement : n).closest('[data-s]') : null; return ed.styles[(e || ed.t.querySelector('[data-s]'))?.dataset.s || 0]; };
+function bar() {
+  const s = cur(), o = $('#fam').options[0]; o.hidden = o.disabled = !ed.b.id; o.textContent = T('{0} (original)', ed.b.styles[0].name || T('Font')); $('#fam').value = s.font ? '' : s.fam;
+  if (document.activeElement !== $('#size')) $('#size').value = +s.size.toFixed(1); $('#bold').setAttribute('aria-pressed', !!s.b); $('#ital').setAttribute('aria-pressed', !!s.i); $('#col').value = s.color;
+  const a = $('#align'), [t, d] = ALIGN[ed.align]; a.title = T(t); a.setAttribute('aria-label', T(t)); a.querySelector('path').setAttribute('d', d);
+}
+document.addEventListener('selectionchange', () => { if (ed && !busy && ed.t.contains(getSelection().anchorNode)) bar(); });
+function resize(v) { v = Math.min(400, Math.max(2, v || 0)); const k = v / cur().size; if (!restyle(s => ({ size: s.size * k, rise: (s.rise || 0) * k }))) { ed.ls *= k; layout(); } }
+
+// ---- output ----
+const fileName = () => ($('#name').value.trim() || 'document').replace(/[\\/:*?"<>|]/g, '-') + '.' + ({ png: 'png', jpeg: 'jpg' }[item.kind] || 'pdf');
+const bytes = async pdf => { if (ed) await finish(); return new Blob([await call('save', pdf)], { type: pdf ? 'application/pdf' : MIME[item.kind] }); };
+function give(b, name) { const a = el('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); }
+async function download(x) { give(new Blob([await callDoc(x.id, 'save')], { type: MIME[x.kind] }), x.name); x.dirty = false; setState(x, ''); }
+const act = {
+  open: () => $('#file').click(), about: () => $('#about').showModal(),
+  sample: async () => { toast(T('Getting the editor ready'), 0, 6e4); try { await addFiles([new File([await callDoc(null, 'sample')], T('Sample label') + '.pdf', { type: 'application/pdf' })]); $('#toast').hidden = true; } catch (e) { toast(T(e.message), 1); } },
+  undo: () => step('undo'), redo: () => step('redo'),
+  in: () => { fit = false; setZ(z * 1.25); }, out: () => { fit = false; setZ(z / 1.25); }, fit: () => { fit = true; doFit(); },
+  done: finish, cancel,
+  del: () => { ed.t.textContent = ''; finish(); },
+  bold: () => { const v = !cur().b; restyle(s => ({ b: v, font: null, fam: s.fam })); }, ital: () => { const v = !cur().i; restyle(() => ({ i: v, font: null })); },
+  align: () => { ed.align = { l: 'c', c: 'r', r: 'l' }[ed.align]; if (!ed.b.id) { const w = ed.fr.offsetWidth / z; if (!ed.w) ed.w = w; } layout(); bar(); },
+  smaller: () => resize(Math.ceil(cur().size * 2 - 1.01) / 2), bigger: () => resize(Math.floor(cur().size * 2 + 1.01) / 2),
+  save: async () => { if (!item) return; try { const it = item, b = await bytes(), n = fileName(); give(b, n); if (!it.src) { it.dirty = false; setState(it, ''); draw(); } toast(T('Downloaded {0}', n)); } catch (e) { toast(T('The PDF could not be saved: {0}', T(e.message)), 1); } },
+  print: async () => {
+    if (!item) return; const b = await bytes(true), f = new File([b], fileName().replace(/\.\w+$/, '.pdf'), { type: 'application/pdf' });
+    if (touch && navigator.canShare?.({ files: [f] })) return navigator.share({ files: [f] }).catch(() => {});
+    $('#pf')?.remove(); const i = el('iframe', '', document.body); i.id = 'pf'; i.style.cssText = 'position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0'; i.src = URL.createObjectURL(b); i.onload = () => setTimeout(() => { try { i.contentWindow.focus(); i.contentWindow.print(); } catch { window.open(i.src); } }, 300);
+  }
+};
+async function step(d) { if (ed || !item) return; const i = await call(d); if (i == null) return; mark(); await refresh(); const p = pgs[i], r = p.d.getBoundingClientRect(), s = stage.getBoundingClientRect(); if (r.bottom < s.top || r.top > s.bottom) p.d.scrollIntoView(); }
+if (touch && navigator.share) { $('#print').setAttribute('aria-label', 'Share or print'); $('#print').title = 'Share or print'; $('#print span').textContent = 'Share'; $('#print path').setAttribute('d', 'M12 15V3m-4 4 4-4 4 4M7 11H4v10h16V11h-3'); }
+
+learn(); relabel();
+
+document.addEventListener('click', e => {
+  const d = e.target.closest('[data-do]'), t = e.target.closest('button[data-tool]'); if (d) return act[d.dataset.do]?.();
+  if (t) return setTool(t.dataset.tool);
+  const pg = e.target.closest('.pg'); if (!e.target.closest('#stage') || e.target.closest('.box,.note')) return;
+  if (ed) return finish();
+  if (tool === 'add' && pg && !busy) { const r = pg.getBoundingClientRect(), p = pg.p, size = Math.round((p.info?.blocks?.map(b => b.size).sort((a, b) => a - b)[p.info.blocks.length >> 1] || 12) * 2) / 2; start(p, { id: 0, x: (e.clientX - r.left) / z, y: (e.clientY - r.top) / z + size * .35, w: 0, dir: [1, 0], size, lead: size * 1.2, align: 'l', lines: [], styles: [{ fam: 'sans', b: false, i: false, size, color: '#000000' }] }); }
+});
+$('#fmt').addEventListener('pointerdown', e => { if (e.target.closest('button')) e.preventDefault(); }); // keep the caret in the text
+$('#fam').onchange = e => { const v = e.target.value, o = ed.b.styles[0]; restyle(s => v ? { fam: v, font: null } : { fam: o.fam, font: o.font, b: o.b, i: o.i }); if (v) { ed.sp = 0; layout(); } ed.t.focus(); };
+$('#size').onchange = e => { resize(parseFloat(e.target.value)); }; $('#size').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); resize(parseFloat(e.target.value)); ed.t.focus(); } };
+$('#col').oninput = e => restyle(() => ({ color: e.target.value, raw: null }));
+root.addEventListener('pointerdown', e => {
+  const d = e.target.closest('.pg'); if (tool !== 'erase' || ed || !d || e.target.closest('.note') || e.button) return; e.preventDefault(); d.setPointerCapture(e.pointerId);
+  const r = d.getBoundingClientRect(), p = d.p, at = m => [Math.min(p.w, Math.max(0, (m.clientX - r.left) / z)), Math.min(p.h, Math.max(0, (m.clientY - r.top) / z))], a = at(e), s = el('div', '', d); s.id = 'sel'; let q = [...a, ...a];
+  d.onpointermove = m => { const b = at(m); q = [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[0], b[0]), Math.max(a[1], b[1])]; s.style.left = px(q[0]); s.style.top = px(q[1]); s.style.width = px(q[2] - q[0]); s.style.height = px(q[3] - q[1]); };
+  d.onpointerup = async () => { d.onpointermove = d.onpointerup = d.onpointercancel = null; if (q[2] - q[0] > 2 && q[3] - q[1] > 2) { const g = guess(p, q); await change('erase', p.i, q); await refresh(p); if (g && !ed) { start(p, g); if (small.matches) ed.t.focus(); } } s.remove(); };
+  d.onpointercancel = () => { d.onpointermove = d.onpointerup = null; s.remove(); };
+});
+function guess(p, q) { // measure the lettering under an erased box in a picture, so the new words match its size and place
+  if (!p.pic || !p.cv.width) return null; const k = p.cv.width / p.w, [x, y, X, Y] = q.map(v => Math.round(v * k)), w = X - x, h = Y - y; if (w < 4 || h < 4) return null;
+  const d = p.cv.getContext('2d').getImageData(x, y, w, h).data, dark = (c, r) => d[(r * w + c) * 4] + d[(r * w + c) * 4 + 1] + d[(r * w + c) * 4 + 2] < 400, runs = [], stems = []; let left = w, n = 0;
+  for (let r = 0, a = -1; r <= h; r++) { let any = 0; if (r < h) for (let c = 0, s = -1; c <= w; c++) { const on = c < w && dark(c, r); if (on) { any++; n++; if (s < 0) s = c; if (c < left) left = c; } else if (s >= 0) { stems.push(c - s); s = -1; } } if (any && a < 0) a = r; if (!any && a >= 0) { runs.push([a, r]); a = -1; } }
+  if (n > w * h * .6) return null; const tall = Math.max(0, ...runs.map(r => r[1] - r[0])), L = runs.filter(r => r[1] - r[0] > tall * .5); if (tall < 5 || !L.length) return null;
+  const mid = a => a.sort((a, b) => a - b)[a.length >> 1], cap = mid(L.map(r => r[1] - r[0])), size = Math.round(Math.min(120, cap / k / .72) * 2) / 2, lead = L.length > 1 ? (L.at(-1)[1] - L[0][1]) / (L.length - 1) / k : size * 1.18;
+  return { id: 0, x: (x + left) / k, y: (y + L[0][1]) / k, w: 0, dir: [1, 0], size, lead, align: 'l', lines: [], styles: [{ fam: 'sans', b: mid(stems) / cap > .17, i: false, size, color: '#000000' }] };
+}
+$('#file').onchange = e => { const f = [...e.target.files]; e.target.value = ''; addFiles(f); };
+addEventListener('keydown', e => {
+  if (document.querySelector('dialog[open]')) return; const m = e.ctrlKey || e.metaKey, k = e.key.toLowerCase(), app = !$('#app').hidden;
+  if (m && k === 'o') { e.preventDefault(); act.open(); } if (!app) return;
+  if (!m && !e.altKey && (k === 'pagedown' || k === 'pageup')) { e.preventDefault(); return pageKey(k === 'pagedown' ? 1 : -1); }
+  if ((e.altKey && !m && (k === 'arrowright' || k === 'arrowleft')) || (e.ctrlKey && k === 'tab')) { e.preventDefault(); return turn(k === 'arrowleft' || (k === 'tab' && e.shiftKey) ? -1 : 1); } // Ctrl+Tab reaches us only in the installed app
+  if (m && k === 's') { e.preventDefault(); if (item?.src) { if (ed) finish().then(() => saveItem(item)); else saveItem(item); } else act.save(); } else if (m && k === 'p') { e.preventDefault(); act.print(); }
+  else if (ed) { if (e.key === 'Escape') cancel(); else if (m && e.key === 'Enter') { e.preventDefault(); finish(); } }
+  else if (m && (k === 'z' || k === 'y') && e.target.tagName !== 'INPUT') { e.preventDefault(); step(k === 'y' || e.shiftKey ? 'redo' : 'undo'); }
+  else if (m && (k === '=' || k === '+')) { e.preventDefault(); act.in(); } else if (m && k === '-') { e.preventDefault(); act.out(); } else if (m && k === '0') { e.preventDefault(); act.fit(); }
+});
+let depth = 0; const hasFile = e => e.dataTransfer?.types.includes('Files');
+addEventListener('dragenter', e => { if (hasFile(e)) { depth++; $('#drop').hidden = false; } }); addEventListener('dragleave', e => { if (hasFile(e) && --depth <= 0) { depth = 0; $('#drop').hidden = true; } });
+addEventListener('dragover', e => { if (hasFile(e)) e.preventDefault(); }); addEventListener('drop', e => { if (!hasFile(e)) return; e.preventDefault(); depth = 0; $('#drop').hidden = true; addFiles(e.dataTransfer.files); });
+addEventListener('paste', e => { const f = e.clipboardData?.files; if (f?.length && !ed) addFiles(f); });
+addEventListener('beforeunload', e => { if (ed || [...up, ...known.values()].some(x => x.dirty)) e.preventDefault(); });
+$('#head').addEventListener('paste', e => { e.preventDefault(); document.execCommand('insertText', false, e.clipboardData.getData('text/plain')); });
+setTool('edit');

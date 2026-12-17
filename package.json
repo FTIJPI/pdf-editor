@@ -1,0 +1,17 @@
+{
+  "name": "pdf-editor",
+  "version": "1.0.0",
+  "description": "Edit the text in a PDF, in the browser",
+  "license": "AGPL-3.0-or-later",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test/test.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "mupdf": "1.28.6",
+    "wrangler": "^4"
+  }
+}
