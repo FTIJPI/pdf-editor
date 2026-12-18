@@ -45,7 +45,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 
 /* editor */
 #app{position:fixed;inset:0;display:grid;grid-template-rows:auto auto minmax(0,1fr);grid-template-columns:auto minmax(0,1fr)}
-#top,#bar{grid-column:1/-1}#stage{grid-column:2}
+#top,#bar{grid-column:1/-1}#stage{grid-column:2;grid-row:3}
 #pinned h2{margin:0 0 10px;font-size:18px;font-weight:700}#pins{display:flex;flex-wrap:wrap;gap:10px}
 .pin{display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:center;text-align:left;padding:10px 16px 10px 12px;border:0;border-radius:10px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);font-weight:700;max-width:min(320px,100%);overflow-wrap:anywhere}
 .pin:hover{box-shadow:inset 0 0 0 2px var(--act)}.pin svg{grid-row:1/3;color:var(--act);fill:var(--guide)}.pin small{font-size:13px;font-weight:500;color:var(--soft)}
@@ -126,7 +126,7 @@ dialog .b{height:44px;padding:0 16px}
  #bar{grid-row:3;border:0;border-top:1px solid var(--line);padding:6px 8px;padding-bottom:max(6px,env(safe-area-inset-bottom));transform:translateY(calc(-1*var(--kb)))}
  #stage{grid-row:2}.d{display:none}.m{display:inline-flex}
  #top{padding-left:6px;padding-right:8px;gap:2px}#top .go{padding:0 12px}
- #idle{width:100%;gap:2px}#idle .tools{flex:1}#idle .tools .b{flex:1 1 0;flex-direction:column;gap:2px;height:50px;font-size:12px;padding:0 4px}
+ #idle{width:100%;gap:2px}#idle .tools{flex:1;min-width:0}#idle .tools .b{flex:1 1 0;min-width:0;flex-direction:column;gap:2px;height:54px;font-size:11.5px;line-height:1.05;padding:0 2px;white-space:normal;text-align:center;hyphens:auto;overflow-wrap:break-word}
  #idle .b{padding:0 6px}#zv{display:none}#idle .zoom .b{height:50px}
  #fmt{display:grid;grid-template-columns:auto 1fr auto auto;gap:6px;width:100%}
  #fmt .row{grid-column:1/-1;grid-row:2;justify-content:space-between}
@@ -149,6 +149,31 @@ dialog .b{height:44px;padding:0 16px}
 .end .lang{flex:1 1 auto;justify-content:center;background:var(--board);color:var(--ink);font-size:14px}
 :is([lang|=zh],[lang=ja],[lang=ko],[lang=ar],[lang=hi],[lang=vi],[lang=ru]) #head{letter-spacing:0;line-height:1.15}@media (max-width:760px){:is([lang=ja],[lang=ru]) #frame{font-size:clamp(26px,9.2vw,60px)}}
 [dir=rtl] .src,[dir=rtl] #side{text-align:right}[dir=rtl] #list button,[dir=rtl] #path button,[dir=rtl] #tos button,[dir=rtl] .pin{text-align:right}[dir=rtl] #nav svg{transform:scaleX(-1)}[dir=rtl] #side{border-right:0;border-left:1px solid var(--line)}
+
+/* pictures, guides and pages */
+.hit.pic{border-style:dashed;cursor:move;z-index:0}.hit.ocr{border-color:var(--act);border-style:dotted}
+.obj{position:absolute;left:0;top:0;width:0;height:0;z-index:3;touch-action:none}
+.obj img{position:absolute;left:0;top:0;transform-origin:0 0;cursor:move;user-select:none;-webkit-user-drag:none;max-width:none}
+.obj svg.ol{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;width:1px;height:1px}.obj svg.ol polygon{stroke:var(--act);stroke-width:2;fill:none}.obj svg.ol line{stroke:var(--act);stroke-width:1.5}
+.hd{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;padding:0;border:2px solid #fff;background:var(--act);border-radius:3px;touch-action:none}.hd:after{content:"";position:absolute;inset:-10px}
+.hd.rot{width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;display:grid;place-items:center;color:#fff;cursor:grab}.hd.rot svg{width:13px;height:13px;stroke-width:3}
+.guide{position:absolute;background:var(--red);z-index:4;pointer-events:none}.guide.v{width:1px;top:0;bottom:0}.guide.h{height:1px;left:0;right:0}
+.cover{position:absolute;z-index:2}
+#pfmt,#sbar{width:100%;min-width:0}.phint{color:var(--soft);margin-left:8px;min-width:0;overflow:hidden;text-overflow:ellipsis}.del{color:var(--red)}
+#scount{font-weight:700;white-space:nowrap;margin-left:4px}.sacts{flex-wrap:wrap;justify-content:flex-end}
+#sheets{grid-column:2;grid-row:3;overflow:auto;background:var(--board);z-index:3;padding:16px 20px 120px;outline:0}
+.shelp{margin:0 0 14px;color:var(--soft)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px}
+.th{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 8px 6px;border:0;border-radius:10px;background:none;cursor:pointer;touch-action:pan-y;user-select:none}
+.th:hover{background:var(--board2)}.th canvas{max-width:100%;max-height:200px;background:#fff;box-shadow:0 1px 2px rgba(19,34,42,.3),0 6px 16px rgba(19,34,42,.12)}
+.th span{font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+.th[aria-selected=true]{background:var(--tint);box-shadow:inset 0 0 0 3px var(--act)}.th[aria-selected=true] span{color:var(--act2)}
+.th.lift{opacity:.35}.th.at:before{content:"";position:absolute;inset-inline-start:-11px;top:8px;bottom:8px;width:4px;border-radius:2px;background:var(--red)}.th.after:before{inset-inline-start:auto;inset-inline-end:-11px}
+[dir=rtl] :is([data-do=sleft],[data-do=sright],[data-do=sclose]) svg{transform:scaleX(-1)}
+.ghost{position:fixed;z-index:40;pointer-events:none;width:90px;opacity:.85;box-shadow:0 8px 24px rgba(19,34,42,.35)}
+@media (max-width:760px){#sbar{flex-wrap:wrap;row-gap:0}.sacts{width:100%;justify-content:space-between}.sacts .b{flex:1 1 0;min-width:0!important;padding:0!important}#sheets{grid-column:1/-1;grid-row:2;padding:12px 10px 40px}#grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}.th canvas{max-height:150px}#sbar,#pfmt{gap:2px}#sbar .b,#pfmt .b{height:48px;min-width:40px;padding:0 6px}.shelp{font-size:14px}#scount{font-size:14px}}
+@media (max-width:420px){#sbar>[data-do=sclose] span{display:none}}
+@media (max-width:400px){#idle .zoom{display:none}}
 </style>
 </head>
 <body>
@@ -182,9 +207,34 @@ Change what it says.</h1></div>
     <button class="b" data-tool="edit"><svg viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>Edit text</button>
     <button class="b" data-tool="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add text</button>
     <button class="b" data-tool="erase"><svg viewBox="0 0 24 24"><path d="m8 20-5-5L14 4l6 6-10 10zM8 20h13M8.500 9.500l6 6"/></svg>Erase</button>
+    <button class="b" data-do="picture" title="Add a picture or paste one"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5"/><circle cx="15.500" cy="9.500" r="1.500"/></svg>Picture</button>
+    <button class="b" data-do="sheets" title="Pages: turn, delete, move, add"><svg viewBox="0 0 24 24"><path d="M7 3h10v14H7zM4 7v14h10"/></svg>Pages</button>
    </div>
    <span id="hint"></span><span class="sp d"></span>
    <div class="set zoom"><button class="b" data-do="out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button class="b" id="zv" data-do="fit" title="Fit to window"></button><button class="b" data-do="in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+  </div>
+  <div id="pfmt" class="set" hidden>
+   <button class="b" data-do="pcancel" title="Cancel (Esc)">Cancel</button>
+   <button class="b" data-do="rotl" aria-label="Turn left" title="Turn left"><svg viewBox="0 0 24 24"><path d="M4 4v5h5M4.500 9A8 8 0 1 1 6 17"/></svg></button>
+   <button class="b" data-do="rotr" aria-label="Turn right" title="Turn right"><svg viewBox="0 0 24 24"><path d="M20 4v5h-5M19.500 9A8 8 0 1 0 18 17"/></svg></button>
+   <button class="b del" data-do="pdel" aria-label="Delete this picture" title="Delete this picture (Delete)"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></svg></button>
+   <span class="phint d">Drag to move, corners to resize. Hold Shift to keep it straight.</span><span class="sp"></span>
+   <button class="b go" data-do="pdone" title="Done (Enter)">Done</button>
+  </div>
+  <div id="sbar" class="set" hidden>
+   <button class="b" data-do="sclose" title="Back to the page (Esc)"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg><span>Done</span></button>
+   <span id="scount"></span><span class="sp"></span>
+   <div class="set sacts">
+    <button class="b" data-do="srotl" data-one aria-label="Turn left" title="Turn left"><svg viewBox="0 0 24 24"><path d="M4 4v5h5M4.500 9A8 8 0 1 1 6 17"/></svg></button>
+    <button class="b" data-do="srotr" data-one aria-label="Turn right" title="Turn right"><svg viewBox="0 0 24 24"><path d="M20 4v5h-5M19.500 9A8 8 0 1 0 18 17"/></svg></button>
+    <button class="b" data-do="sleft" data-one data-pdf aria-label="Move earlier" title="Move earlier"><svg viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+    <button class="b" data-do="sright" data-one data-pdf aria-label="Move later" title="Move later"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+    <button class="b" data-do="sdup" data-one data-pdf aria-label="Duplicate" title="Duplicate"><svg viewBox="0 0 24 24"><path d="M8 8h12v12H8zM4 16V4h12"/></svg></button>
+    <button class="b" data-do="sext" data-one data-pdf aria-label="Save these pages as a new file" title="Save these pages as a new file"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg></button>
+    <button class="b del" data-do="sdel" data-one data-pdf aria-label="Delete" title="Delete (Delete)"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></svg></button>
+    <button class="b" data-do="sblank" data-pdf aria-label="Add a blank page" title="Add a blank page"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM12 9v6M9 12h6"/></svg></button>
+    <button class="b" data-do="sadd" data-pdf title="Add pages from a PDF or picture"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span class="d">Add file</span></button>
+   </div>
   </div>
   <div id="fmt" hidden>
    <button class="b" id="can" data-do="cancel" title="Cancel (Esc)">Cancel</button>
@@ -207,6 +257,7 @@ Change what it says.</h1></div>
   <div id="list"></div>
   <div class="end"><button class="b m" id="shift" data-do="move" hidden>Move</button><button class="b" id="restore" data-do="restore" hidden>Restore original</button><button class="b" id="all" data-do="all" hidden>Download all edited</button><p class="d">Page Down, Page Up: switch files. F2: rename. Ctrl+S: save. Ctrl+Alt+M: move.</p></div>
  </aside>
+ <div id="sheets" hidden><p class="shelp">Click to choose a page. Ctrl or Shift picks more. Drag to change the order.</p><div id="grid" role="listbox" aria-multiselectable="true" aria-label="Pages"></div></div>
  <div id="stage" dir="ltr" tabindex="-1"><div id="empty" hidden><div><p></p><button class="b go" id="unlock" hidden>Enter password</button></div></div><div id="pages"></div></div>
 </div>
 <div id="drop" hidden>Drop to open</div>
@@ -215,8 +266,10 @@ Change what it says.</h1></div>
 <dialog id="mover"><h2>Move to</h2><input id="to" type="search" placeholder="Find a folder" aria-label="Find a folder" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="tos"><div id="tos" role="listbox" aria-label="Folders"></div><form method="dialog" class="set"><button class="b">Cancel</button></form></dialog>
 <dialog id="give"><h2>Donate</h2><p></p><div class="ways"></div><form method="dialog" class="set"><button class="b">Close</button></form></dialog>
 <dialog id="about"><h2>Free and open source</h2><p>PDF Editor runs in your browser. It uses the MuPDF engine by Artifex. Both are licensed under AGPL-3.0, so you can read, copy and change the code.</p><!--drive--><p><a href="https://github.com/FTIJPI/pdf-editor" target="_blank" rel="noopener">Source code</a> <a href="https://github.com/ArtifexSoftware/mupdf.js" target="_blank" rel="noopener" translate="no">MuPDF.js</a> <a href="/privacy">Privacy</a></p><form method="dialog" class="set"><button class="b go">Close</button></form></dialog>
+ <input type="file" id="imgfile" accept="image/png,image/jpeg" hidden><input type="file" id="pagefile" accept="application/pdf,.pdf,image/png,image/jpeg" hidden>
 <input type="file" id="file" accept="application/pdf,.pdf,image/png,image/jpeg" multiple hidden>
 <!--words-->
+<script src="/ocr.js"></script>
 <script src="/app.js"></script>
 <!--plus--><script src="/files.js"></script>
 </body>

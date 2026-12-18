@@ -10,6 +10,9 @@ Windows and Mac app that works offline: https://github.com/FTIJPI/pdf-editor/rel
 
 - Changes the real text in a PDF, in the file's own font when it has the letters, and in a close match when it doesn't
 - Adds text, and erases words from scans, PNG and JPG files
+- Reads the words in scans, PNG and JPG files on the device (Tesseract), so they can be retyped in a matching size, weight and color
+- Moves, resizes, turns, deletes and adds pictures, with guides that line things up. Shift keeps a move straight and turns in 15° steps
+- Turns, reorders, copies, deletes and adds pages, adds pages from another file, and saves chosen pages as a new file
 - Opens many files at once. Page Up and Page Down switch between them
 - In Chrome and Edge, opens a whole folder, saves edits back by itself, and keeps each original so it can be restored
 - Prints 4×6 in labels at 300 dpi, in pure black and white so barcodes stay sharp
@@ -18,7 +21,7 @@ Windows and Mac app that works offline: https://github.com/FTIJPI/pdf-editor/rel
 
 ## What it can't do
 
-It doesn't reflow whole paragraphs across pages, recognize text in scans (OCR), or sign documents.
+It doesn't reflow whole paragraphs across pages or sign documents. Reading scans works for English; the font family of scanned words is guessed (sans or typewriter), so pick Times by hand when the original was serif.
 
 ## Run it
 
@@ -55,13 +58,14 @@ npm test             # drives the real app against real files
 npm run installer    # makes the installer for the computer you are on
 ```
 
-Publishing a release with a tag like `v1.0.1` makes GitHub build and test the Windows and Mac installers, then attach them. Change the version in `desktop/package.json` first.
+Raising the version in `desktop/package.json` on `main` makes GitHub build and test the Windows and Mac installers and publish them as a new release. Publishing a release by hand with a tag like `v1.2.0` does the same.
 
 ## How it is put together
 
 | File | Job |
 | --- | --- |
-| `site/engine.js` | Reads, removes and draws text with MuPDF, in a web worker |
+| `site/engine.js` | Reads, removes and draws text and pictures, and changes pages, with MuPDF, in a web worker |
+| `site/ocr.js` | Reads words in pictures and scans with Tesseract, on the device |
 | `site/app.js` | The page: selecting, typing, zoom, download, languages |
 | `site/files.js` | Opening, folders, saving, renaming, printing |
 | `site/drive.js` | Optional Google Drive, loaded only when it is set up |

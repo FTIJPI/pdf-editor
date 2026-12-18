@@ -11,8 +11,26 @@ const saved = E.save(); E.undo(); ok('undo brings everything back', all() === be
 E.open(saved); ok('the saved file holds the change', !!find('UNIT A\nSAMP')); ok('the old text is really gone', !all().includes('AVE UNIT A'));
 ok('a 4x6 label prints at 300 dpi', (() => { const b = Buffer.from(E.label(0)); return b.readUInt32BE(16) === 1200 && b.readUInt32BE(20) === 1800; })());
 
+// edit, undo, edit again: the page must show the new text at once (MuPDF used to hand back an undone font)
+E.open(fs.readFileSync(here('files/label.pdf'))); E.commit(0, change(find('SAM SAMPLE'), 'ONE')); E.undo(); E.commit(0, change(find('SAM SAMPLE'), 'TWO')); ok('edit, undo, edit again shows the text', !!find('TWO'));
+
+// pictures and pages
+{ const d = new mu.PDFDocument(), px = new mu.Pixmap(mu.ColorSpace.DeviceRGB, [0, 0, 20, 10], false); px.clear(120); const im = d.addImage(new mu.Image(px)), f = d.addSimpleFont(new mu.Font('Helvetica'), 'Latin');
+  for (const n of [1, 2]) d.insertPage(-1, d.addPage([0, 0, 300, 400], 0, { XObject: { A: im }, Font: { R: f } }, 'q 100 0 0 50 20 300 cm /A Do Q BT /R 12 Tf 20 200 Td (Page ' + n + ') Tj ET'));
+  E.open(d.saveToBuffer('compress').asUint8Array().slice()); const P = E.pictures(0); ok('finds a picture', P.length === 1 && Math.round(P[0].box[0]) === 20 && Math.round(P[0].box[1]) === 50, JSON.stringify(P));
+  const m = [0, 50, -100, 0, 200, 100]; E.setPicture(0, P[0].id, m); ok('moves and turns it', E.pictures(0).length === 1 && Math.round(E.pictures(0)[0].box[0]) === 100);
+  E.undo(); E.setPicture(0, E.pictures(0)[0].id, [100, 0, 0, 50, 30, 60]); ok('undo, then move again', Math.round(E.pictures(0)[0].box[0]) === 30);
+  E.addPicture(0, px.asPNG(), null); ok('adds a picture', E.pictures(0).length === 2); E.setPicture(0, E.pictures(0)[0].id, null); ok('deletes a picture', E.pictures(0).length === 1);
+  ok('the text stays', E.blocks(0).blocks.length === 1);
+  E.rotatePages([1], 90); E.duplicatePages([0]); E.arrangePages([2, 0, 1]); ok('pages turn, copy and move', E.info().pages.length === 3 && E.info().pages[0][0] === 400 && text(E.blocks(0).blocks[0]) === 'Page 2');
+  E.blankPage(3); E.insertPages(0, fs.readFileSync(here('files/label.pdf'))); E.deletePages([1]); ok('pages are added and deleted', E.info().pages.length === 4);
+  const sv = E.save(); for (let k = 0; k < 6; k++) E.undo(); ok('undo takes it all back', E.info().pages.length === 2 && E.pictures(0).length === 1);
+  E.open(sv); ok('the saved file has it all', E.info().pages.length === 4 && E.pictures(1).length === 1); ok('pages can be saved apart', mu.Document.openDocument(E.extractPages([0, 2]), 'application/pdf').countPages() === 2);
+  E.open(fs.readFileSync(here('files/scan.pdf'))); const b = E.blocks(0); ok('a scan is known as one', b.scan && b.dpi > 140 && b.dpi < 160 && !b.blocks.length && !E.pictures(0).length, JSON.stringify([b.scan, b.dpi])); }
+
 // the page scripts share one scope, so a name declared twice would stop a script from loading
-const { Script } = await import('node:vm'); for (const set of [['app', 'files'], ['app', 'drive', 'files']]) { let e = ''; try { new Script(set.map(f => fs.readFileSync(here('../site/' + f + '.js'), 'utf8').replace("'use strict';", '')).join('\n')); } catch (x) { e = x.message; } ok('no name clash: ' + set.join(' + '), !e, e); }
+{ const names = ['ocr', 'app', 'files', 'drive', 'desktop'].flatMap(f => [...fs.readFileSync(here('../site/' + f + '.js'), 'utf8').matchAll(/^(?:async )?function (\w+)/gm)].map(m => m[1])), twice = names.filter((n, i) => names.indexOf(n) !== i); ok('no function is declared twice across the page scripts', !twice.length, twice.join()); }
+const { Script } = await import('node:vm'); for (const set of [['ocr', 'app', 'files'], ['ocr', 'app', 'drive', 'files']]) { let e = ''; try { new Script(set.map(f => fs.readFileSync(here('../site/' + f + '.js'), 'utf8').replace("'use strict';", '')).join('\n')); } catch (x) { e = x.message; } ok('no name clash: ' + set.join(' + '), !e, e); }
 
 // the languages
 const book = new Map(); let at; fs.readFileSync(here('../words.txt'), 'utf8').split(/\r?\n/).forEach((l, i) => { if (l[0] === '@') book.set(l.slice(1).split(' ')[0], at = []); else if (l && l[0] !== '#') at.push([l, i + 1]); });

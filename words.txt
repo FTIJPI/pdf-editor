@@ -147,7 +147,7 @@ Not moved back.
 Not moved.
 Getting the pages ready
 This couldn’t be printed: {0}
-Click any outlined text. Enter starts a new line.
+Click any outlined text or picture. Enter starts a new line.
 Click where the new text should go.
 Drag a box over what you want gone.
 Renaming
@@ -172,6 +172,47 @@ Auto-saved to {0}
 Saved to {0}
 Everything is saved.
 These changes aren’t saved yet. Choose Download to keep them.
+Picture
+Pages
+Add a picture or paste one
+Pages: turn, delete, move, add
+Turn left
+Turn right
+Delete this picture
+Drag to move, corners to resize. Hold Shift to keep it straight.
+Back to the page
+Move earlier
+Move later
+Duplicate
+Save these pages as a new file
+Delete
+Add a blank page
+Add pages from a PDF or picture
+Add file
+Click to choose a page. Ctrl or Shift picks more. Drag to change the order.
+Tap pages to choose them.
+Choose a page, then turn it.
+Turn. Hold Shift to turn in 15° steps
+That picture could not be added. Use a PNG or JPG.
+Reading the words in this picture…
+The words in this picture can be changed. Click any outlined text.
+No words found here. Choose Erase, drag a box over the words to change, then type the new ones.
+1 page selected
+{0} pages selected
+1 page
+{0} pages
+Page deleted.
+{0} pages deleted.
+A file needs at least one page.
+page {0}
+pages {0}
+Added 1 page.
+Added {0} pages.
+That PDF has a password. Open it on its own first.
+Those pages could not be added.
+This picture is drawn in a way that can’t be moved.
+This picture changed. Try again.
+The text reader could not load. Check your connection and try again.
 @es Español
 Editor de PDF
 Abre un PDF, haz clic en cualquier texto y cámbialo. Gratis, y tus archivos no salen de tu dispositivo.
@@ -319,7 +360,7 @@ No se devolvió a su carpeta.
 No se movió.
 Preparando las páginas
 No se pudo imprimir: {0}
-Haz clic en un texto con contorno. Intro empieza una línea nueva.
+Haz clic en cualquier texto o imagen con contorno. Enter empieza una línea nueva.
 Haz clic donde quieras el texto nuevo.
 Dibuja un recuadro sobre lo que quieras quitar.
 Renombrando
@@ -344,6 +385,47 @@ Guardado automático en {0}
 Guardado en {0}
 Todo está guardado.
 Estos cambios aún no están guardados. Elige Descargar para conservarlos.
+Imagen
+Páginas
+Añadir una imagen o pegarla
+Páginas: girar, borrar, mover, añadir
+Girar a la izquierda
+Girar a la derecha
+Borrar esta imagen
+Arrastra para mover y usa las esquinas para cambiar el tamaño. Mantén Mayús para ir en línea recta.
+Volver a la página
+Mover antes
+Mover después
+Duplicar
+Guardar estas páginas como archivo nuevo
+Borrar
+Añadir una página en blanco
+Añadir páginas de un PDF o una imagen
+Añadir archivo
+Haz clic para elegir una página. Ctrl o Mayús elige más. Arrastra para cambiar el orden.
+Toca las páginas para elegirlas.
+Elige una página y luego gírala.
+Girar. Mantén Mayús para girar de 15° en 15°
+No se pudo añadir esa imagen. Usa un PNG o JPG.
+Leyendo las palabras de esta imagen…
+Las palabras de esta imagen se pueden cambiar. Haz clic en cualquier texto con contorno.
+No se encontraron palabras. Elige Borrar, arrastra un recuadro sobre las palabras que quieras cambiar y escribe las nuevas.
+1 página elegida
+{0} páginas elegidas
+1 página
+{0} páginas
+Página borrada.
+{0} páginas borradas.
+Un archivo necesita al menos una página.
+página {0}
+páginas {0}
+Se añadió 1 página.
+Se añadieron {0} páginas.
+Ese PDF tiene contraseña. Ábrelo primero por separado.
+No se pudieron añadir esas páginas.
+Esta imagen está dibujada de una forma que no se puede mover.
+Esta imagen cambió. Inténtalo de nuevo.
+No se pudo cargar el lector de texto. Revisa tu conexión e inténtalo de nuevo.
 @pt Português
 Editor de PDF
 Abra um PDF, clique em qualquer texto e altere. Grátis, e seus arquivos não saem do seu dispositivo.
@@ -491,7 +573,7 @@ Não foi devolvido à pasta.
 Não foi movido.
 Preparando as páginas
 Não foi possível imprimir: {0}
-Clique em um texto contornado. Enter começa uma nova linha.
+Clique em qualquer texto ou imagem com contorno. Enter começa uma nova linha.
 Clique onde o novo texto deve ficar.
 Arraste uma caixa sobre o que quer remover.
 Renomeando
@@ -516,6 +598,47 @@ Salvo automaticamente em {0}
 Salvo em {0}
 Tudo está salvo.
 Estas mudanças ainda não foram salvas. Escolha Baixar para mantê-las.
+Imagem
+Páginas
+Adicionar ou colar uma imagem
+Páginas: girar, excluir, mover, adicionar
+Girar para a esquerda
+Girar para a direita
+Excluir esta imagem
+Arraste para mover e use os cantos para redimensionar. Segure Shift para manter reto.
+Voltar à página
+Mover para antes
+Mover para depois
+Duplicar
+Salvar estas páginas como novo arquivo
+Excluir
+Adicionar uma página em branco
+Adicionar páginas de um PDF ou imagem
+Adicionar arquivo
+Clique para escolher uma página. Ctrl ou Shift escolhe mais. Arraste para mudar a ordem.
+Toque nas páginas para escolhê-las.
+Escolha uma página e depois gire-a.
+Girar. Segure Shift para girar de 15° em 15°
+Não foi possível adicionar essa imagem. Use PNG ou JPG.
+Lendo as palavras desta imagem…
+As palavras desta imagem podem ser alteradas. Clique em qualquer texto com contorno.
+Nenhuma palavra encontrada. Escolha Apagar, arraste um retângulo sobre as palavras a mudar e digite as novas.
+1 página selecionada
+{0} páginas selecionadas
+1 página
+{0} páginas
+Página excluída.
+{0} páginas excluídas.
+Um arquivo precisa de pelo menos uma página.
+página {0}
+páginas {0}
+1 página adicionada.
+{0} páginas adicionadas.
+Esse PDF tem senha. Abra-o separadamente primeiro.
+Não foi possível adicionar essas páginas.
+Esta imagem foi desenhada de um jeito que não pode ser movida.
+Esta imagem mudou. Tente de novo.
+Não foi possível carregar o leitor de texto. Verifique sua conexão e tente de novo.
 @fr Français
 Éditeur PDF
 Ouvrez un PDF, cliquez sur un texte et modifiez-le. Gratuit, et vos fichiers restent sur votre appareil.
@@ -663,7 +786,7 @@ N’a pas été remis à sa place.
 Non déplacé.
 Préparation des pages
 Impression impossible : {0}
-Cliquez sur un texte encadré. Entrée commence une nouvelle ligne.
+Cliquez sur un texte ou une image encadrés. Entrée commence une nouvelle ligne.
 Cliquez à l’endroit du nouveau texte.
 Tracez un cadre sur ce que vous voulez enlever.
 Renommage
@@ -688,6 +811,47 @@ Enregistré automatiquement dans {0}
 Enregistré dans {0}
 Tout est enregistré.
 Ces modifications ne sont pas encore enregistrées. Choisissez Télécharger pour les garder.
+Image
+Pages
+Ajouter ou coller une image
+Pages : pivoter, supprimer, déplacer, ajouter
+Pivoter à gauche
+Pivoter à droite
+Supprimer cette image
+Glissez pour déplacer, tirez les coins pour redimensionner. Maintenez Maj pour rester droit.
+Retour à la page
+Déplacer avant
+Déplacer après
+Dupliquer
+Enregistrer ces pages dans un nouveau fichier
+Supprimer
+Ajouter une page blanche
+Ajouter des pages d’un PDF ou d’une image
+Ajouter un fichier
+Cliquez pour choisir une page. Ctrl ou Maj en choisit plusieurs. Glissez pour changer l’ordre.
+Touchez les pages pour les choisir.
+Choisissez une page, puis faites-la pivoter.
+Pivoter. Maintenez Maj pour pivoter par pas de 15°
+Impossible d’ajouter cette image. Utilisez un PNG ou un JPG.
+Lecture des mots de cette image…
+Les mots de cette image peuvent être modifiés. Cliquez sur un texte encadré.
+Aucun mot trouvé. Choisissez Effacer, tracez un cadre sur les mots à changer, puis tapez les nouveaux.
+1 page sélectionnée
+{0} pages sélectionnées
+1 page
+{0} pages
+Page supprimée.
+{0} pages supprimées.
+Un fichier doit avoir au moins une page.
+page {0}
+pages {0}
+1 page ajoutée.
+{0} pages ajoutées.
+Ce PDF a un mot de passe. Ouvrez-le d’abord seul.
+Impossible d’ajouter ces pages.
+Cette image est dessinée d’une façon qui ne permet pas de la déplacer.
+Cette image a changé. Réessayez.
+Le lecteur de texte n’a pas pu se charger. Vérifiez votre connexion et réessayez.
 @de Deutsch
 PDF-Editor
 Öffne ein PDF, klicke auf einen Text und ändere ihn. Kostenlos, und deine Dateien bleiben auf deinem Gerät.
@@ -835,7 +999,7 @@ Nicht zurückverschoben.
 Nicht verschoben.
 Seiten werden vorbereitet
 Drucken nicht möglich: {0}
-Klicke auf einen umrandeten Text. Die Eingabetaste beginnt eine neue Zeile.
+Klicken Sie auf umrandeten Text oder ein Bild. Enter beginnt eine neue Zeile.
 Klicke dorthin, wo der neue Text stehen soll.
 Ziehe einen Rahmen über das, was weg soll.
 Wird umbenannt
@@ -860,6 +1024,47 @@ Automatisch gespeichert in {0}
 Gespeichert in {0}
 Alles ist gespeichert.
 Diese Änderungen sind noch nicht gespeichert. Wähle Herunterladen, um sie zu behalten.
+Bild
+Seiten
+Bild hinzufügen oder einfügen
+Seiten: drehen, löschen, verschieben, hinzufügen
+Nach links drehen
+Nach rechts drehen
+Dieses Bild löschen
+Ziehen zum Verschieben, Ecken zum Ändern der Größe. Umschalt halten, um gerade zu bleiben.
+Zurück zur Seite
+Nach vorne
+Nach hinten
+Duplizieren
+Diese Seiten als neue Datei speichern
+Löschen
+Leere Seite hinzufügen
+Seiten aus einer PDF oder einem Bild hinzufügen
+Datei hinzufügen
+Klicken, um eine Seite zu wählen. Strg oder Umschalt wählt mehrere. Ziehen ändert die Reihenfolge.
+Tippen Sie auf Seiten, um sie zu wählen.
+Wählen Sie eine Seite und drehen Sie sie.
+Drehen. Umschalt halten für 15°-Schritte
+Dieses Bild konnte nicht hinzugefügt werden. Verwenden Sie PNG oder JPG.
+Die Wörter in diesem Bild werden gelesen …
+Die Wörter in diesem Bild lassen sich ändern. Klicken Sie auf umrandeten Text.
+Keine Wörter gefunden. Wählen Sie Radieren, ziehen Sie einen Rahmen über die Wörter und tippen Sie die neuen.
+1 Seite gewählt
+{0} Seiten gewählt
+1 Seite
+{0} Seiten
+Seite gelöscht.
+{0} Seiten gelöscht.
+Eine Datei braucht mindestens eine Seite.
+Seite {0}
+Seiten {0}
+1 Seite hinzugefügt.
+{0} Seiten hinzugefügt.
+Diese PDF hat ein Passwort. Öffnen Sie sie zuerst einzeln.
+Diese Seiten konnten nicht hinzugefügt werden.
+Dieses Bild ist so gezeichnet, dass es sich nicht verschieben lässt.
+Dieses Bild hat sich geändert. Versuchen Sie es erneut.
+Die Texterkennung konnte nicht geladen werden. Prüfen Sie die Verbindung und versuchen Sie es erneut.
 @id Bahasa Indonesia
 Editor PDF
 Buka PDF, klik teks mana pun, lalu ubah. Gratis, dan file Anda tetap di perangkat Anda.
@@ -1007,7 +1212,7 @@ Tidak bisa dikembalikan.
 Tidak dipindahkan.
 Menyiapkan halaman
 Tidak bisa dicetak: {0}
-Klik teks yang berbingkai. Enter memulai baris baru.
+Klik teks atau gambar yang bergaris. Enter memulai baris baru.
 Klik tempat teks baru.
 Tarik kotak di atas bagian yang ingin dihapus.
 Mengganti nama
@@ -1032,6 +1237,47 @@ Tersimpan otomatis ke {0}
 Tersimpan ke {0}
 Semuanya sudah tersimpan.
 Perubahan ini belum tersimpan. Pilih Unduh untuk menyimpannya.
+Gambar
+Halaman
+Tambah atau tempel gambar
+Halaman: putar, hapus, pindah, tambah
+Putar ke kiri
+Putar ke kanan
+Hapus gambar ini
+Seret untuk memindah, sudut untuk mengubah ukuran. Tahan Shift agar tetap lurus.
+Kembali ke halaman
+Pindah lebih awal
+Pindah lebih akhir
+Gandakan
+Simpan halaman ini sebagai file baru
+Hapus
+Tambah halaman kosong
+Tambah halaman dari PDF atau gambar
+Tambah file
+Klik untuk memilih halaman. Ctrl atau Shift memilih lebih banyak. Seret untuk mengubah urutan.
+Ketuk halaman untuk memilihnya.
+Pilih halaman, lalu putar.
+Putar. Tahan Shift untuk putar per 15°
+Gambar itu tidak bisa ditambahkan. Gunakan PNG atau JPG.
+Membaca kata-kata di gambar ini…
+Kata-kata di gambar ini bisa diubah. Klik teks yang bergaris.
+Tidak ada kata yang ditemukan. Pilih Hapus, seret kotak di atas kata yang ingin diubah, lalu ketik yang baru.
+1 halaman dipilih
+{0} halaman dipilih
+1 halaman
+{0} halaman
+Halaman dihapus.
+{0} halaman dihapus.
+File harus punya setidaknya satu halaman.
+halaman {0}
+halaman {0}
+1 halaman ditambahkan.
+{0} halaman ditambahkan.
+PDF itu memakai kata sandi. Buka dulu secara terpisah.
+Halaman itu tidak bisa ditambahkan.
+Gambar ini digambar dengan cara yang tidak bisa dipindah.
+Gambar ini berubah. Coba lagi.
+Pembaca teks tidak bisa dimuat. Periksa koneksi, lalu coba lagi.
 @ru Русский
 Редактор PDF
 Откройте PDF, нажмите на любой текст и измените его. Бесплатно, файлы остаются на вашем устройстве.
@@ -1179,7 +1425,7 @@ Page Down, Page Up: смена файла. F2: переименовать. Ctrl+
 Не перемещено.
 Готовим страницы
 Не удалось напечатать: {0}
-Нажмите на текст в рамке. Enter начинает новую строку.
+Нажмите на любой обведённый текст или картинку. Enter начинает новую строку.
 Нажмите туда, где нужен новый текст.
 Обведите рамкой то, что нужно убрать.
 Переименование
@@ -1204,6 +1450,47 @@ Google Диск подключать необязательно. Редакто�
 Сохранено: {0}
 Всё сохранено.
 Эти правки ещё не сохранены. Нажмите «Скачать», чтобы их не потерять.
+Картинка
+Страницы
+Добавить или вставить картинку
+Страницы: повернуть, удалить, переместить, добавить
+Повернуть влево
+Повернуть вправо
+Удалить эту картинку
+Перетащите, чтобы переместить, углы — чтобы изменить размер. Shift удерживает ровно.
+Вернуться к странице
+Переместить раньше
+Переместить позже
+Дублировать
+Сохранить эти страницы в новый файл
+Удалить
+Добавить пустую страницу
+Добавить страницы из PDF или картинки
+Добавить файл
+Нажмите, чтобы выбрать страницу. Ctrl или Shift — несколько. Перетащите, чтобы изменить порядок.
+Коснитесь страниц, чтобы выбрать их.
+Выберите страницу и поверните её.
+Повернуть. Shift — шаг 15°
+Не удалось добавить картинку. Используйте PNG или JPG.
+Читаем слова на картинке…
+Слова на этой картинке можно менять. Нажмите на обведённый текст.
+Слова не найдены. Выберите «Стереть», обведите рамкой слова и наберите новые.
+Выбрана 1 страница
+Выбрано страниц: {0}
+1 страница
+Страниц: {0}
+Страница удалена.
+Удалено страниц: {0}.
+В файле должна остаться хотя бы одна страница.
+страница {0}
+страницы {0}
+Добавлена 1 страница.
+Добавлено страниц: {0}.
+У этого PDF есть пароль. Сначала откройте его отдельно.
+Не удалось добавить эти страницы.
+Эта картинка нарисована так, что её нельзя переместить.
+Картинка изменилась. Попробуйте ещё раз.
+Не удалось загрузить распознавание текста. Проверьте подключение и попробуйте ещё раз.
 @ar العربية
 محرر PDF
 افتح ملف PDF وانقر على أي نص لتغييره. مجاني، وملفاتك تبقى على جهازك.
@@ -1351,7 +1638,7 @@ Page Down وPage Up: للتبديل بين الملفات. F2: إعادة الت
 لم يُنقل.
 جارٍ تجهيز الصفحات
 تعذّرت الطباعة: {0}
-انقر على أي نص محاط بإطار. يبدأ Enter سطرًا جديدًا.
+انقر على أي نص أو صورة محاطة بإطار. يبدأ Enter سطرًا جديدًا.
 انقر حيث تريد النص الجديد.
 ارسم إطارًا حول ما تريد إزالته.
 جارٍ تغيير الاسم
@@ -1376,6 +1663,47 @@ Page Down وPage Up: للتبديل بين الملفات. F2: إعادة الت
 حُفظ في {0}
 كل شيء محفوظ.
 لم تُحفظ هذه التغييرات بعد. اختر «تنزيل» للاحتفاظ بها.
+صورة
+الصفحات
+إضافة صورة أو لصقها
+الصفحات: تدوير وحذف ونقل وإضافة
+تدوير لليسار
+تدوير لليمين
+حذف هذه الصورة
+اسحب للنقل والزوايا لتغيير الحجم. اضغط Shift مع السحب للحركة في خط مستقيم.
+العودة إلى الصفحة
+نقل إلى الأمام
+نقل إلى الخلف
+تكرار
+حفظ هذه الصفحات كملف جديد
+حذف
+إضافة صفحة فارغة
+إضافة صفحات من ملف PDF أو صورة
+إضافة ملف
+انقر لاختيار صفحة. يختار Ctrl أو Shift المزيد. اسحب لتغيير الترتيب.
+اضغط على الصفحات لاختيارها.
+اختر صفحة ثم دوّرها.
+تدوير. اضغط Shift للتدوير بخطوات 15°
+تعذّرت إضافة هذه الصورة. استخدم PNG أو JPG.
+جارٍ قراءة الكلمات في هذه الصورة…
+يمكن تغيير الكلمات في هذه الصورة. انقر على أي نص محاط بإطار.
+لم يتم العثور على كلمات. اختر «مسح»، واسحب مربعًا فوق الكلمات المراد تغييرها، ثم اكتب الجديدة.
+تم اختيار صفحة واحدة
+تم اختيار {0} صفحات
+صفحة واحدة
+{0} صفحات
+تم حذف الصفحة.
+تم حذف {0} صفحات.
+يجب أن يحتوي الملف على صفحة واحدة على الأقل.
+صفحة {0}
+الصفحات {0}
+تمت إضافة صفحة واحدة.
+تمت إضافة {0} صفحات.
+ملف PDF هذا محمي بكلمة مرور. افتحه وحده أولًا.
+تعذّرت إضافة هذه الصفحات.
+هذه الصورة مرسومة بطريقة لا تسمح بنقلها.
+تغيّرت هذه الصورة. حاول مرة أخرى.
+تعذّر تحميل قارئ النص. تحقّق من اتصالك وحاول مرة أخرى.
 @hi हिन्दी
 PDF एडिटर
 PDF खोलें, किसी भी टेक्स्ट पर क्लिक करें और बदलें। मुफ़्त, और आपकी फ़ाइलें आपके डिवाइस पर ही रहती हैं।
@@ -1523,7 +1851,7 @@ PDF सेव नहीं हुई: {0}
 नहीं ले जाई गई।
 पेज तैयार हो रहे हैं
 प्रिंट नहीं हुआ: {0}
-घेरे वाले किसी भी टेक्स्ट पर क्लिक करें। Enter से नई लाइन शुरू होती है।
+किसी भी घिरे हुए टेक्स्ट या तस्वीर पर क्लिक करें। Enter नई लाइन शुरू करता है।
 जहाँ नया टेक्स्ट चाहिए वहाँ क्लिक करें।
 जो हटाना है उस पर बॉक्स खींचें।
 नाम बदल रहा है
@@ -1548,6 +1876,47 @@ Google Drive वैकल्पिक है। एडिटर सिर्फ�
 {0} में सेव हो गया
 सब कुछ सेव है।
 ये बदलाव अभी सेव नहीं हुए हैं। इन्हें रखने के लिए “डाउनलोड करें” चुनें।
+तस्वीर
+पेज
+तस्वीर जोड़ें या पेस्ट करें
+पेज: घुमाएँ, हटाएँ, खिसकाएँ, जोड़ें
+बाएँ घुमाएँ
+दाएँ घुमाएँ
+यह तस्वीर हटाएँ
+खिसकाने के लिए खींचें, आकार बदलने के लिए कोने। सीधा रखने के लिए Shift दबाए रखें।
+पेज पर वापस
+पहले ले जाएँ
+बाद में ले जाएँ
+दोहराएँ
+इन पेजों को नई फ़ाइल के रूप में सहेजें
+हटाएँ
+खाली पेज जोड़ें
+PDF या तस्वीर से पेज जोड़ें
+फ़ाइल जोड़ें
+पेज चुनने के लिए क्लिक करें। Ctrl या Shift से और चुनें। क्रम बदलने के लिए खींचें।
+चुनने के लिए पेजों पर टैप करें।
+एक पेज चुनें, फिर उसे घुमाएँ।
+घुमाएँ। 15° के कदमों में घुमाने के लिए Shift दबाए रखें
+वह तस्वीर नहीं जोड़ी जा सकी। PNG या JPG इस्तेमाल करें।
+इस तस्वीर के शब्द पढ़े जा रहे हैं…
+इस तस्वीर के शब्द बदले जा सकते हैं। किसी भी घिरे हुए टेक्स्ट पर क्लिक करें।
+यहाँ कोई शब्द नहीं मिला। मिटाएँ चुनें, बदलने वाले शब्दों पर बॉक्स खींचें, फिर नए शब्द लिखें।
+1 पेज चुना गया
+{0} पेज चुने गए
+1 पेज
+{0} पेज
+पेज हटा दिया गया।
+{0} पेज हटा दिए गए।
+फ़ाइल में कम से कम एक पेज होना चाहिए।
+पेज {0}
+पेज {0}
+1 पेज जोड़ा गया।
+{0} पेज जोड़े गए।
+उस PDF पर पासवर्ड है। पहले उसे अलग से खोलें।
+वे पेज नहीं जोड़े जा सके।
+यह तस्वीर इस तरह बनी है कि इसे खिसकाया नहीं जा सकता।
+यह तस्वीर बदल गई। फिर से कोशिश करें।
+टेक्स्ट रीडर लोड नहीं हो सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।
 @zh 中文
 PDF 编辑器
 打开 PDF,点击任意文字即可修改。免费,文件不会离开您的设备。
@@ -1695,7 +2064,7 @@ PDF 密码
 未能移动。
 正在准备页面
 无法打印:{0}
-点击任意带框的文字。按回车键换行。
+点击任何带框的文字或图片。按 Enter 换行。
 点击要添加文字的位置。
 框选要去掉的内容。
 正在重命名
@@ -1720,6 +2089,47 @@ Google 云端硬盘为可选功能。编辑器只能打开您选择的文件,文
 已保存到 {0}
 全部已保存。
 这些修改尚未保存。请选择“下载”以保留。
+图片
+页面
+添加或粘贴图片
+页面：旋转、删除、移动、添加
+向左旋转
+向右旋转
+删除这张图片
+拖动可移动，拖动角可调整大小。按住 Shift 保持水平或垂直。
+返回页面
+前移
+后移
+复制
+将这些页面另存为新文件
+删除
+添加空白页
+从 PDF 或图片添加页面
+添加文件
+点击选择页面。按住 Ctrl 或 Shift 可多选。拖动可调整顺序。
+点按页面进行选择。
+选择页面，然后旋转。
+旋转。按住 Shift 以 15° 为步长旋转
+无法添加该图片。请使用 PNG 或 JPG。
+正在识别图片中的文字…
+可以修改这张图片中的文字。点击任何带框的文字。
+未找到文字。选择“擦除”，框住要修改的文字，然后输入新文字。
+已选 1 页
+已选 {0} 页
+1 页
+{0} 页
+已删除页面。
+已删除 {0} 页。
+文件至少需要一页。
+第 {0} 页
+第 {0} 页
+已添加 1 页。
+已添加 {0} 页。
+该 PDF 有密码。请先单独打开它。
+无法添加这些页面。
+这张图片的绘制方式无法移动。
+这张图片已更改。请重试。
+文字识别无法加载。请检查网络后重试。
 @ja 日本語
 PDFエディター
 PDFを開き、文字をクリックして書き換えるだけ。無料で、ファイルは端末の外に出ません。
@@ -1867,7 +2277,7 @@ PDFを保存できませんでした:{0}
 移動できませんでした。
 ページを準備しています
 印刷できませんでした:{0}
-枠のある文字をクリックします。Enterキーで改行します。
+枠で囲まれた文字や画像をクリックします。Enter で改行します。
 新しい文字を入れる場所をクリックします。
 消したい部分を囲みます。
 名前を変更中
@@ -1892,3 +2302,44 @@ Googleドライブの利用は任意です。エディターが開けるのは�
 {0} に保存しました
 すべて保存済みです。
 この変更はまだ保存されていません。残すには「ダウンロード」を選んでください。
+画像
+ページ
+画像を追加または貼り付け
+ページ：回転・削除・移動・追加
+左に回転
+右に回転
+この画像を削除
+ドラッグで移動、角で大きさを変更。Shift を押すとまっすぐ動きます。
+ページに戻る
+前へ移動
+後ろへ移動
+複製
+これらのページを新しいファイルとして保存
+削除
+白紙のページを追加
+PDF や画像からページを追加
+ファイルを追加
+クリックでページを選択。Ctrl や Shift で複数選択。ドラッグで順番を変更。
+ページをタップして選択します。
+ページを選んで回転します。
+回転。Shift を押すと 15° ずつ回転
+この画像は追加できませんでした。PNG か JPG を使ってください。
+画像の文字を読み取っています…
+この画像の文字は変更できます。枠で囲まれた文字をクリックしてください。
+文字が見つかりません。「消去」を選び、変えたい文字を枠で囲んでから新しい文字を入力してください。
+1 ページを選択中
+{0} ページを選択中
+1 ページ
+{0} ページ
+ページを削除しました。
+{0} ページを削除しました。
+ファイルには少なくとも 1 ページ必要です。
+{0} ページ
+{0} ページ
+1 ページ追加しました。
+{0} ページ追加しました。
+この PDF にはパスワードがあります。先に単独で開いてください。
+これらのページは追加できませんでした。
+この画像は移動できない方法で描かれています。
+この画像は変更されました。もう一度お試しください。
+文字読み取りを読み込めませんでした。接続を確認してもう一度お試しください。

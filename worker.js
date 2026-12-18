@@ -5,6 +5,7 @@ import app from './site/app.js';
 import files from './site/files.js';
 import engine from './site/engine.js';
 import drive from './site/drive.js';
+import ocr from './site/ocr.js';
 import privacy from './site/privacy.html';
 import text from './words.txt';
 const NPM = 'https://cdn.jsdelivr.net/npm/', M = NPM + 'mupdf@1.28.6/dist/';
@@ -12,13 +13,18 @@ const LIB = { // path: [source, sha-256, type, encoding]
   'mupdf.js': [M + 'mupdf.js', '5d237eadcb9640584e0050f6f958e547887b7a54d80a04043e12be9420931076', 'text/javascript'],
   'mupdf-wasm.js': [M + 'mupdf-wasm.js', '44048fd1374dc17677947d8434338d0620f9e2581ab5f371904a931388dc531b', 'text/javascript'],
   'mupdf-wasm.wasm': [M + 'mupdf-wasm.wasm.br', 'bdab16b564e133e30c66585a164985615fad2dc4871cd91fd27845a2147fe66a', 'application/wasm', 'br'],
+  // reading words in pictures: Tesseract (Apache-2.0)
+  'tesseract.min.js': [NPM + 'tesseract.js@7.0.0/dist/tesseract.min.js', '000c27d9cd0def655f77b36c72a389c0ab13793aa31cb4d7aab56d09c0afbc7e', 'text/javascript'],
+  'ocr-worker.js': [NPM + 'tesseract.js@7.0.0/dist/worker.min.js', '576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d', 'text/javascript'],
+  'tesseract-core-simd-lstm.wasm.js': [NPM + 'tesseract.js-core@7.0.0/tesseract-core-simd-lstm.wasm.js', 'c58b46a4c796c0b8afccf77591d5b875b6896b45d402bbce8caa6f5362447b38', 'text/javascript'],
+  'eng.traineddata.gz': [NPM + '@tesseract.js-data/eng@1.0.0/4.0.0_best_int/eng.traineddata.gz', '45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91', 'application/octet-stream'],
   'archivo.woff2': [NPM + '@fontsource-variable/archivo@5.3.1/files/archivo-latin-standard-normal.woff2', 'e3a28eade21a900c7155a247757f4b2834c07bb7ef07ad7efa55cebaac1e8f5e', 'font/woff2']
 };
 const ICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0a6689"/><path d="M16 22v-6h32v6M32 16v32M25 48h14" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const MANIFEST = JSON.stringify({ name: 'PDF Editor', short_name: 'PDF Editor', id: '/', start_url: '/', display: 'standalone', background_color: '#dce5e8', theme_color: '#dce5e8', icons: [{ src: '/icon.svg', sizes: 'any', type: 'image/svg+xml' }], file_handlers: [{ action: '/', accept: { 'application/pdf': ['.pdf'], 'image/png': ['.png'], 'image/jpeg': ['.jpg', '.jpeg'] } }], launch_handler: { client_mode: 'focus-existing' } });
 const CSP = "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; manifest-src 'self'; frame-src blob:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
 const JS = 'text/javascript', TXT = 'text/plain';
-const FILES = { '/app.js': [app, JS], '/files.js': [files, JS], '/engine.js': [engine, JS], '/drive.js': [drive, JS], '/privacy': [privacy, 'text/html'], '/icon.svg': [ICON, 'image/svg+xml'], '/manifest.json': [MANIFEST, 'application/manifest+json'] };
+const FILES = { '/app.js': [app, JS], '/files.js': [files, JS], '/engine.js': [engine, JS], '/drive.js': [drive, JS], '/ocr.js': [ocr, JS], '/privacy': [privacy, 'text/html'], '/icon.svg': [ICON, 'image/svg+xml'], '/manifest.json': [MANIFEST, 'application/manifest+json'] };
 export const hex = b => [...new Uint8Array(b)].map(v => v.toString(16).padStart(2, '0')).join(''), bytesOf = s => new TextEncoder().encode(s);
 
 async function lib(name, env) { // kept in KV after the first request, so the page doesn't depend on a CDN
