@@ -27,5 +27,14 @@ ok('can’t reach files nobody opened', await g.evaluate(async p => !!(await des
 await g.click('#star'); await g.evaluate(() => setLang('es')); await wait(500); ok('no errors, nothing from the internet', !errs.length && !net.length, [...errs, ...net].join()); 
 // closing right after an edit
 await g.locator('#list .file').first().click(); await wait(900); await edit(g, ' LAST'); const gone = app.waitForEvent('close'); await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].close()); await gone; ok('closing saves the last edit', read(now).includes(' LAST'));
-[app, g] = await start(); ok('remembers the language and the pinned folder', (await g.evaluate(() => document.documentElement.lang)) === 'es' && await until(async () => (await g.locator('.pin').count()) === 1, 3000)); await g.click('.pin'); ok('the pinned folder still opens', await until(async () => (await g.locator('#list .file').count()) === 1)); await app.evaluate(({ app }) => app.exit(0)).catch(() => {});
+[app, g] = await start(); ok('remembers the language and the pinned folder', (await g.evaluate(() => document.documentElement.lang)) === 'es' && await until(async () => (await g.locator('.pin').count()) === 1, 3000)); await g.click('.pin'); ok('the pinned folder still opens', await until(async () => (await g.locator('#list .file').count()) === 1));
+// new tools, still with no internet: words in a scan, pictures, pages
+const net2 = []; g.on('request', r => { if (!/^(app|blob|data):/.test(r.url())) net2.push(r.url()); }); g.on('pageerror', e => errs.push(String(e)));
+await g.evaluate(b => addFiles([new File([new Uint8Array(b)], 'Scan.pdf', { type: 'application/pdf' })]), [...fs.readFileSync(path.join(here, '..', 'test', 'files', 'scan.pdf'))]);
+ok('reads the words in a scan', await until(async () => (await g.locator('.hit.ocr').count()) > 5, 90000), await g.locator('.hit').count());
+const dot = new mu.Pixmap(mu.ColorSpace.DeviceRGB, [0, 0, 40, 30], false); dot.clear(90); await g.evaluate(b => addPic(new Uint8Array(b)), [...dot.asPNG()]);
+ok('adds a picture', await until(() => g.evaluate(() => !!so && !!so.url))); await g.evaluate(() => act.pdone()); ok('and keeps it', await until(async () => (await g.evaluate(() => call('pictures', 0))).length === 1));
+await g.evaluate(() => act.sheets()); await until(async () => (await g.locator('.th').count()) === 1); await g.evaluate(() => { chosen = new Set([0]); return act.srotr(); }); ok('turns a page', await until(async () => { const r = await g.evaluate(() => call('info')); return r.pages[0][0] > r.pages[0][1]; }));
+ok('no errors, nothing from the internet, with the new tools', !errs.length && !net2.length, [...errs, ...net2].join());
+await app.evaluate(({ app }) => app.exit(0)).catch(() => {});
 console.log(bad ? bad + ' failed' : 'all passed'); process.exit(bad ? 1 : 0);

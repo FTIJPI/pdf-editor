@@ -1,7 +1,7 @@
 {
   "name": "pdf-editor-desktop",
   "productName": "PDF Editor",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Edit the text in a PDF, offline",
   "author": "NV Liquidation LLC",
   "homepage": "https://github.com/FTIJPI/pdf-editor",
@@ -17,21 +17,87 @@
   },
   "devDependencies": {
     "@fontsource-variable/archivo": "5.3.1",
+    "@tesseract.js-data/eng": "1.0.0",
     "electron": "45.8.0",
     "electron-builder": "26.18.0",
     "mupdf": "1.28.6",
-    "playwright-core": "^1.50.0"
+    "playwright-core": "^1.50.0",
+    "tesseract.js": "7.0.0",
+    "tesseract.js-core": "7.0.0"
   },
   "build": {
     "appId": "com.nvliquidation.pdfeditor",
     "productName": "PDF Editor",
-    "files": ["main.js", "preload.cjs", "app/**", "!node_modules/**"],
-    "directories": { "output": "out", "buildResources": "icon" },
-    "electronLanguages": ["en", "en-US", "es", "pt-BR", "pt_BR", "fr", "de", "id", "ru", "ar", "hi", "zh-CN", "zh_CN", "ja"],
-    "fileAssociations": [{ "ext": "pdf", "name": "PDF Document", "mimeType": "application/pdf", "role": "Editor" }],
-    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "artifactName": "PDF-Editor-Windows.${ext}" },
-    "nsis": { "oneClick": true, "perMachine": false, "createDesktopShortcut": true },
-    "mac": { "target": [{ "target": "dmg", "arch": ["universal"] }], "artifactName": "PDF-Editor-Mac.${ext}", "category": "public.app-category.productivity", "identity": "-", "hardenedRuntime": false },
-    "linux": { "target": ["AppImage"], "artifactName": "PDF-Editor-Linux.${ext}", "category": "Office" }
+    "files": [
+      "main.js",
+      "preload.cjs",
+      "app/**",
+      "!node_modules/**"
+    ],
+    "directories": {
+      "output": "out",
+      "buildResources": "icon"
+    },
+    "electronLanguages": [
+      "en",
+      "en-US",
+      "es",
+      "pt-BR",
+      "pt_BR",
+      "fr",
+      "de",
+      "id",
+      "ru",
+      "ar",
+      "hi",
+      "zh-CN",
+      "zh_CN",
+      "ja"
+    ],
+    "fileAssociations": [
+      {
+        "ext": "pdf",
+        "name": "PDF Document",
+        "mimeType": "application/pdf",
+        "role": "Editor"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "PDF-Editor-Windows.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "artifactName": "PDF-Editor-Mac.${ext}",
+      "category": "public.app-category.productivity",
+      "identity": "-",
+      "hardenedRuntime": false
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "artifactName": "PDF-Editor-Linux.${ext}",
+      "category": "Office"
+    }
   }
 }

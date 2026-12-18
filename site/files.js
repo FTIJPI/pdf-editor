@@ -71,7 +71,7 @@ function addFiles(list) {
 function go(n, flip) { want = aim = n; paging = !!flip; return running ||= (async () => { while (want !== null) { const k = want; want = null; try { await openAt(k); } catch (e) { console.error(e); } } running = null; })(); }
 const quiet = async () => { while (wait.size) await new Promise(r => setTimeout(r, 8)); };
 async function openAt(n) {
-  if (busy) await busy; if (ed) await finish(); const it = Q[n]; if (!it) return;
+  if (busy) await busy; if (ed) await finish(); if (so) await putDown(); act.sclose(); const it = Q[n]; if (!it) return;
   if (item && item !== it && item.dirty && item.src) saveItem(item);
   if (!it.open && !it.pre) it.pre = readItem(it).catch(e => { it.bad = e; return null; });
   if (!it.open) { setState(it, 'opening'); }
@@ -89,7 +89,7 @@ async function openAt(n) {
     } catch (e) { console.error(e); return fail(T('“{0}” could not be opened. It may be damaged.', it.name)); }
   }
   it.used = Date.now(); $('#undo').disabled = $('#redo').disabled = true; const s = await call('state'); $('#undo').disabled = !s.undo; $('#redo').disabled = !s.redo;
-  setTool(it.kind === 'pdf' ? 'edit' : 'erase'); setState(it, it.state === 'opening' ? '' : it.state); draw().then(() => $('#list [aria-current]')?.scrollIntoView({ block: 'nearest' }));
+  setTool('edit'); setState(it, it.state === 'opening' ? '' : it.state); draw().then(() => $('#list [aria-current]')?.scrollIntoView({ block: 'nearest' }));
   const next = Q[n + 1]; if (next && !next.open && !next.pre && next.kind) next.pre = readItem(next).catch(() => null); // so the next one opens at once
   const idle = [...new Set([...up, ...known.values()])].filter(x => x.open && !x.dirty && x !== it && !x.saving).sort((a, b) => a.used - b.used); // keep memory in check
   while (idle.length > 8) { const x = idle.shift(); x.open = false; callDoc(x.id, 'shut'); }

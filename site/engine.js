@@ -36,14 +36,14 @@ export function openImage(bytes, type) { // a picture becomes a one-page documen
   const k = near(h / w, 1.5, .05) ? 288 / w : near(w / h, 1.5, .05) ? 432 / w : 792 / Math.max(w, h), W = num(w * k), H = num(h * k); // 4x6 labels print at 4x6
   const d = new mu.PDFDocument(), ref = d.addImage(im);
   d.insertPage(-1, d.addPage([0, 0, W, H], 0, { XObject: { I: ref } }, 'q ' + W + ' 0 0 ' + H + ' 0 0 cm /I Do Q'));
-  const r = open(d.saveToBuffer('compress').asUint8Array().slice()); d.destroy(); pic = { w, h, gray, type, src: bytes }; return r;
+  const r = open(d.saveToBuffer('compress').asUint8Array().slice()); d.destroy(); pic = { w, h, gray, type, src: bytes, k: w / W }; return r;
 }
 export function info() {
   const out = [], n = doc.countPages();
   for (let i = 0; i < n; i++) { const b = load(i).getBounds(); out.push([b[2] - b[0], b[3] - b[1]]); if (i > 20) drop(i); }
   return { pages: out };
 }
-const load = i => { if (!pages.has(i)) pages.set(i, { page: doc.loadPage(i) }); return pages.get(i).page; };
+const load = i => { if (!pages.has(i)) pages.set(i, { page: doc.loadPage(i), i }); return pages.get(i).page; };
 const drop = i => { const e = pages.get(i); if (e) { pages.delete(i); e.page.destroy?.(); } };
 
 function fontOf(f) { // one registry entry per embedded font
@@ -90,7 +90,7 @@ function scan(i) { // every visible character on a page, in reading order
     } });
   };
   const vis = grab(true), hid = grab(false);
-  p.runPageContents(new mu.Device({ fillText: vis, strokeText: (t, ss, ctm, cs, c) => vis(t, ctm, cs, c), ignoreText: hid }), mu.Matrix.identity);
+  const dv = new mu.Device({ fillText: vis, strokeText: (t, ss, ctm, cs, c) => vis(t, ctm, cs, c), ignoreText: hid }); try { p.runPageContents(dv, mu.Matrix.identity); } finally { dv.close(); }
   const lines = []; let blk = 0, L;
   p.toStructuredText('').walk({
     beginTextBlock() { blk++; },
@@ -165,7 +165,7 @@ export function blocks(i) {
   }
   e.blocks = out; e.hidden = hidden; return pub(e);
 }
-const pub = e => ({ hidden: e.hidden, widgets: (e.widgets ??= e.page.getWidgets().length), blocks: e.blocks.map(b => ({ id: b.id, x: b.x, y: b.y, w: b.w, dir: b.dir, size: b.size, lead: b.lead, align: b.align, styles: b.styles,
+const pub = e => ({ hidden: e.hidden, scan: (e.pics ||= shots(e.i)).some(s => s.bg), dpi: Math.max(0, ...e.pics.filter(s => s.bg).map(s => s.im.getWidth() / Math.hypot(s.m[0], s.m[1]) * 72)), widgets: (e.widgets ??= e.page.getWidgets().length), blocks: e.blocks.map(b => ({ id: b.id, x: b.x, y: b.y, w: b.w, dir: b.dir, size: b.size, lead: b.lead, align: b.align, styles: b.styles,
   lines: b.lines.map(l => ({ x: l.x - b.x, y: l.y - b.y, w: l.end - l.x, spans: l.spans })) })) });
 
 export function render(i, scale) {
@@ -224,8 +224,11 @@ function removeLines(i, lines) { // really deletes the characters, then puts bac
 }
 const dirOf = c => { const x = c.q[2] - c.q[0], y = c.q[3] - c.q[1], n = Math.hypot(x, y) || 1; return [x / n, y / n]; };
 
+// MuPDF remembers fonts and pictures it has added, and still hands that memory out after an undo removed them.
+// So each one is made in a scratch file and copied in, which always gives a real, new object.
+const fresh = make => { const t = new mu.PDFDocument(); try { return doc.graftObject(make(t)); } finally { t.destroy(); } };
 function fontRes(r) {
-  if (!emb.has(r.id)) emb.set(r.id, doc.addFont(r.font));
+  if (!emb.has(r.id)) emb.set(r.id, fresh(t => t.addFont(r.font)));
   return emb.get(r.id);
 }
 function canEmbed(r) { // some originals (Type 3 etc.) cannot be reused
@@ -233,13 +236,14 @@ function canEmbed(r) { // some originals (Type 3 etc.) cannot be reused
   if (r.usable === undefined) { try { fontRes(r); r.usable = true; } catch { r.usable = false; } }
   return r.usable;
 }
-function addContent(i, body, fonts) {
+function addContent(i, body, fonts, pics = []) {
   const p = load(i), o = p.getObject();
   let res = o.getInheritable('Resources');
   if (!res || res.isNull()) { res = doc.newDictionary(); o.put('Resources', res); }
   else if (!o.get('Resources') || o.get('Resources').isNull()) o.put('Resources', res);
   let fd = res.get('Font'); if (!fd || fd.isNull()) { res.put('Font', doc.newDictionary()); fd = res.get('Font'); }
   for (const [n, f] of fonts) fd.put(n, f);
+  if (pics.length) { let xd = res.get('XObject'); if (!xd || xd.isNull()) { res.put('XObject', doc.newDictionary()); xd = res.get('XObject'); } for (const [n, f] of pics) xd.put(n, f); }
   const c = o.get('Contents'), arr = doc.newArray(); arr.push(doc.addStream('q\n', {}));
   if (c && c.isArray()) for (let k = 0; k < c.length; k++) arr.push(c.get(k)); else if (c && !c.isNull()) arr.push(c);
   arr.push(doc.addStream('\nQ\n' + body, {})); o.put('Contents', arr); drop(i);
@@ -252,7 +256,7 @@ function draw(i, runs) {
   for (const r of runs) {
     const n = 'NVe' + String(r.r.id).replace(/\W/g, ''), [dx, dy] = r.dir; fonts.set(n, fontRes(r.r));
     const m = mul([dx, dy, dy, -dx, r.o[0], r.o[1]], back);
-    s += 'q BT ' + colorOp(r.raw) + ' /' + n + ' ' + num(r.size) + ' Tf ' + num(r.tz * 100) + ' Tz ' + m.map(num).join(' ') + ' Tm <' + [...r.t].map(ch => hex(glyph(r.r, ch))).join('') + '> Tj ET Q\n';
+    s += 'q BT ' + colorOp(r.raw) + ' /' + n + ' ' + num(r.size) + ' Tf ' + num(r.tz * 100) + ' Tz ' + num(r.tc || 0) + ' Tc ' + m.map(num).join(' ') + ' Tm <' + [...r.t].map(ch => hex(glyph(r.r, ch))).join('') + '> Tj ET Q\n';
   }
   addContent(i, s, fonts);
 }
@@ -293,10 +297,12 @@ export function commit(i, ed) {
   while (lines.length && !lines.at(-1).some(s => s.t.trim())) lines.pop();
   const same = k => b && !ed.moved && b.lines[k] && lines[k] && JSON.stringify(b.lines[k].spans.map(s => [s.t, s.s])) === JSON.stringify(lines[k].map(s => [s.t, ed.styles[s.s].o ?? 'x']));
   const keep = b ? b.lines.map((_, k) => same(k)) : [];
-  if (b ? lines.length === b.lines.length && keep.every(Boolean) : !lines.length) return { changed: false };
+  if (b ? lines.length === b.lines.length && keep.every(Boolean) : !lines.length && !ed.wipe) return { changed: false };
+  const bg = ed.wipe?.map(r => bgOf(i, r));
   op(b ? 'Edit text' : 'Add text', i, () => {
     if (b) removeLines(i, b.lines.filter((_, k) => !keep[k]));
-    const [dx, dy] = ed.dir, runs = [], base = ed.styles.find((_, k) => lines.some(l => l.some(s => s.s === k)));
+    if (ed.wipe) ed.wipe.forEach((r, k) => wipe(i, r, bg[k]));
+    const [dx, dy] = ed.dir, runs = [], tc = !b && ed.sp ? ed.sp : 0, base = ed.styles.find((_, k) => lines.some(l => l.some(s => s.s === k)));
     lines.forEach((l, k) => {
       if (keep[k] || !l.length) return;
       const o = b?.lines, last = o?.at(-1), ly = !o ? k * ed.lead : (k < o.length ? o[k].y - b.y : last.y - b.y + b.lead * (k - o.length + 1)) * ed.ls;
@@ -311,8 +317,8 @@ export function commit(i, ed) {
         let cur = null;
         for (const c of chars) {
           let f = r, ch = c; if (!(glyph(f, c) > 0)) { f = cjk(); if (!(glyph(f, c) > 0)) { f = r; ch = '?'; subs.add('“' + c + '”'); } }
-          if (!cur || cur.r !== f) parts.push(cur = { r: f, t: '', size: st.size, rise: st.rise || 0, raw: st.raw || rgb(st.color), tz: f === r ? tz : 1, w: 0 });
-          cur.t += ch; cur.w += adv(f, ch) * st.size * cur.tz;
+          if (!cur || cur.r !== f) parts.push(cur = { r: f, t: '', size: st.size, rise: st.rise || 0, raw: st.raw || rgb(st.color), tz: f === r ? tz : 1, tc: tc * st.size, w: 0 });
+          cur.t += ch; cur.w += (adv(f, ch) * st.size + cur.tc) * cur.tz;
         }
       }
       for (const p of parts) W += p.w;
@@ -329,12 +335,11 @@ export function commit(i, ed) {
   drop(i); return { changed: true, subs: [...subs] };
 }
 
-export function erase(i, r) {
-  settle();
+export function erase(i, r) { settle(); const bg = bgOf(i, r); op('Erase', i, () => wipe(i, r, bg)); }
+function bgOf(i, r) { // the colour around a box, so covering it looks like the paper
   const px = render(i, 1), hits = new Map(), at = (x, y) => { x = Math.round(x); y = Math.round(y); if (x < 0 || y < 0 || x >= px.w || y >= px.h) return; const k = (y * px.w + x) * 4, c = px.data[k] + ',' + px.data[k + 1] + ',' + px.data[k + 2]; hits.set(c, (hits.get(c) || 0) + 1); };
   for (let x = r[0]; x <= r[2]; x++) { at(x, r[1] - 1); at(x, r[3] + 1); } for (let y = r[1]; y <= r[3]; y++) { at(r[0] - 1, y); at(r[2] + 1, y); }
-  const bg = ([...hits].sort((a, b) => b[1] - a[1])[0]?.[0] || '255,255,255').split(',').map(v => num(v / 255));
-  op('Erase', i, () => wipe(i, r, bg));
+  return ([...hits].sort((a, b) => b[1] - a[1])[0]?.[0] || '255,255,255').split(',').map(v => num(v / 255));
 }
 function wipe(i, r, bg) {
     rec?.push(() => wipe(i, r, bg));
@@ -343,6 +348,68 @@ function wipe(i, r, bg) {
     const m = inv(load(i).getTransform()), c = [[r[0], r[1]], [r[2], r[1]], [r[2], r[3]], [r[0], r[3]]].map(([x, y]) => num(x * m[0] + y * m[2] + m[4]) + ' ' + num(x * m[1] + y * m[3] + m[5]));
     addContent(i, 'q ' + colorOp(bg) + ' ' + c[0] + ' m ' + c.slice(1).join(' l ') + ' l h f Q\n', []);
 }
+// ---- pictures on the page ----
+const F = [1, 0, 0, -1, 0, 1], corners = m => [[0, 0], [1, 0], [1, 1], [0, 1]].map(([x, y]) => [x * m[0] + y * m[2] + m[4], x * m[1] + y * m[3] + m[5]]);
+const boxOf = m => { const c = corners(m), X = c.map(p => p[0]), Y = c.map(p => p[1]); return [Math.min(...X), Math.min(...Y), Math.max(...X), Math.max(...Y)]; };
+function shots(i) { // every picture drawn on the page, with where it sits; a picture that fills the page is the page itself, not something to move
+  const p = load(i), b = p.getBounds(), all = (b[2] - b[0]) * (b[3] - b[1]), out = [], seen = new Map();
+  const dv = new mu.Device({ fillImage(im, m) {
+    m = Array.from(m); const box = boxOf(m), k = m.map(v => Math.round(v * 20)).join(','), n = (seen.get(k) || 0) + 1; seen.set(k, n);
+    out.push({ id: k + '#' + n, im, m, box, bg: (box[2] - box[0]) * (box[3] - box[1]) > all * .85 });
+  } });
+  try { p.runPageContents(dv, mu.Matrix.identity); } finally { dv.close(); }
+  return out;
+}
+export function pictures(i) { const e = (load(i), pages.get(i)); e.pics ||= shots(i); return e.pics.filter(s => !s.bg).map(s => ({ id: s.id, m: s.m, box: s.box, w: s.im.getWidth(), h: s.im.getHeight() })); }
+export function picture(i, id) { // the picture's own pixels, at most 1600 wide, for showing while it's moved
+  const s = (pictures(i), pages.get(i).pics.find(s => s.id === id)), w = s.im.getWidth(), h = s.im.getHeight(), k = Math.min(1, 1600 / Math.max(w, h)), W = Math.max(1, Math.round(w * k)), H = Math.max(1, Math.round(h * k));
+  const px = new mu.Pixmap(mu.ColorSpace.DeviceRGB, [0, 0, W, H], true); px.clear(0); const dv = new mu.DrawDevice(mu.Matrix.identity, px); dv.fillImage(s.im, [W, 0, 0, H, 0, 0], 1); dv.close();
+  const png = px.asPNG().slice(); px.destroy(); return png;
+}
+const mkey = m => m.map(v => Math.round(v * 20)).join(',');
+function unplace(i, m) { // take one picture off the page, and put back any other picture that went with it
+  rec?.push(() => unplace(i, m));
+  const before = shots(i), b = boxOf(m), t = Math.min(.5, (b[2] - b[0]) / 4, (b[3] - b[1]) / 4), a = load(i).createAnnotation('Redact'); a.setRect([b[0] + t, b[1] + t, b[2] - t, b[3] - t]);
+  a.applyRedaction(0, mu.PDFPage.REDACT_IMAGE_REMOVE, mu.PDFPage.REDACT_LINE_ART_NONE, mu.PDFPage.REDACT_TEXT_NONE); drop(i);
+  const after = shots(i), left = new Set(after.map(s => mkey(s.m)));
+  if (left.has(mkey(m))) throw new Error('This picture is drawn in a way that can’t be moved.');
+  for (const s of before) if (mkey(s.m) !== mkey(m) && !left.has(mkey(s.m))) put(i, s.im, s.m, true);
+}
+function put(i, im, m, inner) {
+  if (!inner) rec?.push(() => put(i, im, m));
+  const o = load(i).getObject(), xd = o.getInheritable('Resources')?.get?.('XObject'); let n = 1; while (xd && !xd.isNull() && !xd.get('NVi' + n).isNull()) n++;
+  addContent(i, 'q ' + mul(mul(F, m), inv(load(i).getTransform())).map(num).join(' ') + ' cm /NVi' + n + ' Do Q\n', [], [['NVi' + n, fresh(t => t.addImage(im))]]);
+}
+const findPic = (i, id) => { pictures(i); const s = pages.get(i).pics.find(s => s.id === id); if (!s) throw new Error('This picture changed. Try again.'); return s; };
+export function liftPicture(i, id) { settle(); const s = findPic(i, id), keep = pages.get(i).blocks; doc.beginOperation('lift'); tmp = { i, keep }; try { unplace(i, s.m); } catch (e) { settle(); throw e; } }
+export function setPicture(i, id, m) { settle(); const s = findPic(i, id); op(m ? 'Move picture' : 'Delete picture', i, () => { unplace(i, s.m); if (m) put(i, s.im, m); }); drop(i); }
+export function addPicture(i, bytes, m) { // m null: centred, half the page wide
+  settle(); const im = new mu.Image(bytes), b = load(i).getBounds();
+  if (!m) { const W = b[2] - b[0], H = b[3] - b[1], k = Math.min(W * .5 / im.getWidth(), H * .5 / im.getHeight()), w = im.getWidth() * k, h = im.getHeight() * k; m = [w, 0, 0, h, b[0] + (W - w) / 2, b[1] + (H - h) / 2]; }
+  op('Add picture', i, () => put(i, im, m)); drop(i); return m;
+}
+
+// ---- pages ----
+function pageOp(name, fn) { settle(); op(name, 0, fn); [...pages.keys()].forEach(drop); return info(); }
+const turn = (list, d) => { rec?.push(() => turn(list, d)); for (const i of list) { const o = load(i).getObject(), r = o.getInheritable('Rotate'); o.put('Rotate', (((r && !r.isNull() ? r.asNumber() : 0) + d) % 360 + 360) % 360); drop(i); } };
+const order = list => { rec?.push(() => order(list)); doc.rearrangePages(list); };
+const blankAt = (at, w, h) => { rec?.push(() => blankAt(at, w, h)); doc.insertPage(at, doc.addPage([0, 0, w, h], 0, {}, '')); };
+const graft = (at, bytes) => { rec?.push(() => graft(at, bytes)); const o = toPdf(bytes); try { for (let k = 0; k < o.countPages(); k++) doc.graftPage(at + k, o, k); } finally { o.destroy(); } };
+function toPdf(bytes) { // another PDF, or a picture as a one-page PDF
+  const head = String.fromCharCode(...bytes.slice(0, 5));
+  if (head === '%PDF-') { const d = mu.Document.openDocument(bytes, 'application/pdf'); if (d.needsPassword()) { d.destroy(); throw new Error('That PDF has a password. Open it on its own first.'); } return d; }
+  const im = new mu.Image(bytes), w = im.getWidth(), h = im.getHeight(), k = 612 / Math.max(w, h) > 1 ? 1 : 612 / Math.max(w, h) * 1.3, W = num(w * k * .75), H = num(h * k * .75), d = new mu.PDFDocument();
+  d.insertPage(-1, d.addPage([0, 0, W, H], 0, { XObject: { I: d.addImage(im) } }, 'q ' + W + ' 0 0 ' + H + ' 0 0 cm /I Do Q')); return d;
+}
+export const rotatePages = (list, d) => pageOp('Rotate pages', () => turn(list, d));
+export const deletePages = list => { if (list.length >= doc.countPages()) throw new Error('A file needs at least one page.'); const keep = [...Array(doc.countPages()).keys()].filter(i => !list.includes(i)); return pageOp('Delete pages', () => order(keep)); };
+export const arrangePages = list => pageOp('Move pages', () => order(list));
+export const duplicatePages = list => { const all = [...Array(doc.countPages()).keys()], out = []; for (const i of all) { out.push(i); if (list.includes(i)) out.push(i); } return pageOp('Duplicate pages', () => order(out)); };
+export const blankPage = at => { const b = load(Math.max(0, at - 1)).getBounds(); return pageOp('Add page', () => blankAt(at, num(b[2] - b[0]), num(b[3] - b[1]))); };
+export const insertPages = (at, bytes) => pageOp('Add pages', () => graft(at, bytes));
+export function extractPages(list) { settle(); const live = save(true), src = mu.Document.openDocument(live, 'application/pdf'), out = new mu.PDFDocument(); if (src.needsPassword()) src.authenticatePassword(pw); try { for (const i of list) out.graftPage(-1, src, i); return out.saveToBuffer('garbage=compact,compress').asUint8Array().slice(); } finally { src.destroy(); out.destroy(); } }
+export function thumb(i, w) { const p = load(i), b = p.getBounds(), k = w / Math.max(b[2] - b[0], b[3] - b[1]); return render(i, k); }
+
 const bake = () => { rec?.push(bake); doc.bake(true, true); };
 export function flatten() { settle(); op('Flatten', 0, bake); pages.forEach((_, k) => drop(k)); }
 
@@ -362,8 +429,8 @@ export function save(asPdf) { // pictures go back to the same kind of picture, a
     for (const h of hist) for (const f of h.rec) f();
     if (hist.length) try { copy.subsetFonts(); } catch { /* full fonts are fine, only larger */ }
     if (pic && !asPdf) {
-      const p = load(0), b = p.getBounds(), px = new mu.Pixmap(pic.gray ? mu.ColorSpace.DeviceGray : mu.ColorSpace.DeviceRGB, [0, 0, pic.w, pic.h], false); px.clear(255);
-      const dv = new mu.DrawDevice(mu.Matrix.identity, px); p.run(dv, [pic.w / (b[2] - b[0]), 0, 0, pic.h / (b[3] - b[1]), 0, 0]); dv.close();
+      const p = load(0), b = p.getBounds(), W = Math.round((b[2] - b[0]) * pic.k), H = Math.round((b[3] - b[1]) * pic.k), px = new mu.Pixmap(pic.gray ? mu.ColorSpace.DeviceGray : mu.ColorSpace.DeviceRGB, [0, 0, W, H], false); px.clear(255);
+      const dv = new mu.DrawDevice(mu.Matrix.identity, px); p.run(dv, [W / (b[2] - b[0]), 0, 0, H / (b[3] - b[1]), -b[0] * W / (b[2] - b[0]), -b[1] * H / (b[3] - b[1])]); dv.close();
       return (pic.type === 'jpeg' ? px.asJPEG(93, false) : px.asPNG()).slice();
     }
     return copy.saveToBuffer('garbage=compact,compress').asUint8Array().slice();
@@ -371,7 +438,7 @@ export function save(asPdf) { // pictures go back to the same kind of picture, a
 }
 
 if (typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScope) {
-  const api = { open, openImage, info, state, shut, sample, label, sheet, blocks, render, lift, settle, commit, erase, flatten, undo, redo, save };
+  const api = { open, openImage, info, state, shut, sample, label, sheet, blocks, render, lift, settle, commit, erase, flatten, undo, redo, save, pictures, picture, liftPicture, setPicture, addPicture, rotatePages, deletePages, arrangePages, duplicatePages, blankPage, insertPages, extractPages, thumb };
   const ready = import('/lib/mupdf.js').then(init); ready.then(() => postMessage({ ready: 1 }), e => postMessage({ fatal: String(e) }));
   let q = ready;
   onmessage = ({ data: { id, doc: d, fn, args } }) => { q = q.catch(() => {}).then(() => {
