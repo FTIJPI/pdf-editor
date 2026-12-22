@@ -35,6 +35,8 @@ ok('reads the words in a scan', await until(async () => (await g.locator('.hit.o
 const dot = new mu.Pixmap(mu.ColorSpace.DeviceRGB, [0, 0, 40, 30], false); dot.clear(90); await g.evaluate(b => addPic(new Uint8Array(b)), [...dot.asPNG()]);
 ok('adds a picture', await until(() => g.evaluate(() => !!so && !!so.url))); await g.evaluate(() => act.pdone()); ok('and keeps it', await until(async () => (await g.evaluate(() => call('pictures', 0))).length === 1));
 await g.evaluate(() => act.sheets()); await until(async () => (await g.locator('.th').count()) === 1); await g.evaluate(() => { chosen = new Set([0]); return act.srotr(); }); ok('turns a page', await until(async () => { const r = await g.evaluate(() => call('info')); return r.pages[0][0] > r.pages[0][1]; }));
+await g.evaluate(() => call('cropPages', [0], 'trim')); ok('trims a page', await until(async () => { const r = await g.evaluate(() => call('info')); return r.pages[0][0] < 380; }));
+await g.evaluate(() => act.find()); ok('find opens', await g.locator('#findbar').isVisible());
 ok('no errors, nothing from the internet, with the new tools', !errs.length && !net2.length, [...errs, ...net2].join());
 await app.evaluate(({ app }) => app.exit(0)).catch(() => {});
 console.log(bad ? bad + ' failed' : 'all passed'); process.exit(bad ? 1 : 0);

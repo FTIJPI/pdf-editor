@@ -71,7 +71,7 @@ function addFiles(list) {
 function go(n, flip) { want = aim = n; paging = !!flip; return running ||= (async () => { while (want !== null) { const k = want; want = null; try { await openAt(k); } catch (e) { console.error(e); } } running = null; })(); }
 const quiet = async () => { while (wait.size) await new Promise(r => setTimeout(r, 8)); };
 async function openAt(n) {
-  if (busy) await busy; if (ed) await finish(); if (so) await putDown(); act.sclose(); const it = Q[n]; if (!it) return;
+  if (busy) await busy; if (ed) await finish(); if (so) await putDown(); act.sclose(); act.fclose(); const it = Q[n]; if (!it) return;
   if (item && item !== it && item.dirty && item.src) saveItem(item);
   if (!it.open && !it.pre) it.pre = readItem(it).catch(e => { it.bad = e; return null; });
   if (!it.open) { setState(it, 'opening'); }

@@ -26,6 +26,11 @@ E.open(fs.readFileSync(here('files/label.pdf'))); E.commit(0, change(find('SAM S
   E.blankPage(3); E.insertPages(0, fs.readFileSync(here('files/label.pdf'))); E.deletePages([1]); ok('pages are added and deleted', E.info().pages.length === 4);
   const sv = E.save(); for (let k = 0; k < 6; k++) E.undo(); ok('undo takes it all back', E.info().pages.length === 2 && E.pictures(0).length === 1);
   E.open(sv); ok('the saved file has it all', E.info().pages.length === 4 && E.pictures(1).length === 1); ok('pages can be saved apart', mu.Document.openDocument(E.extractPages([0, 2]), 'application/pdf').countPages() === 2);
+  { E.open(sv); const P1 = E.pictures(1), q = P1[0], n = E.cropPicture(1, q.id, q.m, [.25, .25, .75, .75]); const c = E.pictures(1)[0]; ok('crops a picture', c.w === 10 && c.h === 5 && Math.abs((c.box[2] - c.box[0]) * 2 - (q.box[2] - q.box[0])) < .6, JSON.stringify(c));
+    E.copyPicture(1, c.id, 0, [10, 0, 0, 5, 0, 0]); ok('copies a picture to another page', E.pictures(0).some(x => x.w === 10));
+    const full = E.info().pages[1][0], t = E.trimBox(1); E.cropPages([1], 'trim'); ok('trims white edges', Math.abs(E.info().pages[1][0] - (t[2] - t[0])) < .6);
+    E.cropPages([1], [0, 0, 100, 50]); ok('crops a page to a box', JSON.stringify(E.info().pages[1]) === '[100,50]'); E.cropPages([1], null); ok('removes the crop', Math.abs(E.info().pages[1][0] - full) < .6);
+    E.undo(); ok('undo puts the crop back', JSON.stringify(E.info().pages[1]) === '[100,50]'); }
   E.open(fs.readFileSync(here('files/scan.pdf'))); const b = E.blocks(0); ok('a scan is known as one', b.scan && b.dpi > 140 && b.dpi < 160 && !b.blocks.length && !E.pictures(0).length, JSON.stringify([b.scan, b.dpi])); }
 
 // the page scripts share one scope, so a name declared twice would stop a script from loading

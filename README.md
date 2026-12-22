@@ -13,6 +13,10 @@ Windows and Mac app that works offline: https://github.com/FTIJPI/pdf-editor/rel
 - Reads the words in scans, PNG and JPG files on the device (Tesseract), so they can be retyped in a matching size, weight and color
 - Moves, resizes, turns, deletes and adds pictures, with guides that line things up. Shift keeps a move straight and turns in 15° steps
 - Turns, reorders, copies, deletes and adds pages, adds pages from another file, and saves chosen pages as a new file
+- Crops pictures and pages, or trims the white edges around a label in one click
+- Finds and replaces text across the whole file (Ctrl+F, Ctrl+H)
+- Adds a signature drawn with a mouse, finger or pen, and remembers it on that device
+- Copies, pastes and duplicates pictures (Ctrl+C, Ctrl+V, Ctrl+D)
 - Opens many files at once. Page Up and Page Down switch between them
 - In Chrome and Edge, opens a whole folder, saves edits back by itself, and keeps each original so it can be restored
 - Prints 4×6 in labels at 300 dpi, in pure black and white so barcodes stay sharp

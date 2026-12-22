@@ -389,6 +389,19 @@ export function addPicture(i, bytes, m) { // m null: centred, half the page wide
   op('Add picture', i, () => put(i, im, m)); drop(i); return m;
 }
 
+export function copyPicture(i, id, to, m) { settle(); const s = findPic(i, id); op('Copy picture', to, () => put(to, s.im, m)); drop(to); }
+// crop: c = [left, top, right, bottom] as fractions of the picture's own width and height; m is where the whole picture sits now
+function cut(im, c) {
+  const W = im.getWidth(), H = im.getHeight(), x0 = Math.round(c[0] * W), y0 = Math.round(c[1] * H), w = Math.max(1, Math.round(c[2] * W) - x0), h = Math.max(1, Math.round(c[3] * H) - y0);
+  const px = new mu.Pixmap(mu.ColorSpace.DeviceRGB, [0, 0, w, h], true); px.clear(0); const dv = new mu.DrawDevice(mu.Matrix.identity, px); dv.fillImage(im, [W, 0, 0, H, -x0, -y0], 1); dv.close();
+  return { im: new mu.Image(px), f: [x0 / W, y0 / H, (x0 + w) / W, (y0 + h) / H] };
+}
+export function cropPicture(i, id, m, c) {
+  settle(); const s = findPic(i, id), { im, f } = cut(s.im, c), sx = f[2] - f[0], sy = f[3] - f[1];
+  const n = [m[0] * sx, m[1] * sx, m[2] * sy, m[3] * sy, m[4] + f[0] * m[0] + f[1] * m[2], m[5] + f[0] * m[1] + f[1] * m[3]];
+  op('Crop picture', i, () => { unplace(i, s.m); put(i, im, n); }); drop(i); return n;
+}
+
 // ---- pages ----
 function pageOp(name, fn) { settle(); op(name, 0, fn); [...pages.keys()].forEach(drop); return info(); }
 const turn = (list, d) => { rec?.push(() => turn(list, d)); for (const i of list) { const o = load(i).getObject(), r = o.getInheritable('Rotate'); o.put('Rotate', (((r && !r.isNull() ? r.asNumber() : 0) + d) % 360 + 360) % 360); drop(i); } };
@@ -401,6 +414,19 @@ function toPdf(bytes) { // another PDF, or a picture as a one-page PDF
   const im = new mu.Image(bytes), w = im.getWidth(), h = im.getHeight(), k = 612 / Math.max(w, h) > 1 ? 1 : 612 / Math.max(w, h) * 1.3, W = num(w * k * .75), H = num(h * k * .75), d = new mu.PDFDocument();
   d.insertPage(-1, d.addPage([0, 0, W, H], 0, { XObject: { I: d.addImage(im) } }, 'q ' + W + ' 0 0 ' + H + ' 0 0 cm /I Do Q')); return d;
 }
+// crop pages: r is a box on the page as it is shown now, in points; null puts the whole page back
+const cropTo = (list, r) => { rec?.push(() => cropTo(list, r)); for (const i of list) { const p = load(i), o = p.getObject(), back = inv(p.getTransform()), mb = o.getInheritable('MediaBox'), M = [0, 1, 2, 3].map(k => mb.get(k).asNumber());
+  if (!r) { o.put('CropBox', doc.newArray()); o.get('CropBox').push(M[0]); for (const v of M.slice(1)) o.get('CropBox').push(v); drop(i); continue; }
+  const box = r === 'trim' ? inked(i) : r; if (!box) continue; const c = [[box[0], box[1]], [box[2], box[3]]].map(([x, y]) => [x * back[0] + y * back[2] + back[4], x * back[1] + y * back[3] + back[5]]);
+  const q = [Math.max(M[0], Math.min(c[0][0], c[1][0])), Math.max(M[1], Math.min(c[0][1], c[1][1])), Math.min(M[2], Math.max(c[0][0], c[1][0])), Math.min(M[3], Math.max(c[0][1], c[1][1]))];
+  if (q[2] - q[0] < 9 || q[3] - q[1] < 9) continue; const a = doc.newArray(); q.forEach(v => a.push(num(v))); o.put('CropBox', a); drop(i); } };
+function inked(i) { // the box around everything printed on the page, with a little room
+  const p = load(i), b = p.getBounds(), k = 1, px = p.toPixmap([k, 0, 0, k, -b[0], -b[1]], mu.ColorSpace.DeviceGray, false, false), W = px.getWidth(), H = px.getHeight(), d = px.getPixels();
+  let x0 = W, y0 = H, x1 = -1, y1 = -1; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (d[y * W + x] < 235) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  px.destroy(); if (x1 < 0) return null; const pad = 4; return [Math.max(0, x0 - pad) + b[0], Math.max(0, y0 - pad) + b[1], Math.min(W, x1 + 1 + pad) + b[0], Math.min(H, y1 + 1 + pad) + b[1]];
+}
+export const cropPages = (list, r) => pageOp(r ? 'Crop pages' : 'Uncrop pages', () => cropTo(list, r));
+export const trimBox = i => inked(i);
 export const rotatePages = (list, d) => pageOp('Rotate pages', () => turn(list, d));
 export const deletePages = list => { if (list.length >= doc.countPages()) throw new Error('A file needs at least one page.'); const keep = [...Array(doc.countPages()).keys()].filter(i => !list.includes(i)); return pageOp('Delete pages', () => order(keep)); };
 export const arrangePages = list => pageOp('Move pages', () => order(list));
@@ -438,7 +464,7 @@ export function save(asPdf) { // pictures go back to the same kind of picture, a
 }
 
 if (typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScope) {
-  const api = { open, openImage, info, state, shut, sample, label, sheet, blocks, render, lift, settle, commit, erase, flatten, undo, redo, save, pictures, picture, liftPicture, setPicture, addPicture, rotatePages, deletePages, arrangePages, duplicatePages, blankPage, insertPages, extractPages, thumb };
+  const api = { open, openImage, info, state, shut, sample, label, sheet, blocks, render, lift, settle, commit, erase, flatten, undo, redo, save, pictures, picture, liftPicture, setPicture, addPicture, copyPicture, cropPicture, cropPages, trimBox, rotatePages, deletePages, arrangePages, duplicatePages, blankPage, insertPages, extractPages, thumb };
   const ready = import('/lib/mupdf.js').then(init); ready.then(() => postMessage({ ready: 1 }), e => postMessage({ fatal: String(e) }));
   let q = ready;
   onmessage = ({ data: { id, doc: d, fn, args } }) => { q = q.catch(() => {}).then(() => {

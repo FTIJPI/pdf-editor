@@ -174,6 +174,24 @@ dialog .b{height:44px;padding:0 16px}
 @media (max-width:760px){#sbar{flex-wrap:wrap;row-gap:0}.sacts{width:100%;justify-content:space-between}.sacts .b{flex:1 1 0;min-width:0!important;padding:0!important}#sheets{grid-column:1/-1;grid-row:2;padding:12px 10px 40px}#grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}.th canvas{max-height:150px}#sbar,#pfmt{gap:2px}#sbar .b,#pfmt .b{height:48px;min-width:40px;padding:0 6px}.shelp{font-size:14px}#scount{font-size:14px}}
 @media (max-width:420px){#sbar>[data-do=sclose] span{display:none}}
 @media (max-width:400px){#idle .zoom{display:none}}
+
+/* crop, find, signature */
+.cropping .hd:not(.crop),.cropping .ol line{display:none}.hd.crop{background:#13222a;border-color:#fff}
+#pfmt.crop [data-do=rotl],#pfmt.crop [data-do=rotr],#pfmt.crop [data-do=pdel]{display:none}#pfmt.crop [data-do=pcrop]{background:var(--tint);color:var(--act2)}
+#findbar{position:fixed;z-index:25;right:16px;top:124px;width:min(420px,calc(100vw - 32px));background:#fff;border-radius:12px;box-shadow:0 2px 6px rgba(19,34,42,.2),0 12px 32px rgba(19,34,42,.18);padding:8px;display:flex;flex-direction:column;gap:6px}
+#findbar .frow{display:flex;align-items:center;gap:4px}#findbar input{flex:1;min-width:0;height:40px;border:2px solid var(--line);border-radius:8px;padding:0 10px;font-size:16px}#findbar .b{height:40px;min-width:40px;padding:0 8px}
+#fcount{color:var(--soft);font-size:13px;white-space:nowrap;min-width:3.2em;text-align:center;font-variant-numeric:tabular-nums}
+.hit.found{background:rgba(255,196,0,.32)!important}.hit.now{background:rgba(255,128,0,.45)!important;outline:2px solid #e0700a}
+#picmenu{position:fixed;z-index:70;background:#fff;border-radius:12px;box-shadow:0 2px 6px rgba(19,34,42,.2),0 12px 32px rgba(19,34,42,.18);padding:6px;display:flex;flex-direction:column;min-width:230px}
+#picmenu .b{justify-content:flex-start;gap:10px;height:46px;width:100%;padding:0 12px}#picmenu img{height:26px;max-width:90px;object-fit:contain;background:#fff;border-radius:4px}
+.sigpad{position:relative;margin:0 0 12px}#sigpad{width:100%;height:190px;border:2px dashed var(--line);border-radius:10px;touch-action:none;background:#fff;display:block;cursor:crosshair}
+.inks{position:absolute;right:8px;top:8px;display:flex;gap:6px}.ink{width:26px;height:26px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line);padding:0}.ink[data-ink="#111111"]{background:#111}.ink[data-ink="#1f3a93"]{background:#1f3a93}.ink.on{box-shadow:0 0 0 2px var(--act)}
+.chk{display:flex;align-items:center;gap:8px;margin:0 0 14px}.chk input{width:20px;height:20px;margin:0}#sigdlg,#cropdlg{width:min(560px,calc(100vw - 24px))}
+.cropwrap{position:relative;margin:4px auto 14px;touch-action:none;width:max-content;max-width:100%}.cropclip{overflow:hidden;position:relative}#cropcv{display:block;max-width:100%;max-height:56vh;background:#fff;box-shadow:0 1px 3px rgba(19,34,42,.3)}
+.cropbox{position:absolute;box-shadow:0 0 0 9999px rgba(19,34,42,.5);pointer-events:none}.cropframe{position:absolute;outline:2px solid var(--act);cursor:move;touch-action:none}.cropframe .hd{position:absolute}
+.cropsets{justify-content:center!important;margin:0 0 10px}
+@media (max-width:760px){#findbar{top:64px;right:8px;width:calc(100vw - 16px)}}
+@media (max-width:520px){#frow2{flex-wrap:wrap}#frow2 input{flex:1 0 100%}#frow2 .b{flex:1}#findbar .frow:first-child .b{min-width:36px;padding:0 4px}#fcount{min-width:0}}
 </style>
 </head>
 <body>
@@ -197,7 +215,8 @@ Change what it says.</h1></div>
   <button class="b" id="undo" data-do="undo" aria-label="Undo" title="Undo (Ctrl+Z)"><svg viewBox="0 0 24 24"><path d="M8 4 3 9l5 5M3 9h11a6 6 0 0 1 0 12h-3"/></svg></button>
   <button class="b" id="redo" data-do="redo" aria-label="Redo" title="Redo (Ctrl+Shift+Z)"><svg viewBox="0 0 24 24"><path d="m16 4 5 5-5 5M21 9H10a6 6 0 0 0 0 12h3"/></svg></button>
   <button class="b d" id="move" data-do="move" aria-label="Move to another folder" title="Move (Ctrl+Alt+M)" hidden><svg viewBox="0 0 24 24"><path d="M3 12V5h6l2 3h10v11H3v-3M3 15h10m-4-4 4 4-4 4"/></svg><span class="d">Move</span></button>
-  <button class="b" id="print" data-do="print" aria-label="Print" title="Print (Ctrl+P)"><svg viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H3V8h18v9h-4M7 14h10v7H7z"/></svg><span class="d">Print</span></button>
+  <button class="b" id="findb" data-do="find" aria-label="Find and replace" title="Find and replace (Ctrl+F)"><svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg></button>
+ <button class="b" id="print" data-do="print" aria-label="Print" title="Print (Ctrl+P)"><svg viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H3V8h18v9h-4M7 14h10v7H7z"/></svg><span class="d">Print</span></button>
   <select id="paper" class="d" aria-label="Print size" title="Print size"><option value="label">4×6 label</option><option value="orig">Original size</option></select>
   <button class="b go" data-do="save" title="Download (Ctrl+S)" aria-label="Download"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg><span class="d">Download</span></button>
  </header>
@@ -217,6 +236,7 @@ Change what it says.</h1></div>
    <button class="b" data-do="pcancel" title="Cancel (Esc)">Cancel</button>
    <button class="b" data-do="rotl" aria-label="Turn left" title="Turn left"><svg viewBox="0 0 24 24"><path d="M4 4v5h5M4.500 9A8 8 0 1 1 6 17"/></svg></button>
    <button class="b" data-do="rotr" aria-label="Turn right" title="Turn right"><svg viewBox="0 0 24 24"><path d="M20 4v5h-5M19.500 9A8 8 0 1 0 18 17"/></svg></button>
+   <button class="b" data-do="pcrop" aria-label="Crop" title="Crop"><svg viewBox="0 0 24 24"><path d="M6 2v16h16M2 6h16v16"/></svg></button>
    <button class="b del" data-do="pdel" aria-label="Delete this picture" title="Delete this picture (Delete)"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></svg></button>
    <span class="phint d">Drag to move, corners to resize. Hold Shift to keep it straight.</span><span class="sp"></span>
    <button class="b go" data-do="pdone" title="Done (Enter)">Done</button>
@@ -229,6 +249,7 @@ Change what it says.</h1></div>
     <button class="b" data-do="srotr" data-one aria-label="Turn right" title="Turn right"><svg viewBox="0 0 24 24"><path d="M20 4v5h-5M19.500 9A8 8 0 1 0 18 17"/></svg></button>
     <button class="b" data-do="sleft" data-one data-pdf aria-label="Move earlier" title="Move earlier"><svg viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
     <button class="b" data-do="sright" data-one data-pdf aria-label="Move later" title="Move later"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+    <button class="b" data-do="scrop" data-one aria-label="Crop" title="Crop or trim white edges"><svg viewBox="0 0 24 24"><path d="M6 2v16h16M2 6h16v16"/></svg></button>
     <button class="b" data-do="sdup" data-one data-pdf aria-label="Duplicate" title="Duplicate"><svg viewBox="0 0 24 24"><path d="M8 8h12v12H8zM4 16V4h12"/></svg></button>
     <button class="b" data-do="sext" data-one data-pdf aria-label="Save these pages as a new file" title="Save these pages as a new file"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg></button>
     <button class="b del" data-do="sdel" data-one data-pdf aria-label="Delete" title="Delete (Delete)"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></svg></button>
@@ -257,6 +278,9 @@ Change what it says.</h1></div>
   <div id="list"></div>
   <div class="end"><button class="b m" id="shift" data-do="move" hidden>Move</button><button class="b" id="restore" data-do="restore" hidden>Restore original</button><button class="b" id="all" data-do="all" hidden>Download all edited</button><p class="d">Page Down, Page Up: switch files. F2: rename. Ctrl+S: save. Ctrl+Alt+M: move.</p></div>
  </aside>
+ <div id="findbar" hidden role="search"><div class="frow"><input id="fq" type="search" placeholder="Find" aria-label="Find" autocomplete="off" enterkeyhint="search"><span id="fcount" aria-live="polite"></span><button class="b" data-do="fprev" aria-label="Previous" title="Previous (Shift+Enter)"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button><button class="b" data-do="fnext" aria-label="Next" title="Next (Enter)"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><button class="b" data-do="frep" aria-label="Replace" title="Replace (Ctrl+H)"><svg viewBox="0 0 24 24"><path d="M4 7h11l-3-3M20 17H9l3 3"/></svg></button><button class="b" data-do="fclose" aria-label="Close" title="Close (Esc)"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="frow" id="frow2" hidden><input id="fr" type="text" placeholder="Replace with" aria-label="Replace with" autocomplete="off"><button class="b" data-do="fone">Replace</button><button class="b go" data-do="fall">Replace all</button></div></div>
+ <div id="picmenu" hidden role="menu"><button class="b" role="menuitem" data-do="picfile"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5"/></svg>Choose a picture</button><button class="b" role="menuitem" data-do="sign"><svg viewBox="0 0 24 24"><path d="M3 17c3-6 5-9 7-9s-1 9 2 9 3-5 5-5 1 4 4 4M3 21h18"/></svg>Draw a signature</button><button class="b" role="menuitem" data-do="mysig" hidden><img id="mysig" alt=""><span>Use my signature</span></button></div>
  <div id="sheets" hidden><p class="shelp">Click to choose a page. Ctrl or Shift picks more. Drag to change the order.</p><div id="grid" role="listbox" aria-multiselectable="true" aria-label="Pages"></div></div>
  <div id="stage" dir="ltr" tabindex="-1"><div id="empty" hidden><div><p></p><button class="b go" id="unlock" hidden>Enter password</button></div></div><div id="pages"></div></div>
 </div>
@@ -264,6 +288,8 @@ Change what it says.</h1></div>
 <div id="toast" role="status" hidden></div>
 <dialog id="dlg"><form method="dialog"><h2></h2><p></p><input type="password" autocomplete="off" aria-label="PDF password"><div class="set"><button class="b" value="no" type="submit">Cancel</button><button class="b go" value="yes" type="submit"></button></div></form></dialog>
 <dialog id="mover"><h2>Move to</h2><input id="to" type="search" placeholder="Find a folder" aria-label="Find a folder" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="tos"><div id="tos" role="listbox" aria-label="Folders"></div><form method="dialog" class="set"><button class="b">Cancel</button></form></dialog>
+<dialog id="sigdlg"><h2>Signature</h2><p>Sign with your mouse, finger or pen.</p><div class="sigpad"><canvas id="sigpad"></canvas><div class="inks"><button type="button" class="ink on" data-ink="#111111" aria-label="Black"></button><button type="button" class="ink" data-ink="#1f3a93" aria-label="Blue"></button></div></div><label class="chk"><input type="checkbox" id="sigkeep" checked> Remember it on this device</label><div class="set"><button class="b" type="button" data-do="sigclear">Clear</button><span class="sp"></span><button class="b" type="button" data-do="sigcancel">Cancel</button><button class="b go" type="button" data-do="siguse">Add signature</button></div></dialog>
+<dialog id="cropdlg"><h2>Crop pages</h2><p id="cropmsg"></p><div class="cropwrap"><div class="cropclip"><canvas id="cropcv"></canvas><div class="cropbox"></div></div><div class="cropframe"></div></div><div class="set cropsets"><button class="b" type="button" data-do="ctrim">Trim white edges</button><button class="b" type="button" data-do="cnone">Remove crop</button></div><div class="set"><button class="b" type="button" data-do="ccancel">Cancel</button><button class="b go" type="button" data-do="cgo">Crop</button></div></dialog>
 <dialog id="give"><h2>Donate</h2><p></p><div class="ways"></div><form method="dialog" class="set"><button class="b">Close</button></form></dialog>
 <dialog id="about"><h2>Free and open source</h2><p>PDF Editor runs in your browser. It uses the MuPDF engine by Artifex. Both are licensed under AGPL-3.0, so you can read, copy and change the code.</p><!--drive--><p><a href="https://github.com/FTIJPI/pdf-editor" target="_blank" rel="noopener">Source code</a> <a href="https://github.com/ArtifexSoftware/mupdf.js" target="_blank" rel="noopener" translate="no">MuPDF.js</a> <a href="/privacy">Privacy</a></p><form method="dialog" class="set"><button class="b go">Close</button></form></dialog>
  <input type="file" id="imgfile" accept="image/png,image/jpeg" hidden><input type="file" id="pagefile" accept="application/pdf,.pdf,image/png,image/jpeg" hidden>
