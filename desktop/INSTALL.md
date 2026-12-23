@@ -1,5 +1,7 @@
 Edit the text in any PDF, with no internet. Edits save by themselves into the same file, and each original is kept so you can restore it.
 
+New in 1.2: crop pictures and pages (or trim white edges), find and replace, signatures, copy and paste pictures.
+
 New in 1.1: move, resize, turn, delete and add pictures; change the words in scans and pictures; turn, reorder, copy, delete, add and split pages; Shift keeps moves straight.
 
 ## Windows

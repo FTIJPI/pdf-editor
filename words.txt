@@ -213,6 +213,38 @@ Those pages could not be added.
 This picture is drawn in a way that can’t be moved.
 This picture changed. Try again.
 The text reader could not load. Check your connection and try again.
+Crop
+Crop or trim white edges
+Find and replace
+Find
+Previous
+Next
+Replace
+Replace with
+Replace all
+Choose a picture
+Draw a signature
+Use my signature
+Signature
+Sign with your mouse, finger or pen.
+Black
+Blue
+Remember it on this device
+Clear
+Add signature
+Crop pages
+Trim white edges
+Remove crop
+Picture copied. Press Ctrl+V to paste it.
+The copied picture has changed. Copy it again.
+Sign in the box first.
+Drag the corners, or trim the white edges.
+Drag the corners, or trim the white edges. This crops all {0} chosen pages.
+This page is blank.
+Crop removed.
+None
+Replaced 1.
+Replaced {0}.
 @es Español
 Editor de PDF
 Abre un PDF, haz clic en cualquier texto y cámbialo. Gratis, y tus archivos no salen de tu dispositivo.
@@ -426,6 +458,38 @@ No se pudieron añadir esas páginas.
 Esta imagen está dibujada de una forma que no se puede mover.
 Esta imagen cambió. Inténtalo de nuevo.
 No se pudo cargar el lector de texto. Revisa tu conexión e inténtalo de nuevo.
+Recortar
+Recortar o quitar bordes blancos
+Buscar y reemplazar
+Buscar
+Anterior
+Siguiente
+Reemplazar
+Reemplazar por
+Reemplazar todo
+Elegir una imagen
+Dibujar una firma
+Usar mi firma
+Firma
+Firma con el ratón, el dedo o un lápiz.
+Negro
+Azul
+Recordarla en este dispositivo
+Borrar
+Añadir firma
+Recortar páginas
+Quitar bordes blancos
+Quitar recorte
+Imagen copiada. Pulsa Ctrl+V para pegarla.
+La imagen copiada cambió. Cópiala de nuevo.
+Primero firma en el recuadro.
+Arrastra las esquinas o quita los bordes blancos.
+Arrastra las esquinas o quita los bordes blancos. Se recortarán las {0} páginas elegidas.
+Esta página está en blanco.
+Recorte quitado.
+Ninguno
+Se reemplazó 1.
+Se reemplazaron {0}.
 @pt Português
 Editor de PDF
 Abra um PDF, clique em qualquer texto e altere. Grátis, e seus arquivos não saem do seu dispositivo.
@@ -639,6 +703,38 @@ Não foi possível adicionar essas páginas.
 Esta imagem foi desenhada de um jeito que não pode ser movida.
 Esta imagem mudou. Tente de novo.
 Não foi possível carregar o leitor de texto. Verifique sua conexão e tente de novo.
+Cortar
+Cortar ou remover bordas brancas
+Localizar e substituir
+Localizar
+Anterior
+Próximo
+Substituir
+Substituir por
+Substituir tudo
+Escolher uma imagem
+Desenhar uma assinatura
+Usar minha assinatura
+Assinatura
+Assine com o mouse, o dedo ou uma caneta.
+Preto
+Azul
+Lembrar neste dispositivo
+Limpar
+Adicionar assinatura
+Cortar páginas
+Remover bordas brancas
+Remover corte
+Imagem copiada. Pressione Ctrl+V para colar.
+A imagem copiada mudou. Copie de novo.
+Primeiro assine no quadro.
+Arraste os cantos ou remova as bordas brancas.
+Arraste os cantos ou remova as bordas brancas. Isso corta as {0} páginas escolhidas.
+Esta página está em branco.
+Corte removido.
+Nenhum
+1 substituído.
+{0} substituídos.
 @fr Français
 Éditeur PDF
 Ouvrez un PDF, cliquez sur un texte et modifiez-le. Gratuit, et vos fichiers restent sur votre appareil.
@@ -852,6 +948,38 @@ Impossible d’ajouter ces pages.
 Cette image est dessinée d’une façon qui ne permet pas de la déplacer.
 Cette image a changé. Réessayez.
 Le lecteur de texte n’a pas pu se charger. Vérifiez votre connexion et réessayez.
+Rogner
+Rogner ou retirer les marges blanches
+Rechercher et remplacer
+Rechercher
+Précédent
+Suivant
+Remplacer
+Remplacer par
+Tout remplacer
+Choisir une image
+Dessiner une signature
+Utiliser ma signature
+Signature
+Signez avec la souris, le doigt ou un stylet.
+Noir
+Bleu
+La garder sur cet appareil
+Effacer
+Ajouter la signature
+Rogner les pages
+Retirer les marges blanches
+Annuler le rognage
+Image copiée. Appuyez sur Ctrl+V pour la coller.
+L’image copiée a changé. Copiez-la à nouveau.
+Signez d’abord dans le cadre.
+Tirez les coins ou retirez les marges blanches.
+Tirez les coins ou retirez les marges blanches. Les {0} pages choisies seront rognées.
+Cette page est vide.
+Rognage annulé.
+Aucun
+1 remplacement.
+{0} remplacements.
 @de Deutsch
 PDF-Editor
 Öffne ein PDF, klicke auf einen Text und ändere ihn. Kostenlos, und deine Dateien bleiben auf deinem Gerät.
@@ -1065,6 +1193,38 @@ Diese Seiten konnten nicht hinzugefügt werden.
 Dieses Bild ist so gezeichnet, dass es sich nicht verschieben lässt.
 Dieses Bild hat sich geändert. Versuchen Sie es erneut.
 Die Texterkennung konnte nicht geladen werden. Prüfen Sie die Verbindung und versuchen Sie es erneut.
+Zuschneiden
+Zuschneiden oder weiße Ränder entfernen
+Suchen und ersetzen
+Suchen
+Vorheriges
+Nächstes
+Ersetzen
+Ersetzen durch
+Alle ersetzen
+Bild auswählen
+Unterschrift zeichnen
+Meine Unterschrift verwenden
+Unterschrift
+Unterschreiben Sie mit Maus, Finger oder Stift.
+Schwarz
+Blau
+Auf diesem Gerät merken
+Löschen
+Unterschrift einfügen
+Seiten zuschneiden
+Weiße Ränder entfernen
+Zuschnitt entfernen
+Bild kopiert. Mit Strg+V einfügen.
+Das kopierte Bild hat sich geändert. Kopieren Sie es erneut.
+Unterschreiben Sie zuerst im Feld.
+Ziehen Sie die Ecken oder entfernen Sie weiße Ränder.
+Ziehen Sie die Ecken oder entfernen Sie weiße Ränder. Alle {0} gewählten Seiten werden zugeschnitten.
+Diese Seite ist leer.
+Zuschnitt entfernt.
+Keine
+1 ersetzt.
+{0} ersetzt.
 @id Bahasa Indonesia
 Editor PDF
 Buka PDF, klik teks mana pun, lalu ubah. Gratis, dan file Anda tetap di perangkat Anda.
@@ -1278,6 +1438,38 @@ Halaman itu tidak bisa ditambahkan.
 Gambar ini digambar dengan cara yang tidak bisa dipindah.
 Gambar ini berubah. Coba lagi.
 Pembaca teks tidak bisa dimuat. Periksa koneksi, lalu coba lagi.
+Pangkas
+Pangkas atau buang tepi putih
+Cari dan ganti
+Cari
+Sebelumnya
+Berikutnya
+Ganti
+Ganti dengan
+Ganti semua
+Pilih gambar
+Gambar tanda tangan
+Pakai tanda tangan saya
+Tanda tangan
+Tanda tangani dengan mouse, jari, atau pena.
+Hitam
+Biru
+Ingat di perangkat ini
+Hapus
+Tambah tanda tangan
+Pangkas halaman
+Buang tepi putih
+Hapus pangkasan
+Gambar disalin. Tekan Ctrl+V untuk menempel.
+Gambar yang disalin sudah berubah. Salin lagi.
+Tanda tangani di kotak dulu.
+Seret sudutnya, atau buang tepi putih.
+Seret sudutnya, atau buang tepi putih. Ini memangkas {0} halaman yang dipilih.
+Halaman ini kosong.
+Pangkasan dihapus.
+Tidak ada
+1 diganti.
+{0} diganti.
 @ru Русский
 Редактор PDF
 Откройте PDF, нажмите на любой текст и измените его. Бесплатно, файлы остаются на вашем устройстве.
@@ -1491,6 +1683,38 @@ Google Диск подключать необязательно. Редакто�
 Эта картинка нарисована так, что её нельзя переместить.
 Картинка изменилась. Попробуйте ещё раз.
 Не удалось загрузить распознавание текста. Проверьте подключение и попробуйте ещё раз.
+Обрезать
+Обрезать или убрать белые поля
+Найти и заменить
+Найти
+Предыдущее
+Следующее
+Заменить
+Заменить на
+Заменить все
+Выбрать картинку
+Нарисовать подпись
+Моя подпись
+Подпись
+Распишитесь мышью, пальцем или стилусом.
+Чёрный
+Синий
+Запомнить на этом устройстве
+Очистить
+Добавить подпись
+Обрезать страницы
+Убрать белые поля
+Убрать обрезку
+Картинка скопирована. Нажмите Ctrl+V, чтобы вставить.
+Скопированная картинка изменилась. Скопируйте её снова.
+Сначала распишитесь в рамке.
+Перетащите углы или уберите белые поля.
+Перетащите углы или уберите белые поля. Будут обрезаны все выбранные страницы: {0}.
+Эта страница пустая.
+Обрезка убрана.
+Нет
+Заменено: 1.
+Заменено: {0}.
 @ar العربية
 محرر PDF
 افتح ملف PDF وانقر على أي نص لتغييره. مجاني، وملفاتك تبقى على جهازك.
@@ -1704,6 +1928,38 @@ Page Down وPage Up: للتبديل بين الملفات. F2: إعادة الت
 هذه الصورة مرسومة بطريقة لا تسمح بنقلها.
 تغيّرت هذه الصورة. حاول مرة أخرى.
 تعذّر تحميل قارئ النص. تحقّق من اتصالك وحاول مرة أخرى.
+قص
+قص أو إزالة الحواف البيضاء
+بحث واستبدال
+بحث
+السابق
+التالي
+استبدال
+استبدال بـ
+استبدال الكل
+اختيار صورة
+رسم توقيع
+استخدام توقيعي
+التوقيع
+وقّع باستخدام الفأرة أو إصبعك أو القلم.
+أسود
+أزرق
+تذكّره على هذا الجهاز
+مسح
+إضافة التوقيع
+قص الصفحات
+إزالة الحواف البيضاء
+إزالة القص
+تم نسخ الصورة. اضغط Ctrl+V للصقها.
+تغيّرت الصورة المنسوخة. انسخها مرة أخرى.
+وقّع داخل المربع أولًا.
+اسحب الزوايا أو أزل الحواف البيضاء.
+اسحب الزوايا أو أزل الحواف البيضاء. سيتم قص كل الصفحات المختارة ({0}).
+هذه الصفحة فارغة.
+تمت إزالة القص.
+لا شيء
+تم استبدال 1.
+تم استبدال {0}.
 @hi हिन्दी
 PDF एडिटर
 PDF खोलें, किसी भी टेक्स्ट पर क्लिक करें और बदलें। मुफ़्त, और आपकी फ़ाइलें आपके डिवाइस पर ही रहती हैं।
@@ -1917,6 +2173,38 @@ PDF या तस्वीर से पेज जोड़ें
 यह तस्वीर इस तरह बनी है कि इसे खिसकाया नहीं जा सकता।
 यह तस्वीर बदल गई। फिर से कोशिश करें।
 टेक्स्ट रीडर लोड नहीं हो सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।
+क्रॉप करें
+क्रॉप करें या सफ़ेद किनारे हटाएँ
+खोजें और बदलें
+खोजें
+पिछला
+अगला
+बदलें
+इससे बदलें
+सभी बदलें
+तस्वीर चुनें
+हस्ताक्षर बनाएँ
+मेरे हस्ताक्षर इस्तेमाल करें
+हस्ताक्षर
+माउस, उँगली या पेन से हस्ताक्षर करें।
+काला
+नीला
+इस डिवाइस पर याद रखें
+साफ़ करें
+हस्ताक्षर जोड़ें
+पेज क्रॉप करें
+सफ़ेद किनारे हटाएँ
+क्रॉप हटाएँ
+तस्वीर कॉपी हो गई। पेस्ट करने के लिए Ctrl+V दबाएँ।
+कॉपी की गई तस्वीर बदल गई। फिर से कॉपी करें।
+पहले बॉक्स में हस्ताक्षर करें।
+कोने खींचें, या सफ़ेद किनारे हटाएँ।
+कोने खींचें, या सफ़ेद किनारे हटाएँ। इससे चुने गए सभी {0} पेज क्रॉप होंगे।
+यह पेज खाली है।
+क्रॉप हटा दिया गया।
+कोई नहीं
+1 बदला गया।
+{0} बदले गए।
 @zh 中文
 PDF 编辑器
 打开 PDF,点击任意文字即可修改。免费,文件不会离开您的设备。
@@ -2130,6 +2418,38 @@ Google 云端硬盘为可选功能。编辑器只能打开您选择的文件,文
 这张图片的绘制方式无法移动。
 这张图片已更改。请重试。
 文字识别无法加载。请检查网络后重试。
+裁剪
+裁剪或去掉白边
+查找和替换
+查找
+上一个
+下一个
+替换
+替换为
+全部替换
+选择图片
+手写签名
+使用我的签名
+签名
+用鼠标、手指或触控笔签名。
+黑色
+蓝色
+在此设备上记住
+清除
+添加签名
+裁剪页面
+去掉白边
+取消裁剪
+图片已复制。按 Ctrl+V 粘贴。
+复制的图片已更改。请重新复制。
+请先在框内签名。
+拖动四角，或去掉白边。
+拖动四角，或去掉白边。将裁剪所选的全部 {0} 页。
+此页为空白。
+已取消裁剪。
+无
+已替换 1 处。
+已替换 {0} 处。
 @ja 日本語
 PDFエディター
 PDFを開き、文字をクリックして書き換えるだけ。無料で、ファイルは端末の外に出ません。
@@ -2343,3 +2663,35 @@ PDF や画像からページを追加
 この画像は移動できない方法で描かれています。
 この画像は変更されました。もう一度お試しください。
 文字読み取りを読み込めませんでした。接続を確認してもう一度お試しください。
+切り抜き
+切り抜き・白い余白を削除
+検索と置換
+検索
+前へ
+次へ
+置換
+置換後の文字
+すべて置換
+画像を選ぶ
+署名を書く
+自分の署名を使う
+署名
+マウス、指、ペンで署名してください。
+黒
+青
+この端末に保存する
+消去
+署名を追加
+ページを切り抜く
+白い余白を削除
+切り抜きを解除
+画像をコピーしました。Ctrl+V で貼り付けます。
+コピーした画像が変わりました。もう一度コピーしてください。
+先に枠の中に署名してください。
+角をドラッグするか、白い余白を削除します。
+角をドラッグするか、白い余白を削除します。選んだ {0} ページすべてが切り抜かれます。
+このページは白紙です。
+切り抜きを解除しました。
+なし
+1 件置換しました。
+{0} 件置換しました。

@@ -16,7 +16,7 @@ jobs:
       matrix:
         include:
           - { os: windows-latest, file: PDF-Editor-Windows.exe, app: 'out/win-unpacked/PDF Editor.exe' }
-          - { os: macos-latest, file: PDF-Editor-Mac.dmg, app: 'out/mac-universal/PDF Editor.app/Contents/MacOS/PDF Editor' }
+          - { os: macos-15, file: PDF-Editor-Mac.dmg, app: 'out/mac-universal/PDF Editor.app/Contents/MacOS/PDF Editor' }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     defaults: { run: { shell: bash, working-directory: desktop } }
